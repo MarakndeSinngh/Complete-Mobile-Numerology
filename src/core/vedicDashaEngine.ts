@@ -148,7 +148,27 @@ const DAY_NAMES_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'F
  * Computes Day Lord & Day Dasha using Course Formula (Day 2 PDF Page 1)
  */
 export function calculateDayLordAndDayDasha(dobStr: string, currentDate: Date = new Date()): DayLordAnalysisResult {
-  const { day, month, year } = parseStandardDate(dobStr);
+  const parsed = parseStandardDate(dobStr);
+  const { day, month, year, isValid } = parsed;
+
+  if (!isValid || day === 0 || year === 0) {
+    return {
+      birthDayOfWeek: 'Unknown',
+      birthDayOfWeekHi: 'अज्ञात',
+      dayLordNumber: 0,
+      dayLordPlanet: 'None',
+      dayLordPlanetHi: 'अनिर्धारित',
+      dayDashaFormula: '0 (वैध जन्मतिथि आवश्यक)',
+      dayDashaResultNumber: 0,
+      dayDashaPlanetHi: 'अनिर्धारित',
+      dashaStartRuleLabel: 'SUPPLIED COURSE METHODOLOGY',
+      dashaStartReferenceDate: '',
+      sourceDocument: 'Medical Numerology Day 2 (Eng & Hindi).pdf',
+      pageNumber: 1,
+      methodology: 'Raajeev Singh Chauhann Course Methodology'
+    };
+  }
+
   const birthDateObj = new Date(year, month - 1, day);
   const dayOfWeekIndex = birthDateObj.getDay(); // 0 = Sunday, 1 = Monday, ... 6 = Saturday
 
@@ -192,12 +212,27 @@ export function calculateDayLordAndDayDasha(dobStr: string, currentDate: Date = 
  * Calculates Single/Bi/Tri-Doshic Ayurvedic constitution from birthdate digits (Day 1 PDF Pages 4-5)
  */
 export function calculateAyurvedicConstitution(dayOfBirth: number): AyurvedicDoshicConstitution {
-  const rootNumber = reduceToSingleDigit(dayOfBirth);
-  const rootDoshaInfo = NUMBER_DOSHA_MAP[rootNumber];
+  if (dayOfBirth <= 0) {
+    const defaultDosha = DOSHA_DETAILS['Pitta'];
+    return {
+      dayNumber: 0,
+      compoundRoot: 0,
+      compoundDosha: 'Pitta',
+      constitutionType: 'Single-Doshic',
+      constitutionTypeHi: 'अनिर्धारित (वैध जन्मतिथि आवश्यक)',
+      explanationHi: 'वैध जन्मतिथि दर्ज करने पर आयुर्वेदिक प्रकृति का विश्लेषण उपलब्ध होता है।',
+      balancedQualitiesHi: defaultDosha.balancedQualitiesHi,
+      imbalancedSymptomsHi: defaultDosha.imbalancedSymptomsHi,
+      sourceDocument: 'Medical Numerology Day 1 (Eng & Hindi).pdf',
+      pageNumber: 5
+    };
+  }
+  const rootNumber = reduceToSingleDigit(dayOfBirth) || 1;
+  const rootDoshaInfo = NUMBER_DOSHA_MAP[rootNumber] || NUMBER_DOSHA_MAP[1];
 
   if (dayOfBirth <= 9 || dayOfBirth === 10 || dayOfBirth === 20 || dayOfBirth === 30) {
     // Single-Doshic
-    const dDetails = DOSHA_DETAILS[rootDoshaInfo.dosha];
+    const dDetails = DOSHA_DETAILS[rootDoshaInfo.dosha] || DOSHA_DETAILS['Pitta'];
     return {
       dayNumber: dayOfBirth,
       compoundRoot: rootNumber,
@@ -270,7 +305,49 @@ export function generateVedicMahadashaTimeline(
   upcomingMahadasha: VedicMahadashaStep;
   currentAntardasha: VedicAntardashaInfo;
 } {
-  const { day, month, year: birthYear } = parseStandardDate(dobStr);
+  const parsed = parseStandardDate(dobStr);
+  const { day, month, year: birthYear, isValid } = parsed;
+
+  if (!isValid || day === 0 || birthYear === 0 || mulank <= 0) {
+    const emptyStep: VedicMahadashaStep = {
+      cycleIndex: 1,
+      periodIndex: 1,
+      lordNumber: 0,
+      planetEn: 'None',
+      planetHi: 'अनिर्धारित',
+      durationYears: 0,
+      startYear: 0,
+      endYear: 0,
+      startDate: '',
+      endDate: '',
+      ageStart: 0,
+      ageEnd: 0,
+      calculationFormula: 'वैध जन्मतिथि आवश्यक',
+      isCurrent: true,
+      isUpcoming: false,
+      themeHi: 'वैध जन्मतिथि दर्ज करने पर महादशा उपलब्ध होगी।',
+      sourceDocument: 'Medical Numerology Day 1 (Eng & Hindi).pdf',
+      pageNumber: 17
+    };
+    const emptyAntar: VedicAntardashaInfo = {
+      lordNumber: 0,
+      planetEn: 'None',
+      planetHi: 'अनिर्धारित',
+      startDate: '',
+      endDate: '',
+      calculationFormula: 'वैध जन्मतिथि आवश्यक',
+      traditionalInterpretationHi: 'वैध जन्मतिथि दर्ज करने पर अंतर्दशा उपलब्ध होगी।',
+      sourceDocument: 'Medical Numerology Day 2 (Eng & Hindi).pdf',
+      pageNumber: 1
+    };
+    return {
+      timeline: [emptyStep],
+      currentMahadasha: emptyStep,
+      upcomingMahadasha: emptyStep,
+      currentAntardasha: emptyAntar
+    };
+  }
+
   const currentYear = currentDate.getFullYear();
   const currentMonth = currentDate.getMonth() + 1;
   const currentDay = currentDate.getDate();
@@ -465,13 +542,15 @@ export function analyzeVedicMedicalNumerology(
   name: string = '',
   currentDate: Date = new Date()
 ): CompleteVedicDashaAndMedicalAnalysis {
-  const parsed = parseIndianDate(dobStr) || { day: 1, month: 1, year: 1990 };
-  const { day, month, year } = parsed;
-  const cleanDigits = dobStr.replace(/[^0-9]/g, '').split('').map(Number);
-  const mulank = reduceToSingleDigit(day);
-  const bhagyank = reduceToSingleDigit(cleanDigits.reduce((a, b) => a + b, 0));
+  const parsed = parseIndianDate(dobStr);
+  const day = parsed?.isValid ? parsed.day : 0;
+  const month = parsed?.isValid ? parsed.month : 0;
+  const year = parsed?.isValid ? parsed.year : 0;
+  const cleanDigits = parsed?.isValid && parsed.digits ? parsed.digits : [];
+  const mulank = day > 0 ? reduceToSingleDigit(day) : 0;
+  const bhagyank = cleanDigits.length > 0 ? reduceToSingleDigit(cleanDigits.reduce((a, b) => a + b, 0)) : 0;
 
-  const standardDOB = `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
+  const standardDOB = parsed?.isValid ? `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}` : '';
 
   // 1. Day Lord & Day Dasha
   const dayLord = calculateDayLordAndDayDasha(dobStr, currentDate);

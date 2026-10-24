@@ -494,7 +494,7 @@ export default function PremiumConsultations({ initialModule = 'VEHICLE' }: Prem
   React.useEffect(() => {
     // Keep sigAuditResult in sync with manual signature inputs unless a custom AI image analysis has run successfully
     if (!sigImage) {
-      const localAudit = generateLocalFallbackSignatureAudit(signatureStyle, sigName || 'Aspirant', sigDob || '1990-01-01');
+      const localAudit = generateLocalFallbackSignatureAudit(signatureStyle, sigName || 'Aspirant', sigDob || '');
       setSigAuditResult(localAudit);
     }
   }, [signatureStyle, sigName, sigDob, sigImage]);

@@ -1,4 +1,4 @@
-export type SupportedLanguage = 'hi' | 'en' | 'mr' | 'bn' | 'gu';
+export type SupportedLanguage = 'hi' | 'hi-pure' | 'en' | 'mr' | 'bn' | 'gu';
 
 export interface LanguageInfo {
   code: SupportedLanguage;
@@ -8,7 +8,8 @@ export interface LanguageInfo {
 }
 
 export const SUPPORTED_LANGUAGES: LanguageInfo[] = [
-  { code: 'hi', label: 'Hindi', nativeName: 'हिन्दी', shortName: 'हि' },
+  { code: 'hi', label: 'Simple Hindi', nativeName: 'आसान हिंदी', shortName: 'आसान' },
+  { code: 'hi-pure', label: 'Pure Hindi', nativeName: 'शुद्ध हिंदी', shortName: 'शुद्ध' },
   { code: 'en', label: 'English', nativeName: 'English', shortName: 'EN' },
   { code: 'mr', label: 'Marathi', nativeName: 'मराठी', shortName: 'म' },
   { code: 'bn', label: 'Bengali', nativeName: 'বাংলা', shortName: 'বা' },

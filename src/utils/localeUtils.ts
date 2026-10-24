@@ -2,6 +2,7 @@ import { SupportedLanguage } from '../i18n/types';
 
 export const LOCALE_MAP: Record<SupportedLanguage, string> = {
   hi: 'hi-IN',
+  'hi-pure': 'hi-IN',
   en: 'en-IN',
   mr: 'mr-IN',
   bn: 'bn-IN',

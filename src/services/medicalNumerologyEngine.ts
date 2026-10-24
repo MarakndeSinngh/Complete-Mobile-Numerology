@@ -1,4 +1,5 @@
 import { reduceToSingleDigit } from './numerologyEngine';
+import { parseIndianDate } from '../utils/dateUtils';
 
 export interface HealthScores {
   healthScore: number;
@@ -87,12 +88,12 @@ const PLANET_NAMES: Record<number, string> = {
 };
 
 export function generateMedicalNumerologyReport(dobStr: string, name: string = ''): MedicalReport {
-  const parts = dobStr.split('-');
-  const year = parseInt(parts[0], 10) || 1990;
-  const month = parseInt(parts[1], 10) || 1;
-  const day = parseInt(parts[2], 10) || 1;
+  const parsed = parseIndianDate(dobStr);
+  const year = parsed?.isValid ? parsed.year : 0;
+  const month = parsed?.isValid ? parsed.month : 0;
+  const day = parsed?.isValid ? parsed.day : 0;
 
-  const driver = reduceToSingleDigit(day);
+  const driver = day > 0 ? reduceToSingleDigit(day) : 0;
   const cleanDob = dobStr.replace(/[^0-9]/g, '');
   const dobSum = cleanDob.split('').reduce((acc, char) => acc + parseInt(char, 10), 0);
   const conductor = reduceToSingleDigit(dobSum);

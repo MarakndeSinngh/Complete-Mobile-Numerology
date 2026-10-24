@@ -16,6 +16,7 @@ import { PAIR_MEANINGS } from '../services/pairMeanings';
 import { HINDI_PAIR_MEANINGS } from '../services/hindiPairs';
 import { checkMobileDOBCompatibility } from '../services/numerologyEngine';
 import { formatDateIndian } from '../utils/dateUtils';
+import { buildNormalizedNumerologyReport, NormalizedNumerologyReport } from '../core/normalizedReport';
 
 interface MobileDiagnosticsPanelProps {
   personalDetails: PersonalDetails;
@@ -138,6 +139,31 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
 }) => {
   // Use remedies from prop or fallback
   const internalRemedies = remedies;
+
+  const isAdmin = React.useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const search = window.location.search || '';
+      if (search.includes('admin=true') || search.includes('admin_test=true')) return true;
+      if (localStorage.getItem('leo_admin_mode') === 'true') return true;
+    } catch {
+      return false;
+    }
+    return false;
+  }, []);
+
+  const normalizedReport: NormalizedNumerologyReport = React.useMemo(() => {
+    return buildNormalizedNumerologyReport(
+      null,
+      {
+        name: personalDetails?.name || '',
+        dob: personalDetails?.dob || '',
+        mobile: personalDetails?.mobile || mobileData?.mobileNumber || '',
+        gender: (personalDetails?.gender as any) || 'MALE'
+      },
+      isAdmin
+    );
+  }, [personalDetails, mobileData, isAdmin]);
 
   const [activeSubSection, setActiveSubSection] = useState<string>('hero');
   const [expandedCollapsible, setExpandedCollapsible] = useState<Record<string, boolean>>({
@@ -373,9 +399,11 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
           
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 relative z-10">
             <div className="space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D97706]/10 text-[#D97706] border border-[#D97706]/20 rounded-full font-mono text-[9px] uppercase tracking-widest font-bold">
-                <Sparkles className="w-3 h-3 text-amber-600 animate-spin-slow" /> Luxury Astro Diagnostics Installed
-              </div>
+              {isAdmin && (
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D97706]/10 text-[#D97706] border border-[#D97706]/20 rounded-full font-mono text-[9px] uppercase tracking-widest font-bold">
+                  <Sparkles className="w-3 h-3 text-amber-600 animate-spin-slow" /> Luxury Astro Diagnostics Installed
+                </div>
+              )}
               
               <h2 className="font-cinzel text-3xl md:text-5xl font-black text-[#1F2937] tracking-wide uppercase leading-none">
                 {isQuickMode ? "Quick Mobile Scan" : personalDetails.name}
@@ -457,15 +485,18 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
                   Mobile & Birth Grid Compatibility Check
                 </h3>
               </div>
-              <div className="flex items-center gap-3 bg-[#FDFCF7] border border-[#D97706]/20 px-4 py-2.5 rounded-2xl shrink-0">
-                <div className="text-right">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-[#FDFCF7] border border-[#D97706]/20 px-4 py-2.5 rounded-2xl shrink-0">
+                <div className="text-left sm:text-right">
                   <span className="block text-[8px] font-mono text-[#6B7280] uppercase tracking-wider font-bold">Planetary Alignment</span>
                   <span className="text-xs font-bold text-[#D97706] block">
-                    {compatibility.rating}
+                    {compatibility.rating.replace(/Highly Auspicious/g, 'Very Favorable').replace(/100%/g, '')}
+                  </span>
+                  <span className="block text-[8px] font-mono text-slate-500 mt-0.5">
+                    युग्म विश्लेषण: {normalizedReport.mobile.positivePairsCount} शुभ • {normalizedReport.mobile.neutralPairsCount} सामान्य • {normalizedReport.mobile.challengingPairsCount} सावधानी
                   </span>
                 </div>
-                <div className="w-10 h-10 bg-[#D97706] text-white rounded-xl flex items-center justify-center font-playfair text-base font-black shadow-md shadow-[#D97706]/20">
-                  {compatibility.score}%
+                <div className="px-3 py-1.5 bg-[#D97706] text-white rounded-xl flex items-center justify-center font-mono text-xs font-black shadow-xs">
+                  {Math.min(95, compatibility.score)}% सामंजस्य
                 </div>
               </div>
             </div>
@@ -478,6 +509,10 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
                 <p className="text-base text-slate-800 leading-relaxed font-sans">
                   {compatibility.verdict}
                 </p>
+                <div className="bg-amber-50/60 border border-amber-200/50 p-3 rounded-2xl text-[11px] font-mono text-slate-700 space-y-1">
+                  <div className="font-bold text-[#92400E]">पारदर्शी गणना सूत्र (Transparent Formula):</div>
+                  <div>{normalizedReport.mobile.formulaDescription}</div>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div className="bg-[#FDFCF7] border border-[#E5D7C6]/40 p-4 rounded-2xl space-y-1">
                     <span className="text-[9px] font-mono text-[#6B7280] uppercase tracking-wider font-bold block">Driver Number (Mulank) Match</span>
@@ -787,11 +822,13 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
                 A visual 3x3 spatial mapping showing where the active digits of your mobile number align within the energetic zones of your life. Color-coded by their planetary frequency under Chaldean cosmic rules.
               </p>
             </div>
-            <div className="shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/10 text-[#D97706] border border-[#D97706]/20 rounded-full font-mono text-[9px] uppercase tracking-wider font-extrabold bg-[#FDFCF7]">
-                <Compass className="w-3.5 h-3.5 text-amber-600" /> Active Grid Telemetry
-              </span>
-            </div>
+            {isAdmin && (
+              <div className="shrink-0">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/10 text-[#D97706] border border-[#D97706]/20 rounded-full font-mono text-[9px] uppercase tracking-wider font-extrabold bg-[#FDFCF7]">
+                  <Compass className="w-3.5 h-3.5 text-amber-600" /> Active Grid Telemetry
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

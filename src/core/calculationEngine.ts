@@ -84,12 +84,12 @@ export function generateCompleteNumerologyProfile(input: CompleteProfileInput): 
   const bhagyank = calculateBhagyank(dob);
   const driver = mulank;
 
-  // Standardize DOB for display
+  // Standardize DOB for display (zero fallback)
   const standardDOB = formatDateForDisplay(dob);
   const parsedDate = parseIndianDate(dob);
-  const parsedDay = parsedDate?.isValid ? parsedDate.day : 1;
-  const parsedYear = parsedDate?.isValid ? parsedDate.year : 1990;
-  const dobDigits = parsedDate?.isValid && parsedDate.digits ? parsedDate.digits : [1, 9, 9, 0];
+  const parsedDay = parsedDate?.isValid ? parsedDate.day : 0;
+  const parsedYear = parsedDate?.isValid ? parsedDate.year : 0;
+  const dobDigits = parsedDate?.isValid && parsedDate.digits ? parsedDate.digits : [];
   const compoundDOBSum = dobDigits.reduce((acc, d) => acc + d, 0);
 
   // 2. Grids

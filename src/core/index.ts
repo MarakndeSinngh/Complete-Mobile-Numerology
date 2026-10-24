@@ -33,4 +33,5 @@ export * from './calculationEngine';
 export * from './expertConsultationEngine';
 export * from './crossPatternEngine';
 export * from './advancedInsightEngine';
+export * from './normalizedReport';
 export { getProfileIsolationKey, formatIndianDOB, formatLocalizedDate, formatLocalizedTime, formatLocalizedDateTime } from '../utils/localeUtils';

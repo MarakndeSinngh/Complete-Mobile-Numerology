@@ -57,6 +57,7 @@ import { ReportAccessGate } from './ReportAccessGate';
 import { ReportAccessService } from '../services/reportAccessService';
 import { Lock, Unlock, Gift } from 'lucide-react';
 import { buildAddendumConsultationDossier } from '../core/addendumConsultationModel';
+import { buildNormalizedNumerologyReport, NormalizedNumerologyReport } from '../core/normalizedReport';
 import { AddendumConsultationSections } from './AddendumConsultationSections';
 
 interface MasterReportUnifiedProps {
@@ -240,6 +241,31 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
     return AdvancedInsightEngine.generateDossier(profile);
   }, [profile]);
 
+  const isAdmin = React.useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const search = window.location.search || '';
+      if (search.includes('admin=true') || search.includes('admin_test=true')) return true;
+      if (localStorage.getItem('leo_admin_mode') === 'true') return true;
+    } catch {
+      return false;
+    }
+    return false;
+  }, []);
+
+  const normalizedReport: NormalizedNumerologyReport = React.useMemo(() => {
+    return buildNormalizedNumerologyReport(
+      profile,
+      {
+        name: personalDetails?.name || profile?.identity?.fullName || '',
+        dob: personalDetails?.dob || profile?.identity?.dob || '',
+        mobile: personalDetails?.mobile || profile?.identity?.mobile || '',
+        gender: personalDetails?.gender || profile?.identity?.gender || 'MALE'
+      },
+      isAdmin
+    );
+  }, [profile, personalDetails, isAdmin]);
+
   // ADDENDUM: 16-Section Consultation Dossier (Raajeev Singh Chauhann Student Sample Model)
   const addendumDossier = React.useMemo(() => {
     return buildAddendumConsultationDossier(profile, (language === 'hi' ? 'hi' : 'en') as 'hi' | 'en', {
@@ -249,9 +275,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
         mobile: personalDetails?.mobile || profile?.identity?.mobile || '',
         gender: personalDetails?.gender || profile?.identity?.gender || 'MALE'
       },
-      isAdmin: false
+      isAdmin
     });
-  }, [profile, personalDetails, language]);
+  }, [profile, personalDetails, language, isAdmin]);
 
   const [selectedProvenanceInsight, setSelectedProvenanceInsight] = useState<AdvancedInsight | null>(null);
   const [showDebugProvenanceModal, setShowDebugProvenanceModal] = useState<boolean>(false);
@@ -445,8 +471,13 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
     }
   };
 
-  // Page-Aware Multi-Page A4 PDF Export (prevents mid-card/mid-paragraph cuts & keeps headings attached)
-  const handleExportPDF = async () => {
+  // Print-CSS based native browser output (Selectable text, zero clipping, < 3 MB)
+  const handleExportPDF = () => {
+    window.print();
+  };
+
+  // Disabled html2canvas slicing in favor of native print-CSS
+  const _disabledExportPDF = async () => {
     if (!reportRef.current) return;
     setPdfGenerating(true);
     const element = reportRef.current;
@@ -717,11 +748,11 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <button
             type="button"
             onClick={handleExportPDF}
-            disabled={pdfGenerating}
-            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#D97706] hover:bg-[#B45309] text-white shadow-sm hover:shadow transition-all cursor-pointer disabled:opacity-50"
+            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#D97706] hover:bg-[#B45309] text-white shadow-sm hover:shadow transition-all cursor-pointer"
+            title="Print or Save as PDF"
           >
-            <Download className="w-4 h-4" />
-            <span>{pdfGenerating ? 'Generating Master PDF...' : 'Download Master PDF'}</span>
+            <Printer className="w-4 h-4" />
+            <span>Print / Save as PDF</span>
           </button>
         </div>
       </div>
@@ -1102,7 +1133,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 01</span>
-                <span className="text-[10px] font-mono text-stone-600 bg-stone-100 px-2 py-0.5 rounded font-bold border border-stone-200">Sample Section 3 & 8: Executive Core</span>
+                {isAdmin && (
+                  <span className="text-[10px] font-mono text-stone-600 bg-stone-100 px-2 py-0.5 rounded font-bold border border-stone-200">Sample Section 3 & 8: Executive Core</span>
+                )}
               </div>
               <h3 className="font-playfair text-xl md:text-2xl font-bold text-[#1F2937]">Executive Summary & Consultant Snapshot (कार्यकारी सारांश)</h3>
             </div>
@@ -1340,7 +1373,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 02</span>
-              <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 1: Driver & Conductor Analysis</span>
+              {isAdmin && (
+                <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 1: Driver & Conductor Analysis</span>
+              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Core Numbers, Tithi Frequency & Planetary Aspect (मूलांक, भाग्यांक एवं ग्रह दृष्टि)</h3>
           </div>
@@ -1473,7 +1508,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 03 – 07</span>
-              <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 4 & 5: Lo Shu Natal Matrix & Number Frequencies</span>
+              {isAdmin && (
+                <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 4 & 5: Lo Shu Natal Matrix & Number Frequencies</span>
+              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
               Birth Lo Shu Grid vs. Enhanced LeoFamily Grid & Per-Number Frequency Analysis
@@ -1672,7 +1709,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 08 & 09</span>
-              <span className="text-[10px] font-mono text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-bold">Sample Section 5: Planes & Arrows of Pythagoras</span>
+              {isAdmin && (
+                <span className="text-[10px] font-mono text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-bold">Sample Section 5: Planes & Arrows of Pythagoras</span>
+              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Planes of Expression & Master Arrows</h3>
           </div>
@@ -1787,7 +1826,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 10 – 12</span>
-              <span className="text-[10px] font-mono text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded font-bold">Sample Section 2: Core Traits & 81 Vedic Planetary Yogas</span>
+              {isAdmin && (
+                <span className="text-[10px] font-mono text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded font-bold">Sample Section 2: Core Traits & 81 Vedic Planetary Yogas</span>
+              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">81 Combinations, Karmic Matrix, Life Challenges & Archetype</h3>
           </div>
@@ -1924,7 +1965,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 13 – 17</span>
-                <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 3 & 8: Life Domains & Professional Aptitude</span>
+                {isAdmin && (
+                  <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 3 & 8: Life Domains & Professional Aptitude</span>
+                )}
               </div>
               <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Psychological, Education, Career, Wealth & Family Matrices</h3>
             </div>
@@ -2118,7 +2161,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 18</span>
-              <span className="text-[10px] font-mono text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded font-bold">Sample Section 7: Mobile Numerology & 81-Pair Matrix</span>
+              {isAdmin && (
+                <span className="text-[10px] font-mono text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded font-bold">Sample Section 7: Mobile Numerology & 81-Pair Matrix</span>
+              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Mobile Numerology Diagnostics (मोबाइल अंक विश्लेषण)</h3>
           </div>
@@ -2230,7 +2275,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 19 – 21</span>
-              <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 6: Name Numerology & Spelling Balance</span>
+              {isAdmin && (
+                <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 6: Name Numerology & Spelling Balance</span>
+              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Name Numerology (Chaldean & Pythagorean Engines)</h3>
           </div>
@@ -2342,7 +2389,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 22 – 24</span>
-              <span className="text-[10px] font-mono text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded font-bold">Sample Section 10: Numero Vastu & Spatial Orientation</span>
+              {isAdmin && (
+                <span className="text-[10px] font-mono text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded font-bold">Sample Section 10: Numero Vastu & Spatial Orientation</span>
+              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Numero Vastu, Kua & Directional Alignment</h3>
           </div>
@@ -2451,7 +2500,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 25 – 27</span>
-              <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 11: Personal Year & Vedic Timing Analysis</span>
+              {isAdmin && (
+                <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 11: Personal Year & Vedic Timing Analysis</span>
+              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Time Cycles, Vedic Mahadasha, Pinnacles, Event Windows & Monthly Forecast</h3>
           </div>
@@ -3616,7 +3667,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 30</span>
-                <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 9: Consolidated Remedies & Harmonization</span>
+                {isAdmin && (
+                  <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 9: Consolidated Remedies & Harmonization</span>
+                )}
               </div>
               <h3 className="font-playfair text-xl font-bold text-[#1F2937]">21–22. Consolidated Traditional Remedies & Action Plan</h3>
             </div>
@@ -3790,7 +3843,9 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase text-amber-400 font-bold tracking-wider">Chapters 31 – 32</span>
-                <span className="text-[10px] font-mono text-amber-200 bg-white/10 px-2 py-0.5 rounded font-bold">Sample Section 9: 90-Day Action Roadmap & Executive Guidance</span>
+                {isAdmin && (
+                  <span className="text-[10px] font-mono text-amber-200 bg-white/10 px-2 py-0.5 rounded font-bold">Sample Section 9: 90-Day Action Roadmap & Executive Guidance</span>
+                )}
               </div>
               <h3 className="font-playfair text-xl md:text-2xl font-bold text-white">
                 23. LeoFamily Final Expert Consultation Summary (अंतिम परामर्श निष्कर्ष)
@@ -4068,11 +4123,11 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <button
             type="button"
             onClick={handleExportPDF}
-            disabled={pdfGenerating}
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-[#D97706] hover:bg-[#B45309] text-white shadow-sm transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-[#D97706] hover:bg-[#B45309] text-white shadow-sm transition-all cursor-pointer"
+            title="Print or Save as PDF"
           >
-            <Download className="w-4 h-4" />
-            <span>{pdfGenerating ? 'Generating...' : 'Download Master PDF'}</span>
+            <Printer className="w-4 h-4" />
+            <span>Print / Save as PDF</span>
           </button>
         </div>
       </div>

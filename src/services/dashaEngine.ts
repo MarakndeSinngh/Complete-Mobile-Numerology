@@ -1,4 +1,5 @@
 import { reduceToSingleDigit } from './numerologyEngine';
+import { parseIndianDate } from '../utils/dateUtils';
 
 export interface DashaPeriod {
   planet: number;
@@ -119,12 +120,12 @@ const PLANET_DASHA_DESCS: Record<number, {
 };
 
 export function calculateDashaAndYearForecast(dobStr: string, currentCalYear: number = 2026): DashaAnalysisReport {
-  const parts = dobStr.split('-');
-  const bYear = parseInt(parts[0], 10) || 1990;
-  const month = parseInt(parts[1], 10) || 1;
-  const day = parseInt(parts[2], 10) || 1;
+  const parsed = parseIndianDate(dobStr);
+  const bYear = parsed?.isValid ? parsed.year : 0;
+  const month = parsed?.isValid ? parsed.month : 0;
+  const day = parsed?.isValid ? parsed.day : 0;
 
-  const currentAge = currentCalYear - bYear;
+  const currentAge = bYear > 0 ? (currentCalYear - bYear) : 0;
 
   // Single reduction helpers
   const p1 = reduceToSingleDigit(day);

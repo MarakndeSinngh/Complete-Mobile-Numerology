@@ -461,7 +461,7 @@ export function analyzeVehicleNumerologyPro(input: VehicleAnalysisInput): Vehicl
   }
 
   // 6. Numero Vastu & Kua
-  const birthYear = parsedOwnerDob ? parsedOwnerDob.year : 1990;
+  const birthYear = parsedOwnerDob?.isValid ? parsedOwnerDob.year : 0;
   const userGender = input.gender || 'MALE';
   const kuaProfile: KuaProfile = calculateKuaNumber(birthYear, userGender);
 

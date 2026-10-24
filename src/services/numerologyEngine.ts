@@ -102,15 +102,14 @@ const COMPOUND_RATINGS: Record<number, { rating: 'EXCELLENT' | 'GOOD' | 'AVOID' 
 
 export function analyzeDateOfBirth(dobStr: string, name: string): DOBAnalysis {
   const parsed = parseIndianDate(dobStr);
-  const parts = dobStr.split('-');
-  const year = parsed ? parsed.year : (parseInt(parts[0], 10) || 1990);
-  const month = parsed ? parsed.month : (parseInt(parts[1], 10) || 1);
-  const day = parsed ? parsed.day : (parseInt(parts[2], 10) || 1);
+  const year = parsed?.isValid ? parsed.year : 0;
+  const month = parsed?.isValid ? parsed.month : 0;
+  const day = parsed?.isValid ? parsed.day : 0;
 
   // Reduced parts
-  const dayReduced = reduceToSingleDigit(day);
-  const monthReduced = reduceToSingleDigit(month);
-  const yearReduced = reduceToSingleDigit(year);
+  const dayReduced = day > 0 ? reduceToSingleDigit(day) : 0;
+  const monthReduced = month > 0 ? reduceToSingleDigit(month) : 0;
+  const yearReduced = year > 0 ? reduceToSingleDigit(year) : 0;
 
   // Conductor Number (Bhagyank)
   // Sum of all digits of DOB (standard Indian style)

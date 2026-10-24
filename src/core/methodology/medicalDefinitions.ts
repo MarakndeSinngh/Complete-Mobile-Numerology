@@ -980,6 +980,20 @@ const PLANETARY_ENEMIES: Record<number, number[]> = {
 };
 
 export function getDashaCompatibility(mahaLord: number, antarLord: number): DashaCompatibilityResult {
+  if (mahaLord <= 0 || antarLord <= 0) {
+    return {
+      mahadashaLord: mahaLord,
+      antardashaLord: antarLord,
+      status: 'NEUTRAL',
+      statusHi: 'अनिर्धारित (वैध जन्मतिथि आवश्यक)',
+      relationshipName: 'अनिर्धारित (Undefined)',
+      explanationHi: 'वैध जन्मतिथि दर्ज करने पर महादशा-अंतर्दशा सामंजस्य उपलब्ध होगा।',
+      adviceHi: 'वैध जन्मतिथि दर्ज करें।',
+      sourceDocument: 'Medical Numerology Day 2 (Eng & Hindi).pdf',
+      pageNumber: 2
+    };
+  }
+
   if (mahaLord === antarLord) {
     return {
       mahadashaLord: mahaLord,

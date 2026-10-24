@@ -2,6 +2,7 @@ import { DOBAnalysis, NameAnalysis, MobileAnalysis, remediesAdvice } from '../ty
 import { getCompoundDetails, CompoundInterpretation } from './compoundDatabase';
 import { computeLoshuAnalysis } from './loshuEngine';
 import { calculateAdvancedCompatibility, AdvancedCompatibilityReport } from './compatibilityKnowledgeBase';
+import { parseIndianDate } from '../utils/dateUtils';
 
 export interface FullConsultationReport {
   summary: string;
@@ -25,10 +26,10 @@ export function generateFullConsultationReport(
   mobile: string
 ): FullConsultationReport {
   // Pre-calculations
-  const parts = dob.split('-');
-  const year = parseInt(parts[0], 10) || 1990;
-  const month = parseInt(parts[1], 10) || 1;
-  const day = parseInt(parts[2], 10) || 1;
+  const parsed = parseIndianDate(dob);
+  const year = parsed?.isValid ? parsed.year : 0;
+  const month = parsed?.isValid ? parsed.month : 0;
+  const day = parsed?.isValid ? parsed.day : 0;
 
   // Reduced parts
   const d1 = Math.floor(day / 10);

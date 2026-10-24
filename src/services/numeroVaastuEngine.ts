@@ -1,5 +1,6 @@
 import { reduceToSingleDigit } from './numerologyEngine';
 import { computeLoshuAnalysis } from './loshuEngine';
+import { parseIndianDate } from '../utils/dateUtils';
 
 export interface VaastuDirectionDetails {
   direction: string;
@@ -95,10 +96,10 @@ export function calculateKuaNumber(year: number, gender: 'MALE' | 'FEMALE' | 'OT
 }
 
 export function generateNumeroVaastuReport(dobStr: string, gender: 'MALE' | 'FEMALE' | 'OTHER' = 'MALE', name: string = ''): NumeroVaastuReport {
-  const parts = dobStr.split('-');
-  const year = parseInt(parts[0], 10) || 1990;
+  const parsed = parseIndianDate(dobStr);
+  const year = parsed?.isValid ? parsed.year : (parseInt(dobStr.split(/[-/.]/)[0], 10) || 0);
 
-  const kuaNumber = calculateKuaNumber(year, gender);
+  const kuaNumber = year > 0 ? calculateKuaNumber(year, gender) : 0;
   const groupType = [1, 3, 4, 9].includes(kuaNumber) ? 'EAST_GROUP' : 'WEST_GROUP';
   const groupDescription = groupType === 'EAST_GROUP' 
     ? `ईस्ट ग्रुप (East Group): आपकी ऊर्जा पूर्व, आग्नेय (दक्षिण-पूर्व), उत्तर और दक्षिण दिशाओं के साथ गहरा सामंजस्य रखती है। अपने वर्कस्पेस और मुख्य द्वार को इन दिशाओं के अनुकूल रखने से कार्य में गति और समृद्धि मिलती है।`

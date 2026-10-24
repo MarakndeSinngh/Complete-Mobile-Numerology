@@ -37,6 +37,20 @@ export interface KuaProfile {
 }
 
 export function calculateKuaNumber(birthYear: number, gender: 'MALE' | 'FEMALE' | 'OTHER'): KuaProfile {
+  if (!birthYear || birthYear < 1900 || birthYear > 2100) {
+    return {
+      kuaNumber: 0,
+      gender,
+      group: 'EAST_GROUP',
+      element: 'Neutral',
+      trigram: 'None',
+      favourableDirections: { shengChi: 'उत्तर (North)', tianYi: 'पूर्व (East)', yanNian: 'दक्षिण (South)', fuWei: 'दक्षिण-पूर्व (South-East)' },
+      unfavourableDirections: { huoHai: 'उत्तर-पश्चिम (North-West)', wuGui: 'पश्चिम (West)', liuSha: 'उत्तर-पूर्व (North-East)', jueMing: 'दक्षिण-पश्चिम (South-West)' },
+      favorableDirections: [],
+      unfavorableDirections: [],
+      summary: 'वैध जन्म वर्ष दर्ज करने पर कुआ अंक व दिशात्मक ऊर्जा का निर्धारण होता है।'
+    };
+  }
   // Sum all 4 digits of birth year to single digit
   const yearSum = String(Math.abs(birthYear))
     .split('')

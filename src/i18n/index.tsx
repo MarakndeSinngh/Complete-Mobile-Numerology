@@ -9,6 +9,7 @@ import { Globe, ChevronDown, Check } from 'lucide-react';
 
 const DICTIONARIES: Record<SupportedLanguage, TranslationDictionary> = {
   hi,
+  'hi-pure': hi,
   en,
   mr,
   bn,
@@ -33,7 +34,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         const stored = localStorage.getItem(STORAGE_KEY) as SupportedLanguage | null;
-        if (stored && ['hi', 'en', 'mr', 'bn', 'gu'].includes(stored)) {
+        if (stored && ['hi', 'hi-pure', 'en', 'mr', 'bn', 'gu'].includes(stored)) {
           return stored;
         }
       }

@@ -31,7 +31,7 @@ const AstroDashboard: React.FC<AstroDashboardProps> = ({ dobData, nameData, mobi
     if (profile?.enhancedGrid) {
       return profile.enhancedGrid;
     }
-    const bg = buildBirthGrid((dobData as any).dob || fullProfile?.identity?.dob || '1990-01-01');
+    const bg = buildBirthGrid((dobData as any).dob || fullProfile?.identity?.dob || '');
     const eg = buildEnhancedGrid(bg, dobData.birthNumber, dobData.lifePathNumber);
     return eg.flatGrid;
   }, [profile, dobData]);

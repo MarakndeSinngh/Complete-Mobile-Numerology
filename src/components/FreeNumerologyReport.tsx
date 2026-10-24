@@ -15,9 +15,8 @@ import { calculatePersonalYearNumber } from '../core/luckyDatesEngine';
 import { calculateKuaNumber } from '../core/kuaEngine';
 import { parseIndianDate, formatDateIndian } from '../utils/dateUtils';
 import { buildAddendumConsultationDossier } from '../core/addendumConsultationModel';
+import { buildNormalizedNumerologyReport, NormalizedNumerologyReport } from '../core/normalizedReport';
 import { AddendumConsultationSections } from './AddendumConsultationSections';
-import { jsPDF } from 'jspdf';
-import html2canvas from 'html2canvas';
 import {
   Sparkles,
   Compass,
@@ -93,6 +92,31 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
   // Expert Consultation Dossier
   const expertDossier = useMemo(() => deriveExpertConsultationDossier(profile), [profile]);
 
+  const isAdmin = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const search = window.location.search || '';
+      if (search.includes('admin=true') || search.includes('admin_test=true')) return true;
+      if (localStorage.getItem('leo_admin_mode') === 'true') return true;
+    } catch {
+      return false;
+    }
+    return false;
+  }, []);
+
+  const normalizedReport: NormalizedNumerologyReport = useMemo(() => {
+    return buildNormalizedNumerologyReport(
+      profile,
+      {
+        name: personalDetails?.name || identity?.fullName || '',
+        dob: personalDetails?.dob || identity?.dob || '',
+        mobile: personalDetails?.mobile || identity?.mobile || '',
+        gender: personalDetails?.gender || identity?.gender || 'MALE'
+      },
+      isAdmin
+    );
+  }, [profile, personalDetails, identity, isAdmin]);
+
   // ADDENDUM: 16-Section Consultation Dossier (Raajeev Singh Chauhann Student Sample Model)
   const addendumDossier = useMemo(() => {
     return buildAddendumConsultationDossier(profile, (language === 'hi' ? 'hi' : 'en') as 'hi' | 'en', {
@@ -102,9 +126,9 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
         mobile: personalDetails?.mobile || identity?.mobile || '',
         gender: personalDetails?.gender || identity?.gender || 'MALE'
       },
-      isAdmin: false
+      isAdmin
     });
-  }, [profile, personalDetails, identity, language]);
+  }, [profile, personalDetails, identity, language, isAdmin]);
 
   // Personal Year (Authoritative single-source calculation; suppressed when DOB is invalid)
   const currentYear = new Date().getFullYear();
@@ -161,164 +185,13 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
   const hasPartialOrInvalidMobile = rawMobile.length > 0 && !isValidTenDigitMobile;
   const hasProvidedMobile = Boolean(isValidTenDigitMobile && mobileAnalysis);
 
-  // Page-Aware A4 PDF Export (prevents cutting cards, text lines, or detaching headings)
-  const handleExportPDF = async () => {
-    if (!reportRef.current) return;
+  // Print-CSS based PDF Export (selectable text, clean A4 paging, zero slicing artifacts)
+  const handleExportPDF = () => {
     setPdfGenerating(true);
-    const element = reportRef.current;
-    try {
-      window.scrollTo({ top: 0, behavior: 'instant' as any });
-      element.classList.add('pdf-exporting');
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-      // Ensure all images (including BrandLogo /logo.jpg) are loaded
-      const imgs = Array.from(element.querySelectorAll('img'));
-      await Promise.all(
-        imgs.map((img) =>
-          img.complete
-            ? Promise.resolve()
-            : new Promise<void>((res) => {
-                img.onload = () => res();
-                img.onerror = () => res();
-              })
-        )
-      );
-
-      const rootRect = element.getBoundingClientRect();
-      const domWidth = rootRect.width || 1000;
-      const domHeight = element.scrollHeight;
-
-      // A4 geometry in mm: 210 x 297, margins: 10mm left/right, 13mm top, 15mm bottom
-      const pageWidthMm = 210;
-      const pageHeightMm = 297;
-      const marginX = 10;
-      const marginTop = 13;
-      const marginBottom = 15;
-      const contentWidthMm = pageWidthMm - marginX * 2; // 190mm
-      const maxContentHeightMm = pageHeightMm - marginTop - marginBottom; // 269mm
-      const maxPageDomHeight = (maxContentHeightMm / contentWidthMm) * domWidth;
-
-      // Collect indivisible atomic blocks and heading keep-with-next zones in DOM coordinates
-      const atomicIntervals: Array<{ top: number; bottom: number }> = [];
-      const atomicNodes = element.querySelectorAll(
-        'p, li, tr, blockquote, .rounded-xl, .rounded-2xl, .grid > div'
-      );
-      atomicNodes.forEach((node) => {
-        const el = node as HTMLElement;
-        if (el.offsetParent === null) return;
-        const r = el.getBoundingClientRect();
-        const top = r.top - rootRect.top;
-        const bottom = r.bottom - rootRect.top;
-        const h = bottom - top;
-        if (h > 4 && h <= maxPageDomHeight * 0.72) {
-          atomicIntervals.push({ top, bottom });
-        }
-      });
-
-      const headingNodes = element.querySelectorAll('h1, h2, h3, h4, section > div:first-child');
-      headingNodes.forEach((node) => {
-        const el = node as HTMLElement;
-        if (el.offsetParent === null) return;
-        const r = el.getBoundingClientRect();
-        const top = r.top - rootRect.top;
-        const bottom = r.bottom - rootRect.top;
-        if (bottom - top > 4 && bottom - top <= 180) {
-          atomicIntervals.push({ top: Math.max(0, top - 8), bottom: Math.min(domHeight, bottom + 110) });
-        }
-      });
-
-      // Compute safe page break Y coordinates in DOM pixels
-      const pageBreaks: number[] = [0];
-      let curY = 0;
-      while (curY + maxPageDomHeight < domHeight - 8) {
-        let candidateY = curY + maxPageDomHeight;
-        const minAllowedY = curY + maxPageDomHeight * 0.35;
-
-        let adjusted = true;
-        let guard = 0;
-        while (adjusted && guard < 60) {
-          adjusted = false;
-          guard++;
-          for (const box of atomicIntervals) {
-            if (box.top + 2 < candidateY && box.bottom - 2 > candidateY) {
-              if (box.top - 6 >= minAllowedY) {
-                candidateY = box.top - 6;
-                adjusted = true;
-                break;
-              }
-            }
-          }
-        }
-        pageBreaks.push(candidateY);
-        curY = candidateY;
-      }
-      pageBreaks.push(domHeight);
-
-      const scale = 2;
-      const fullCanvas = await html2canvas(element, {
-        scale,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#FAF8F5',
-        ignoreElements: (el) =>
-          el.classList?.contains('no-print') || el.tagName === 'BUTTON'
-      });
-
-      const ratio = fullCanvas.width / domWidth;
-      const pdf = new jsPDF('p', 'mm', 'a4');
-      const totalPages = pageBreaks.length - 1;
-
-      for (let i = 0; i < totalPages; i++) {
-        if (i > 0) pdf.addPage();
-        const sliceStartDom = pageBreaks[i];
-        const sliceEndDom = pageBreaks[i + 1];
-        const sliceDomH = Math.max(1, sliceEndDom - sliceStartDom);
-
-        const sy = Math.max(0, Math.floor(sliceStartDom * ratio));
-        const sh = Math.min(fullCanvas.height - sy, Math.ceil(sliceDomH * ratio));
-
-        const pageCanvas = document.createElement('canvas');
-        pageCanvas.width = fullCanvas.width;
-        pageCanvas.height = sh;
-        const ctx = pageCanvas.getContext('2d');
-        if (ctx) {
-          ctx.fillStyle = '#FAF8F5';
-          ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
-          ctx.drawImage(fullCanvas, 0, sy, fullCanvas.width, sh, 0, 0, fullCanvas.width, sh);
-        }
-
-        const sliceImg = pageCanvas.toDataURL('image/jpeg', 0.94);
-        const sliceHeightMm = Math.min(maxContentHeightMm, (sliceDomH / domWidth) * contentWidthMm);
-
-        // Running Header
-        pdf.setFont('helvetica', 'normal');
-        pdf.setFontSize(7.5);
-        pdf.setTextColor(120, 113, 108);
-        pdf.text('LEOFAMILY VEDIC & CHALDEAN NUMEROLOGY DOSSIER (FREE CONSULTATION REPORT)', marginX, 8.5);
-        pdf.text(`DOB: ${hasValidDob ? formattedDob : 'N/A'}`, pageWidthMm - marginX, 8.5, { align: 'right' });
-        pdf.setDrawColor(231, 229, 228);
-        pdf.line(marginX, 10, pageWidthMm - marginX, 10);
-
-        // Page Slice Image
-        pdf.addImage(sliceImg, 'JPEG', marginX, marginTop, contentWidthMm, sliceHeightMm, undefined, 'FAST');
-
-        // Running Footer & Page Number
-        pdf.setDrawColor(231, 229, 228);
-        pdf.line(marginX, pageHeightMm - 10.5, pageWidthMm - marginX, pageHeightMm - 10.5);
-        pdf.setFontSize(7.5);
-        pdf.setTextColor(120, 113, 108);
-        pdf.text('LeoFamily Astro-Numerology Authority • Authentic Calculation & Interpretation', marginX, pageHeightMm - 6.5);
-        pdf.text(`Page ${i + 1} of ${totalPages}`, pageWidthMm - marginX, pageHeightMm - 6.5, { align: 'right' });
-      }
-
-      const safeName = (rawName || 'Seeker').replace(/[^a-zA-Z0-9]/g, '_');
-      pdf.save(`LeoFamily_Free_Numerology_Report_${safeName}.pdf`);
-    } catch (err) {
-      console.error('PDF generation error:', err);
-    } finally {
-      element.classList.remove('pdf-exporting');
+    setTimeout(() => {
+      window.print();
       setPdfGenerating(false);
-    }
+    }, 150);
   };
 
   return (
@@ -345,20 +218,11 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#FAF5EE] text-[#78350F] border border-[#FDE68A] hover:bg-[#FEF3C7] transition-all cursor-pointer"
-            title="प्रिंट करें"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#D97706] hover:bg-[#B45309] text-white shadow-xs transition-all cursor-pointer"
+            title="Print or Save as PDF"
           >
-            <Printer className="w-4 h-4 text-[#D97706]" />
-            <span>Print</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleExportPDF}
-            disabled={pdfGenerating}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#D97706] hover:bg-[#B45309] text-white shadow-xs transition-all cursor-pointer disabled:opacity-50"
-          >
-            <Download className="w-4 h-4" />
-            <span>{pdfGenerating ? 'Generating PDF...' : 'Download PDF'}</span>
+            <Printer className="w-4 h-4" />
+            <span>Print / Save as PDF</span>
           </button>
         </div>
       </div>

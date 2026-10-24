@@ -34,7 +34,7 @@ export const NumeroVastuDashboard: React.FC<NumeroVastuDashboardProps> = ({
   // Compute live Vastu Analysis
   const vastuData: UnifiedVastuAnalysis = useMemo(() => {
     return analyzeNumeroVastu({
-      dob: effectiveDOB || '2000-01-01',
+      dob: effectiveDOB || '',
       gender: effectiveGender,
       mulank,
       bhagyank,

@@ -15,6 +15,7 @@ import {
   ArrowMasterResult
 } from '../services/loshuMasterEngine';
 import { generateCompleteNumerologyProfile } from '../core';
+import { buildNormalizedNumerologyReport, NormalizedNumerologyReport } from '../core/normalizedReport';
 import { CompleteNumerologyProfile } from '../core/types';
 import { MANDATORY_WELLNESS_DISCLAIMER } from '../core/methodology';
 import { KarmicVedicAnalysisView } from './KarmicVedicAnalysisView';
@@ -128,6 +129,26 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
 
   // Selected Grid box for interactive detail drawer
   const [selectedBoxDigit, setSelectedBoxDigit] = useState<number | null>(5);
+
+  const isAdmin = React.useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const search = window.location.search || '';
+      if (search.includes('admin=true') || search.includes('admin_test=true')) return true;
+      if (localStorage.getItem('leo_admin_mode') === 'true') return true;
+    } catch {
+      return false;
+    }
+    return false;
+  }, []);
+
+  const normalizedReport: NormalizedNumerologyReport = React.useMemo(() => {
+    return buildNormalizedNumerologyReport(
+      completeProfile,
+      { name, dob, mobile: mobileNumber, gender },
+      isAdmin
+    );
+  }, [completeProfile, name, dob, mobileNumber, gender, isAdmin]);
 
   // Load history & initial profile values on mount
   useEffect(() => {
@@ -760,144 +781,146 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                     </div>
                   </div>
 
-                  {/* Dedicated calculateLoShuGrid Section */}
-                  <div className="col-span-1 md:col-span-2 pt-8 border-t border-[#E5E7EB] mt-4 space-y-6">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                      <div className="text-left space-y-1">
-                        <h5 className="font-cinzel text-base font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 fill-[#D97706]/20 text-[#D97706]" />
-                          मानक Lo Shu Grid गणना (`calculateLoShuGrid`)
-                        </h5>
-                        <p className="text-[11px] text-slate-500 max-w-2xl leading-relaxed">
-                          जन्म तारीख से सीधे निकाले गए नंबर, जिसमें शून्य को छोड़कर <strong>भाग्यांक (Conductor / Destiny)</strong> को भी शामिल किया गया है।
-                        </p>
-                      </div>
-                      
-                      <div className="flex flex-wrap gap-2 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => setCalcDob('05-08-1983')}
-                          className="px-3 py-1.5 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 text-[#D97706] font-mono text-[10px] font-bold rounded-xl transition cursor-pointer"
-                        >
-                          डिफ़ॉल्ट 05-08-1983 सेट करें
-                        </button>
-                        <button
-                          type="button"
-                          disabled={!dob}
-                          onClick={() => {
-                            if (dob) {
-                              setCalcDob(dob);
-                            }
-                          }}
-                          className={`px-3 py-1.5 border font-mono text-[10px] font-bold rounded-xl transition ${
-                            dob 
-                              ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700 cursor-pointer' 
-                              : 'bg-slate-50 border-slate-100 text-slate-400 cursor-not-allowed'
-                          }`}
-                        >
-                          ऊपर वाली जन्म तारीख उपयोग करें
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-50/50 border border-slate-100 p-6 rounded-3xl items-stretch">
-                      
-                      {/* Left calculation parameters */}
-                      <div className="lg:col-span-4 space-y-4 text-left flex flex-col justify-center">
-                        <div>
-                          <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block font-bold">जाँच हेतु जन्म तारीख (DOB)</span>
-                          <div className="flex gap-2 mt-1">
-                            <input
-                              type="text"
-                              value={calcDob}
-                              onChange={(e) => setCalcDob(e.target.value)}
-                              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 font-mono text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#D97706] focus:border-[#D97706]"
-                              placeholder="DD/MM/YYYY or YYYY-MM-DD"
-                            />
-                          </div>
+                  {/* Dedicated calculateLoShuGrid Section (Admin Only) */}
+                  {isAdmin && (
+                    <div className="col-span-1 md:col-span-2 pt-8 border-t border-[#E5E7EB] mt-4 space-y-6">
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div className="text-left space-y-1">
+                          <h5 className="font-cinzel text-base font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                            <Sparkles className="w-4 h-4 fill-[#D97706]/20 text-[#D97706]" />
+                            प्रशासक गणना उपकरण (Admin Lo Shu Matrix Diagnostics)
+                          </h5>
+                          <p className="text-[11px] text-slate-500 max-w-2xl leading-relaxed">
+                            आंतरिक डायग्नोस्टिक हेतु: जन्म तारीख से निकाले गए नंबर एवं <strong>भाग्यांक (Conductor)</strong> सत्यापन।
+                          </p>
                         </div>
-
-                        <div className="space-y-1.5 text-xs text-slate-600 font-mono">
-                          <div className="flex justify-between">
-                            <span>निकाला गया फॉर्मेट:</span>
-                            <span className="font-bold text-slate-800">{calculateLoShuGrid(calcDob).yyyymmdd}</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span>भाग्यांक (Conductor):</span>
-                            <span className="font-bold text-[#D97706] bg-[#D97706]/10 px-1.5 py-0.5 rounded">
-                              #{calculateLoShuGrid(calcDob).conductor}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Right calculation display */}
-                      <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                         
-                        {/* Present Numbers */}
-                        <div className="p-4 bg-white border border-slate-200/60 rounded-2xl flex flex-col justify-between text-left">
+                        <div className="flex flex-wrap gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setCalcDob('05-08-1983')}
+                            className="px-3 py-1.5 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 text-[#D97706] font-mono text-[10px] font-bold rounded-xl transition cursor-pointer"
+                          >
+                            डिफ़ॉल्ट 05-08-1983 सेट करें
+                          </button>
+                          <button
+                            type="button"
+                            disabled={!dob}
+                            onClick={() => {
+                              if (dob) {
+                                setCalcDob(dob);
+                              }
+                            }}
+                            className={`px-3 py-1.5 border font-mono text-[10px] font-bold rounded-xl transition ${
+                              dob 
+                                ? 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700 cursor-pointer' 
+                                : 'bg-slate-50 border-slate-100 text-slate-400 cursor-not-allowed'
+                            }`}
+                          >
+                            ऊपर वाली जन्म तारीख उपयोग करें
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-50/50 border border-slate-100 p-6 rounded-3xl items-stretch">
+                        
+                        {/* Left calculation parameters */}
+                        <div className="lg:col-span-4 space-y-4 text-left flex flex-col justify-center">
                           <div>
-                            <span className="text-[10px] font-mono text-emerald-600 uppercase tracking-wider block font-bold flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-                              मौजूद नंबर (Present Numbers)
-                            </span>
-                            <p className="text-[10px] text-slate-400 mt-0.5 leading-relaxed">
-                              जन्म तारीख और भाग्यांक के अद्वितीय अंक।
-                            </p>
+                            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block font-bold">जाँच हेतु जन्म तारीख (DOB)</span>
+                            <div className="flex gap-2 mt-1">
+                              <input
+                                type="text"
+                                value={calcDob}
+                                onChange={(e) => setCalcDob(e.target.value)}
+                                className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 font-mono text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#D97706] focus:border-[#D97706]"
+                                placeholder="DD/MM/YYYY or YYYY-MM-DD"
+                              />
+                            </div>
                           </div>
-                          
-                          <div className="flex flex-wrap gap-1.5 mt-4">
-                            {calculateLoShuGrid(calcDob).present.map((num) => (
-                              <div
-                                key={num}
-                                className="px-2.5 py-1 bg-emerald-50 border border-emerald-100 rounded-lg text-emerald-800 font-mono font-black text-xs flex items-center gap-1"
-                              >
-                                {num}
-                                <span className="text-[9px] font-normal text-emerald-500">
-                                  ({num === 1 ? 'Sun' : num === 2 ? 'Moon' : num === 3 ? 'Jup' : num === 4 ? 'Rah' : num === 5 ? 'Mer' : num === 6 ? 'Ven' : num === 7 ? 'Ket' : num === 8 ? 'Sat' : 'Mar'})
-                                </span>
-                              </div>
-                            ))}
-                            {calculateLoShuGrid(calcDob).present.length === 0 && (
-                              <span className="text-xs text-slate-400 italic">कोई नहीं</span>
-                            )}
+
+                          <div className="space-y-1.5 text-xs text-slate-600 font-mono">
+                            <div className="flex justify-between">
+                              <span>निकाला गया फॉर्मेट:</span>
+                              <span className="font-bold text-slate-800">{calculateLoShuGrid(calcDob).yyyymmdd}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>भाग्यांक (Conductor):</span>
+                              <span className="font-bold text-[#D97706] bg-[#D97706]/10 px-1.5 py-0.5 rounded">
+                                #{calculateLoShuGrid(calcDob).conductor}
+                              </span>
+                            </div>
                           </div>
                         </div>
 
-                        {/* Missing Numbers */}
-                        <div className="p-4 bg-white border border-slate-200/60 rounded-2xl flex flex-col justify-between text-left">
-                          <div>
-                            <span className="text-[10px] font-mono text-red-500 uppercase tracking-wider block font-bold flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-red-400"></span>
-                              अनुपस्थित नंबर (Missing Numbers)
-                            </span>
-                            <p className="text-[10px] text-slate-400 mt-0.5 leading-relaxed">
-                              ग्रिड में अनुपस्थित अंक, जिनके वास्तु व जीवन उपाय आवश्यक हैं।
-                            </p>
-                          </div>
+                        {/* Right calculation display */}
+                        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                           
-                          <div className="flex flex-wrap gap-1.5 mt-4">
-                            {calculateLoShuGrid(calcDob).missing.map((num) => (
-                              <div
-                                key={num}
-                                className="px-2.5 py-1 bg-red-50/50 border border-red-100/50 rounded-lg text-red-700 font-mono font-black text-xs flex items-center gap-1"
-                              >
-                                {num}
-                                <span className="text-[9px] font-normal text-red-400">
-                                  ({num === 1 ? 'Sun' : num === 2 ? 'Moon' : num === 3 ? 'Jup' : num === 4 ? 'Rah' : num === 5 ? 'Mer' : num === 6 ? 'Ven' : num === 7 ? 'Ket' : num === 8 ? 'Sat' : 'Mar'})
-                                </span>
-                              </div>
-                            ))}
-                            {calculateLoShuGrid(calcDob).missing.length === 0 && (
-                              <span className="text-xs text-slate-400 italic">कोई नहीं</span>
-                            )}
+                          {/* Present Numbers */}
+                          <div className="p-4 bg-white border border-slate-200/60 rounded-2xl flex flex-col justify-between text-left">
+                            <div>
+                              <span className="text-[10px] font-mono text-emerald-600 uppercase tracking-wider block font-bold flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                मौजूद नंबर (Present Numbers)
+                              </span>
+                              <p className="text-[10px] text-slate-400 mt-0.5 leading-relaxed">
+                                जन्म तारीख और भाग्यांक के अद्वितीय अंक।
+                              </p>
+                            </div>
+                            
+                            <div className="flex flex-wrap gap-1.5 mt-4">
+                              {calculateLoShuGrid(calcDob).present.map((num) => (
+                                <div
+                                  key={num}
+                                  className="px-2.5 py-1 bg-emerald-50 border border-emerald-100 rounded-lg text-emerald-800 font-mono font-black text-xs flex items-center gap-1"
+                                >
+                                  {num}
+                                  <span className="text-[9px] font-normal text-emerald-500">
+                                    ({num === 1 ? 'Sun' : num === 2 ? 'Moon' : num === 3 ? 'Jup' : num === 4 ? 'Rah' : num === 5 ? 'Mer' : num === 6 ? 'Ven' : num === 7 ? 'Ket' : num === 8 ? 'Sat' : 'Mar'})
+                                  </span>
+                                </div>
+                              ))}
+                              {calculateLoShuGrid(calcDob).present.length === 0 && (
+                                <span className="text-xs text-slate-400 italic">कोई नहीं</span>
+                              )}
+                            </div>
                           </div>
+
+                          {/* Missing Numbers */}
+                          <div className="p-4 bg-white border border-slate-200/60 rounded-2xl flex flex-col justify-between text-left">
+                            <div>
+                              <span className="text-[10px] font-mono text-red-500 uppercase tracking-wider block font-bold flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                                अनुपस्थित नंबर (Missing Numbers)
+                              </span>
+                              <p className="text-[10px] text-slate-400 mt-0.5 leading-relaxed">
+                                ग्रिड में अनुपस्थित अंक, जिनके वास्तु व जीवन उपाय आवश्यक हैं।
+                              </p>
+                            </div>
+                            
+                            <div className="flex flex-wrap gap-1.5 mt-4">
+                              {calculateLoShuGrid(calcDob).missing.map((num) => (
+                                <div
+                                  key={num}
+                                  className="px-2.5 py-1 bg-red-50/50 border border-red-100/50 rounded-lg text-red-700 font-mono font-black text-xs flex items-center gap-1"
+                                >
+                                  {num}
+                                  <span className="text-[9px] font-normal text-red-400">
+                                    ({num === 1 ? 'Sun' : num === 2 ? 'Moon' : num === 3 ? 'Jup' : num === 4 ? 'Rah' : num === 5 ? 'Mer' : num === 6 ? 'Ven' : num === 7 ? 'Ket' : num === 8 ? 'Sat' : 'Mar'})
+                                  </span>
+                                </div>
+                              ))}
+                              {calculateLoShuGrid(calcDob).missing.length === 0 && (
+                                <span className="text-xs text-slate-400 italic">कोई नहीं</span>
+                              )}
+                            </div>
+                          </div>
+
                         </div>
 
                       </div>
-
                     </div>
-                  </div>
+                  )}
 
                 </div>
               </div>

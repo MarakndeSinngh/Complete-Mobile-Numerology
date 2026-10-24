@@ -411,17 +411,16 @@ export function computeLoshuMasterReport(
   mobileNum?: string
 ): LoshuMasterReport {
   const parsed = parseIndianDate(dobStr);
-  const parts = dobStr.split('-');
-  const bYear = parsed ? parsed.year : (parseInt(parts[0], 10) || 1990);
-  const bMonth = parsed ? parsed.month : (parseInt(parts[1], 10) || 1);
-  const bDay = parsed ? parsed.day : (parseInt(parts[2], 10) || 1);
+  const bYear = parsed?.isValid ? parsed.year : 0;
+  const bMonth = parsed?.isValid ? parsed.month : 0;
+  const bDay = parsed?.isValid ? parsed.day : 0;
 
-  const driver = reduceToSingleDigit(bDay);
+  const driver = bDay > 0 ? reduceToSingleDigit(bDay) : 0;
   
   // Conductor calculation
   const dobDigitsStr = dobStr.replace(/[^0-9]/g, '');
-  const sumAllDigits = dobDigitsStr.split('').map(d => parseInt(d, 10)).reduce((acc, v) => acc + v, 0);
-  const conductor = reduceToSingleDigit(sumAllDigits);
+  const sumAllDigits = dobDigitsStr.length > 0 ? dobDigitsStr.split('').map(d => parseInt(d, 10)).reduce((acc, v) => acc + v, 0) : 0;
+  const conductor = sumAllDigits > 0 ? reduceToSingleDigit(sumAllDigits) : 0;
 
   const keyDigits = dobDigitsStr.split('').map(Number).filter(d => d >= 1 && d <= 9);
   // The gridMap must contain ONLY the original Date of Birth digits as per the audit rules.

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>LeoFamily Test Runner</title>
+<script>
+const params = new URLSearchParams(window.location.search);
+const view = params.get('view') || 'home';
+const lang = params.get('lang') || 'hi';
+const empty = params.get('empty') === 'true';
+
+localStorage.setItem('leo_selected_language', lang);
+if (empty) {
+  localStorage.removeItem('leo_active_quick_profile');
+  localStorage.removeItem('leo_saved_consultation_profiles');
+} else {
+  const profile = {
+    name: 'Markandey Singh',
+    dob: '1983-08-05',
+    mobile: '9519093555',
+    gender: 'MALE',
+    email: 'affectioncosmos@gmail.com'
+  };
+  localStorage.setItem('leo_active_quick_profile', JSON.stringify(profile));
+  localStorage.setItem('leo_saved_consultation_profiles', JSON.stringify([profile]));
+
+  const adminSession = {
+    user: {
+      id: 'admin_test_id',
+      email: 'affectioncosmos@gmail.com',
+      email_confirmed_at: '2026-01-01T00:00:00Z',
+      phone: '9519093555',
+      phone_confirmed_at: '2026-01-01T00:00:00Z',
+      user_metadata: { full_name: 'Markandey Singh' },
+      app_metadata: { provider: 'supabase' }
+    },
+    access_token: 'admin_test_token'
+  };
+  localStorage.setItem('sb-leofamily-auth-token', JSON.stringify(adminSession));
+}
+localStorage.setItem('leo_admin_test_mode', 'true');
+localStorage.setItem('leo_admin_active_session', JSON.stringify({
+  email: 'affectioncosmos@gmail.com',
+  isAdmin: true,
+  timestamp: Date.now()
+}));
+
+window.location.replace('/#' + view);
+</script>
+</head>
+<body>Loading LeoFamily view...</body>
+</html>

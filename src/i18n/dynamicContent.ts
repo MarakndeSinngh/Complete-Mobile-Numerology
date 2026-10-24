@@ -11,18 +11,24 @@ export function interpolate(template: string, vars: Record<string, string | numb
   });
 }
 
+export type DynamicLanguage = 'hi' | 'en' | 'mr' | 'bn' | 'gu';
+export type LocalizedMap<T> = Partial<Record<SupportedLanguage, T>> & Record<DynamicLanguage, T>;
+
 // Language resolver fallback: selected -> en -> hi
-export function resolveDynamicText<T extends Record<string, any>>(
-  localizedMap: Record<SupportedLanguage, T>,
+export function resolveDynamicText<T extends Record<string, any> | string>(
+  localizedMap: Partial<Record<SupportedLanguage, T>> | Record<string, any>,
   lang: SupportedLanguage
 ): T {
-  if (localizedMap[lang]) return localizedMap[lang];
-  if (localizedMap.en) return localizedMap.en;
-  return localizedMap.hi;
+  if (lang === 'hi-pure' && (localizedMap as any)['hi-pure']) return (localizedMap as any)['hi-pure'];
+  if (lang === 'hi-pure' && (localizedMap as any).hi) return (localizedMap as any).hi;
+  if ((localizedMap as any)[lang]) return (localizedMap as any)[lang];
+  if ((localizedMap as any).en) return (localizedMap as any).en;
+  if ((localizedMap as any).hi) return (localizedMap as any).hi;
+  return Object.values(localizedMap)[0] as T;
 }
 
 // 1. LOCALIZED PLANET NAMES
-export const LOCALIZED_PLANETS: Record<number, Record<SupportedLanguage, string>> = {
+export const LOCALIZED_PLANETS: Record<number, LocalizedMap<string>> = {
   1: {
     hi: 'सूर्य (Sun)',
     en: 'Sun (Surya)',
@@ -94,7 +100,7 @@ export function getPlanetName(num: number, lang: SupportedLanguage): string {
 }
 
 // 2. LOCALIZED MONTH NAMES
-export const LOCALIZED_MONTHS: Record<SupportedLanguage, string[]> = {
+export const LOCALIZED_MONTHS: LocalizedMap<string[]> = {
   hi: ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   mr: ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'],
@@ -114,7 +120,7 @@ export interface LocalizedNumberMeaning {
   remedy: string;
 }
 
-export const NUMBER_MEANINGS: Record<number, Record<SupportedLanguage, LocalizedNumberMeaning>> = {
+export const NUMBER_MEANINGS: Record<number, LocalizedMap<LocalizedNumberMeaning>> = {
   1: {
     hi: {
       title: 'सूर्य की नेतृत्व एवं सृजनात्मक ऊर्जा',
@@ -610,7 +616,7 @@ export function getLocalized81Yoga(mulank: number, bhagyank: number, lang: Suppo
   const p2 = getPlanetName(bhagyank, lang);
   const pair = `${p1} ↔ ${p2}`;
 
-  const titles: Record<SupportedLanguage, string> = {
+  const titles: LocalizedMap<string> = {
     hi: `मूलांक ${mulank} एवं भाग्यांक ${bhagyank} (${pair}) समन्वय योग`,
     en: `Mulank ${mulank} & Bhagyank ${bhagyank} (${pair}) Synergy Combination`,
     mr: `मूलांक ${mulank} आणि भाग्यांक ${bhagyank} (${pair}) समन्वय योग`,
@@ -618,7 +624,7 @@ export function getLocalized81Yoga(mulank: number, bhagyank: number, lang: Suppo
     gu: `મૂળાંક ${mulank} અને ભાગ્યાંક ${bhagyank} (${pair}) સમન્વય યોગ`
   };
 
-  const positiveMeanings: Record<SupportedLanguage, string> = {
+  const positiveMeanings: LocalizedMap<string> = {
     hi: `मूलांक #${mulank} (${p1}) की स्वाभाविक गतिशीलता और भाग्यांक #${bhagyank} (${p2}) की उद्देश्यपूर्ण दिशा का शुभ संगम। यह योग स्वतंत्र नेतृत्व, बौद्धिक स्पष्टता और समाज में विशिष्ट पहचान का मार्ग प्रशस्त करता है।`,
     en: `A harmonious alignment of Mulank #${mulank} (${p1}) initiative with Bhagyank #${bhagyank} (${p2}) destiny trajectory. This grants visionary leadership, intellectual acumen, and distinctive reputation.`,
     mr: `मूलांक #${mulank} (${p1}) ची नैसर्गिक गतिशीलता आणि भाग्यांक #${bhagyank} (${p2}) ची उद्दिष्टपूर्ण दिशा यांचा शुभ संगम. हा योग नेतृत्व आणि बुद्धिमत्तेला चालना देतो.`,
@@ -626,7 +632,7 @@ export function getLocalized81Yoga(mulank: number, bhagyank: number, lang: Suppo
     gu: `મૂળાંક #${mulank} (${p1}) ની સ્વાભાવિક ગતિશીલતા અને ભાગ્યાંક #${bhagyank} (${p2}) ની ઉદ્દેશ્યપૂર્ણ દિશાનો શુભ સંગમ. આ યોગ નેતૃત્વ અને પ્રતિષ્ઠા અપાવે છે.`
   };
 
-  const challengeMeanings: Record<SupportedLanguage, string> = {
+  const challengeMeanings: LocalizedMap<string> = {
     hi: `यदि मूलांक की त्वरित सोच और भाग्यांक की दीर्घकालिक कर्म-दिशा में तालमेल न हो, तो कभी-कभी मन में असमंजस या तनाव आ सकता है।`,
     en: `When the immediate drive of Mulank clashes with the long-term karmic lessons of Bhagyank, momentary hesitation or overthinking may occur.`,
     mr: `जर मूलांकाचे विचार आणि भाग्यांकाची कर्म-दिशा यामध्ये समन्वय नसेल, तर कधीकधी गोंधळ किंवा तणाव निर्माण होऊ शकतो.`,
@@ -634,7 +640,7 @@ export function getLocalized81Yoga(mulank: number, bhagyank: number, lang: Suppo
     gu: `જો મૂળાંકના ત્વરિત વિચારો અને ભાગ્યાંકની દીર્ઘકાલીન કર્મ-દિશા વચ્ચે તાલમેલ ન હોય, તો ક્યારેક મનમાં અસમંજસ આવી શકે છે.`
   };
 
-  const careerMeanings: Record<SupportedLanguage, string> = {
+  const careerMeanings: LocalizedMap<string> = {
     hi: `${p1} की ऊर्जा और ${p2} की कार्यकुशलता के मेल से प्रबंधन, व्यापार, परामर्श या स्वतंत्र कार्यक्षेत्र में निरंतर उन्नति के योग हैं।`,
     en: `Synthesis of ${p1} vitality and ${p2} mastery creates thriving avenues in strategic management, enterprise, consultancy, and innovation.`,
     mr: `${p1} ची ऊर्जा आणि ${p2} ची कार्यक्षमता यांच्या मिलाफामुळे व्यवस्थापन, व्यापार किंवा स्वतंत्र कार्यक्षेत्रात प्रगती होते.`,
@@ -642,7 +648,7 @@ export function getLocalized81Yoga(mulank: number, bhagyank: number, lang: Suppo
     gu: `${p1} ની ઉર્જા અને ${p2} ની કાર્યકુશળતાના મેળથી મેનેજમેન્ટ, વેપાર, કન્સલ્ટન્સી કે સ્વતંત્ર ક્ષેત્રમાં ઉત્કૃષ્ટ પ્રગતિ થાય છે.`
   };
 
-  const wealthMeanings: Record<SupportedLanguage, string> = {
+  const wealthMeanings: LocalizedMap<string> = {
     hi: `योजनाबद्ध बचत, सुरक्षित निवेश और सही दिशा में निरंतर प्रयासों से जीवन के मध्य और उत्तरार्ध में स्थायी धन लाभ प्राप्त होता है।`,
     en: `Disciplined wealth accumulation, strategic investment prudence, and persistent execution yield solid financial security.`,
     mr: `नियोजनबद्ध बचत आणि योग्य दिशेने केलेल्या प्रयत्नांमुळे आयुष्याच्या मध्यावर आणि नंतर स्थिर संपत्ती प्राप्त होते.`,
@@ -650,7 +656,7 @@ export function getLocalized81Yoga(mulank: number, bhagyank: number, lang: Suppo
     gu: `આયોજનબદ્ધ બચત અને સુરક્ષિત રોકાણ દ્વારા જીવનના મધ્ય અને ઉત્તરાર્ધમાં સ્થાયી સંપત્તિનું નિર્માણ થાય છે.`
   };
 
-  const relationshipMeanings: Record<SupportedLanguage, string> = {
+  const relationshipMeanings: LocalizedMap<string> = {
     hi: `संबंधों में सत्यनिष्ठा, पारस्परिक सम्मान और एक-दूसरे के व्यक्तिगत विकास में सहयोग को सर्वोच्च प्राथमिकता देते हैं।`,
     en: `Relationships flourish upon mutual respect, authentic dialogue, and celebrating each other's individuality.`,
     mr: `नात्यांमध्ये सत्यनिष्ठा, परस्पर आदर आणि एकमेकांच्या विकासात सहकार्य यांना सर्वोच्च प्राधान्य दिले जाते.`,
@@ -658,7 +664,7 @@ export function getLocalized81Yoga(mulank: number, bhagyank: number, lang: Suppo
     gu: `સંબંધોમાં નિષ્ઠા, પરસ્પર સન્માન અને એકબીજાના વિકાસમાં સહયોગને સર્વોચ્ચ પ્રાથમિકતા આપો.`
   };
 
-  const spiritualMeanings: Record<SupportedLanguage, string> = {
+  const spiritualMeanings: LocalizedMap<string> = {
     hi: `व्यक्तिगत संकल्प को अपने कर्म के साथ जोड़कर आत्मिक संतुलन एवं आंतरिक शांति की प्राप्ति होती है।`,
     en: `Harmonizing personal will with righteous duty unlocks profound inner equilibrium and spiritual peace.`,
     mr: `वैयक्तिक संकल्प आपल्या कर्माशी जोडून आत्मिक संतुलन आणि मानसिक शांती प्राप्त होते.`,
@@ -666,7 +672,7 @@ export function getLocalized81Yoga(mulank: number, bhagyank: number, lang: Suppo
     gu: `વ્યક્તિગત સંકલ્પને કર્મ સાથે જોડીને આત્મિક સંતુલન અને માનસિક શાંતિ પ્રાપ્ત થાય છે.`
   };
 
-  const remedies: Record<SupportedLanguage, string> = {
+  const remedies: LocalizedMap<string> = {
     hi: `प्रातःकाल शांत चित्त से ध्यान करें, सूर्य को जल दें, बड़ों का सम्मान करें और शुभ रंगों का उपयोग करें।`,
     en: `Practice morning mindfulness, offer water to the Sun, honor elders, and incorporate your auspicious colors into daily life.`,
     mr: `सकाळी शांत चित्ताने ध्यान करा, सूर्याला अर्घ्य द्या, ज्येष्ठांचा आदर करा आणि शुभ रंगांचा वापर करा.`,
@@ -697,7 +703,7 @@ export interface LocalizedPlaneResult {
 }
 
 export function getLocalizedPlane(planeId: string, isPresent: boolean, lang: SupportedLanguage): LocalizedPlaneResult {
-  const planeDict: Record<string, Record<SupportedLanguage, { name: string; present: string; missing: string; advice: string }>> = {
+  const planeDict: Record<string, LocalizedMap<{ name: string; present: string; missing: string; advice: string }>> = {
     MENTAL: {
       hi: {
         name: 'मानसिक तल (Mental Plane: 4-9-2)',
@@ -889,7 +895,7 @@ export interface LocalizedPersonalYear {
 export function getLocalizedPersonalYear(py: number, year: number, lang: SupportedLanguage): LocalizedPersonalYear {
   const safePY = ((Math.abs(py) - 1) % 9) + 1;
 
-  const pyData: Record<number, Record<SupportedLanguage, Omit<LocalizedPersonalYear, 'year' | 'personalYear'>>> = {
+  const pyData: Record<number, LocalizedMap<Omit<LocalizedPersonalYear, 'year' | 'personalYear'>>> = {
     1: {
       hi: {
         theme: 'नया शुभारंभ, नई योजनाएं, नेतृत्व एवं स्वतंत्र पहल (Year of New Beginnings)',

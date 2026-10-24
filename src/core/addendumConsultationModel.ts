@@ -43,7 +43,7 @@ export interface ConsultationSection {
 }
 
 export interface AddendumConsultationDossier {
-  language: 'hi' | 'en';
+  language: 'hi' | 'hi-pure' | 'en';
   profileKey: string;
   isAdmin: boolean;
   sections: ConsultationSection[];
@@ -75,14 +75,14 @@ export function createBullet(text: string): ConsultationBullet {
  */
 export function buildAddendumConsultationDossier(
   profile: CompleteNumerologyProfile,
-  language: 'hi' | 'en' = 'hi',
+  language: 'hi' | 'hi-pure' | 'en' = 'hi',
   options: {
     isAdmin?: boolean;
     personalDetails?: { name?: string; dob?: string; mobile?: string; gender?: string };
     consultantName?: string;
   } = {}
 ): AddendumConsultationDossier {
-  const isHi = language === 'hi';
+  const isHi = language === 'hi' || language === 'hi-pure';
   const isAdmin = Boolean(options.isAdmin);
 
   const rawDob = (options.personalDetails !== undefined && options.personalDetails.dob !== undefined

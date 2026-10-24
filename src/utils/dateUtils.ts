@@ -290,7 +290,7 @@ export function parseIndianDate(input: string | undefined | null): ParsedDate | 
 export function parseStandardDate(input: string | undefined | null): ParsedDate {
   const parsed = parseIndianDate(input);
   if (!parsed) {
-    return { day: 1, month: 1, year: 1980, isValid: false, digits: [1, 9, 8, 0] };
+    return { day: 0, month: 0, year: 0, isValid: false, digits: [] };
   }
   return parsed;
 }
