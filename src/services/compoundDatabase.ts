@@ -110,7 +110,7 @@ const PRIMARY_COMPOUNDS: Record<number, Partial<CompoundInterpretation>> = {
     title: 'The Shattered Citadel (पतन चक्र / केतु शोधन)',
     meaning: 'A challenging vibration of sudden workspace shifts, warning of physical vulnerabilities, but promising unmatched metaphysical wisdom.',
     positiveTraits: ['Unmatched analytical depth', 'Exceptional occult intelligence', 'Sovereign detached stance', 'Acute threat detection'],
-    negativeTraits: ['Severe trust issues', 'Prone to isolation depression', 'Skeptical of simple progress'],
+    negativeTraits: ['Severe trust issues', 'Prone to isolation and mental fatigue', 'Skeptical of simple progress'],
     careerImpact: 'Stellar for software debugging, forensic auditing, astrological consultancies, and independent theoretical physics.',
     relationshipImpact: 'Prone to feeling isolated even in partnerships. Demands regular spiritual retreats to normalize trust matrices.',
     businessImpact: 'High risks of partner lawsuits. Avoid cash partnerships; focus entirely on offering independent research services.',

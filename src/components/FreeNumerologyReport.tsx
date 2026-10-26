@@ -330,15 +330,15 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
               </div>
               <div>
                 <h3 className="font-playfair text-xl font-bold text-stone-900 dark:text-stone-100">
-                  {language === 'hi' ? '16-अनुभाग प्रामाणिक परामर्श प्रतिवेदन (Student Sample Architecture)' : '16-Section Authentic Consultation Report'}
+                  {language === 'en' ? '16-Section Authentic Consultation Report' : '16-अनुभाग प्रामाणिक परामर्श प्रतिवेदन'}
                 </h3>
                 <p className="text-xs text-stone-600 dark:text-stone-400">
-                  {language === 'hi' ? 'राजीव सिंह चौहान मार्गदर्शिका शैली: संक्षिप्त बुलेट, प्रत्यक्ष परामर्शक संवाद व ठोस उपाय' : 'Consultant voice: short bullets, direct address, bold key insights, and actionable remedies'}
+                  {language === 'en' ? 'Consultant voice: short bullets, direct address, bold key insights, and actionable remedies' : 'राजीव सिंह चौहान मार्गदर्शिका शैली: संक्षिप्त बुलेट, प्रत्यक्ष परामर्शक संवाद व ठोस उपाय'}
                 </p>
               </div>
             </div>
             <span className="text-[11px] font-mono font-bold px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-300 rounded-full">
-              {language === 'hi' ? 'सम्पूर्ण 16 अनुभाग' : 'Complete 16 Sections'}
+              {language === 'en' ? 'Complete 16 Sections' : 'सम्पूर्ण 16 अनुभाग'}
             </span>
           </div>
 
@@ -356,10 +356,10 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
               </span>
               <div>
                 <h3 className="font-playfair text-lg sm:text-xl font-bold text-stone-900">
-                  मूलांक (Driver) एवं भाग्यांक (Conductor) का गहन विश्लेषण
+                  {language === 'en' ? 'Driver & Conductor In-Depth Analysis' : 'मूलांक एवं भाग्यांक का गहन विश्लेषण'}
                 </h3>
                 <p className="text-[11px] text-stone-500">
-                  जन्म तारीख और संपूर्ण जन्मतिथि से प्राप्त दोनों मुख्य जीवन-स्तंभों की गणना एवं विस्तृत चरित्र व्याख्या
+                  {language === 'en' ? 'Calculation and comprehensive trait interpretation of both core life pillars' : 'जन्म तारीख और संपूर्ण जन्मतिथि से प्राप्त दोनों मुख्य जीवन-स्तंभों की गणना एवं विस्तृत चरित्र व्याख्या'}
                 </p>
               </div>
             </div>
@@ -841,7 +841,7 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
           <div className="space-y-3">
             <h4 className="font-playfair font-bold text-sm sm:text-base text-stone-900 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-[#D97706]" />
-              <span>अनुपस्थित (Missing) अंकों का कार्मिक पाठ एवं समाधान (Missing Numbers & Remedies)</span>
+              <span>{language === 'en' ? 'Missing Numbers Karmic Lesson & Remedies' : 'अनुपस्थित अंकों का कार्मिक पाठ एवं समाधान'}</span>
             </h4>
             {loshu.missingNumbers.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
@@ -876,7 +876,7 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
               </div>
             ) : (
               <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                आपके लो शू ग्रिड में सभी 9 अंक उपस्थित हैं, जो अत्यंत दुर्लभ और पूर्ण संतुलित ऊर्जा का संकेत है।
+                {language === 'en' ? 'All 9 numbers are present in your Lo Shu grid, indicating exceptionally balanced energy.' : 'आपके लो शू ग्रिड में सभी 9 अंक उपस्थित हैं, जो अत्यंत दुर्लभ और पूर्ण संतुलित ऊर्जा का संकेत है।'}
               </div>
             )}
           </div>
@@ -884,7 +884,7 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
           {/* 8 Planes & Active Arrows Summary */}
           <div className="space-y-3 pt-2">
             <h4 className="font-playfair font-bold text-sm sm:text-base text-stone-900">
-              लो शू के प्रमुख तल (Planes) एवं सक्रिय राजयोग / तीर (Active Arrows)
+              {language === 'en' ? 'Lo Shu Planes & Active Arrows' : 'लो शू के प्रमुख तल एवं सक्रिय राजयोग'}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
               {loshu.planes.map((plane) => {

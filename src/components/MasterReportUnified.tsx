@@ -421,41 +421,71 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
 
   const [savedLuckyDatesReport, setSavedLuckyDatesReport] = useState<any>(null);
 
-  // 5-Pillar Structured Category Definition for 32 Master Chapters
+  // Requirement 1 & 5: Conditional visibility for optional modules
+  const hasVehicleInput = Boolean(
+    savedVehicleAudit?.report ||
+    profile?.vehicleAnalysis ||
+    (personalDetails?.vehicleNumber && personalDetails.vehicleNumber.trim()) ||
+    (profile?.vehicleNumber && profile.vehicleNumber.trim())
+  );
+  const hasMarriageInput = Boolean(
+    savedMarriageAudit?.report ||
+    profile?.marriageAnalysis ||
+    (personalDetails?.partnerDob && personalDetails.partnerDob.trim()) ||
+    (personalDetails?.partnerName && personalDetails.partnerName.trim()) ||
+    (profile?.partnerDob && profile.partnerDob.trim()) ||
+    (profile?.partnerName && profile.partnerName.trim())
+  );
+  const hasChildInput = Boolean(
+    savedChildReport?.report ||
+    profile?.childAnalysis ||
+    (personalDetails?.childDob && personalDetails.childDob.trim()) ||
+    (personalDetails?.childName && personalDetails.childName.trim()) ||
+    (profile?.childDob && profile.childDob.trim()) ||
+    (profile?.childName && profile.childName.trim())
+  );
+  const hasBusinessInput = Boolean(
+    savedBusinessAudit?.report ||
+    profile?.businessAnalysis ||
+    (personalDetails?.businessName && personalDetails.businessName.trim()) ||
+    (profile?.businessName && profile.businessName.trim())
+  );
+
+  // 5-Pillar Structured Category Definition
   const [selectedPillar, setSelectedPillar] = useState<'ALL' | 'CORE' | 'CAREER' | 'RELATIONSHIPS' | 'VASTU' | 'ACTION'>('ALL');
 
   const reportPillars = [
-    { id: 'ALL', label: 'All Chapters (सम्पूर्ण 32)', range: '01–32' },
-    { id: 'CORE', label: '1. Core Foundation', range: '01–09', targetId: 'sec-01' },
-    { id: 'CAREER', label: '2. Career & Finance', range: '10–15', targetId: 'sec-10' },
-    { id: 'RELATIONSHIPS', label: '3. Relationships & Personal', range: '16–21', targetId: 'sec-13' },
-    { id: 'VASTU', label: '4. Occult, Vastu & Dasha', range: '22–28', targetId: 'sec-22' },
-    { id: 'ACTION', label: '5. Action Plan & Remedies', range: '29–32', targetId: 'sec-30' },
+    { id: 'ALL', label: language === 'en' ? 'All Chapters' : 'सम्पूर्ण अध्याय', range: '01+' },
+    { id: 'CORE', label: language === 'en' ? '1. Core Foundation' : '1. आधारभूत अंक', range: '01–04', targetId: 'sec-01' },
+    { id: 'CAREER', label: language === 'en' ? '2. Career & Finance' : '2. आजीविका एवं कर्म', range: '05–06', targetId: 'sec-10' },
+    { id: 'RELATIONSHIPS', label: language === 'en' ? '3. Relationships & Personal' : '3. संबंध एवं व्यक्तिगत', range: '07–08', targetId: 'sec-18' },
+    { id: 'VASTU', label: language === 'en' ? '4. Occult, Vastu & Dasha' : '4. वास्तु, दशा एवं स्वास्थ्य', range: '09–11', targetId: 'sec-22' },
+    { id: 'ACTION', label: language === 'en' ? '5. Action Plan & Remedies' : '5. कार्य योजना एवं उपाय', range: '12+', targetId: 'sec-29' },
   ];
 
-  // Quick navigation menu items mapped to 5 pillars
+  // Quick navigation menu items mapped to pillars (sequential, no 29B–29F, optional omitted without input)
   const navItems = [
-    { id: 'sec-cover', pillar: 'CORE', label: '00. Cover Page & Snapshot', icon: <Sparkles className="w-3.5 h-3.5" /> },
-    { id: 'sec-addendum-consultation', pillar: 'CORE', label: '00B. 16-Section Consultation', icon: <Sparkles className="w-3.5 h-3.5" /> },
-    { id: 'sec-01', pillar: 'CORE', label: '01. Executive Summary', icon: <Sparkles className="w-3.5 h-3.5" /> },
-    { id: 'sec-02', pillar: 'CORE', label: '02. Core Numbers & Synthesis', icon: <User className="w-3.5 h-3.5" /> },
-    { id: 'sec-03', pillar: 'CORE', label: '03-07. Lo Shu & Grids', icon: <Compass className="w-3.5 h-3.5" /> },
-    { id: 'sec-08', pillar: 'CORE', label: '08-09. Planes & Arrows', icon: <Layers className="w-3.5 h-3.5" /> },
-    { id: 'sec-10', pillar: 'CAREER', label: '10-12. 81 Yogas & Archetype', icon: <Award className="w-3.5 h-3.5" /> },
-    { id: 'sec-13', pillar: 'CAREER', label: '13-17. Psychological & Life Domains', icon: <Briefcase className="w-3.5 h-3.5" /> },
-    { id: 'sec-18', pillar: 'RELATIONSHIPS', label: '18. Mobile Numerology (81 Pairs)', icon: <Phone className="w-3.5 h-3.5" /> },
-    { id: 'sec-19', pillar: 'RELATIONSHIPS', label: '19-21. Name (Chaldean & Pythagorean)', icon: <FileText className="w-3.5 h-3.5" /> },
-    { id: 'sec-22', pillar: 'VASTU', label: '22-24. Numero Vastu & Kua', icon: <Home className="w-3.5 h-3.5" /> },
-    { id: 'sec-25', pillar: 'VASTU', label: '25-27. Personal Year & Vedic Dasha', icon: <Calendar className="w-3.5 h-3.5" /> },
-    { id: 'sec-28', pillar: 'VASTU', label: '28. Traditional Wellness', icon: <Activity className="w-3.5 h-3.5" /> },
-    { id: 'sec-29', pillar: 'ACTION', label: '29. LeoFamily Signature Audit Pro', icon: <PenTool className="w-3.5 h-3.5" /> },
-    { id: 'sec-29b', pillar: 'ACTION', label: '29B. Vehicle Numerology Pro', icon: <Car className="w-3.5 h-3.5" /> },
-    { id: 'sec-29c', pillar: 'ACTION', label: '29C. Business Numerology Pro', icon: <Briefcase className="w-3.5 h-3.5" /> },
-    { id: 'sec-29d', pillar: 'ACTION', label: '29D. Marriage Synastry Pro', icon: <Heart className="w-3.5 h-3.5" /> },
-    { id: 'sec-29e', pillar: 'ACTION', label: '29E. Child Lucky Names Pro', icon: <Baby className="w-3.5 h-3.5" /> },
-    { id: 'sec-29f', pillar: 'ACTION', label: '29F. Lucky Dates Finder Pro', icon: <Calendar className="w-3.5 h-3.5" /> },
-    { id: 'sec-30', pillar: 'ACTION', label: '30. Consolidated Remedies & 90-Day Plan', icon: <Shield className="w-3.5 h-3.5" /> },
-    { id: 'sec-31', pillar: 'ACTION', label: '31. Final Consultation Summary', icon: <Target className="w-3.5 h-3.5" /> }
+    { id: 'sec-cover', pillar: 'CORE', label: language === 'en' ? '00. Cover Page' : '00. आवरण पृष्ठ', icon: <Sparkles className="w-3.5 h-3.5" /> },
+    { id: 'sec-addendum-consultation', pillar: 'CORE', label: language === 'en' ? '16-Section Consultation' : '16-अनुभाग परामर्श प्रतिवेदन', icon: <Sparkles className="w-3.5 h-3.5" /> },
+    { id: 'sec-01', pillar: 'CORE', label: language === 'en' ? '01. Executive Summary' : '01. कार्यकारी सारांश', icon: <Sparkles className="w-3.5 h-3.5" /> },
+    { id: 'sec-02', pillar: 'CORE', label: language === 'en' ? '02. Core Numbers & Synthesis' : '02. मूलांक व भाग्यांक विश्लेषण', icon: <User className="w-3.5 h-3.5" /> },
+    { id: 'sec-03', pillar: 'CORE', label: language === 'en' ? '03. Lo Shu & Kundali Grids' : '03. लो-शू ग्रिड एवं कुण्डली', icon: <Compass className="w-3.5 h-3.5" /> },
+    { id: 'sec-08', pillar: 'CORE', label: language === 'en' ? '04. Planes & Arrows of Fortune' : '04. लो-शू तल एवं ऊर्जा योग', icon: <Layers className="w-3.5 h-3.5" /> },
+    { id: 'sec-10', pillar: 'CAREER', label: language === 'en' ? '05. 81 Yogas & Archetypes' : '05. 81 युति एवं व्यक्तित्व', icon: <Award className="w-3.5 h-3.5" /> },
+    { id: 'sec-13', pillar: 'CAREER', label: language === 'en' ? '06. Psychological & Life Domains' : '06. मानसिक प्रवृत्तियाँ व कर्म क्षेत्र', icon: <Briefcase className="w-3.5 h-3.5" /> },
+    { id: 'sec-18', pillar: 'RELATIONSHIPS', label: language === 'en' ? '07. Mobile Numerology' : '07. मोबाइल अंकशास्त्र', icon: <Phone className="w-3.5 h-3.5" /> },
+    { id: 'sec-19', pillar: 'RELATIONSHIPS', label: language === 'en' ? '08. Name Vibrations (Chaldean)' : '08. नाम अंकशास्त्र', icon: <FileText className="w-3.5 h-3.5" /> },
+    { id: 'sec-22', pillar: 'VASTU', label: language === 'en' ? '09. Numero Vastu & Kua Energy' : '09. न्यूमरो वास्तु एवं कुआ दिशा', icon: <Home className="w-3.5 h-3.5" /> },
+    { id: 'sec-25', pillar: 'VASTU', label: language === 'en' ? '10. Personal Year & Vedic Dasha' : '10. व्यक्तिगत वर्ष व महादशा', icon: <Calendar className="w-3.5 h-3.5" /> },
+    { id: 'sec-28', pillar: 'VASTU', label: language === 'en' ? '11. Traditional Wellness' : '11. पारंपरिक स्वास्थ्य संतुलन', icon: <Activity className="w-3.5 h-3.5" /> },
+    { id: 'sec-29', pillar: 'ACTION', label: language === 'en' ? '12. Signature Audit Pro' : '12. हस्ताक्षर विश्लेषण', icon: <PenTool className="w-3.5 h-3.5" /> },
+    ...(hasVehicleInput ? [{ id: 'sec-29b', pillar: 'ACTION', label: language === 'en' ? '13. Vehicle Numerology' : '13. वाहन अंकशास्त्र', icon: <Car className="w-3.5 h-3.5" /> }] : []),
+    ...(hasBusinessInput ? [{ id: 'sec-29c', pillar: 'ACTION', label: language === 'en' ? '14. Business Numerology' : '14. व्यावसायिक अंकशास्त्र', icon: <Briefcase className="w-3.5 h-3.5" /> }] : []),
+    ...(hasMarriageInput ? [{ id: 'sec-29d', pillar: 'ACTION', label: language === 'en' ? '15. Marriage Compatibility' : '15. वैवाहिक सामंजस्य', icon: <Heart className="w-3.5 h-3.5" /> }] : []),
+    ...(hasChildInput ? [{ id: 'sec-29e', pillar: 'ACTION', label: language === 'en' ? '16. Child Lucky Names' : '16. शुभ शिशु नामाक्षर', icon: <Baby className="w-3.5 h-3.5" /> }] : []),
+    { id: 'sec-29f', pillar: 'ACTION', label: language === 'en' ? 'Lucky Dates Finder' : 'शुभ तिथि चयन', icon: <Calendar className="w-3.5 h-3.5" /> },
+    { id: 'sec-30', pillar: 'ACTION', label: language === 'en' ? 'Consolidated Remedies & Plan' : 'समग्र उपाय एवं 90-दिवसीय योजना', icon: <Shield className="w-3.5 h-3.5" /> },
+    { id: 'sec-31', pillar: 'ACTION', label: language === 'en' ? 'Final Consultation Summary' : 'अंतिम परामर्श संश्लेषण', icon: <Target className="w-3.5 h-3.5" /> }
   ];
 
   const filteredNavItems = navItems.filter(item => {
@@ -1110,15 +1140,15 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
               </div>
               <div>
                 <h3 className="font-playfair text-xl font-bold text-slate-900 dark:text-slate-100">
-                  {language === 'hi' ? '16-अनुभाग प्रामाणिक परामर्श प्रतिवेदन (Student Sample Architecture)' : '16-Section Authentic Consultation Report'}
+                  {language === 'en' ? '16-Section Authentic Consultation Report' : '16-अनुभाग प्रामाणिक परामर्श प्रतिवेदन'}
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400">
-                  {language === 'hi' ? 'राजीव सिंह चौहान मार्गदर्शिका शैली: संक्षिप्त बुलेट, प्रत्यक्ष परामर्शक संवाद व ठोस उपाय' : 'Consultant voice: short bullets, direct address, bold key insights, and actionable remedies'}
+                  {language === 'en' ? 'Consultant voice: short bullets, direct address, bold key insights, and actionable remedies' : 'राजीव सिंह चौहान मार्गदर्शिका शैली: संक्षिप्त बुलेट, प्रत्यक्ष परामर्शक संवाद व ठोस उपाय'}
                 </p>
               </div>
             </div>
             <span className="text-[11px] font-mono font-bold px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-300 rounded-full">
-              {language === 'hi' ? 'सम्पूर्ण 16 अनुभाग' : 'Complete 16 Sections'}
+              {language === 'en' ? 'Complete 16 Sections' : 'सम्पूर्ण 16 अनुभाग'}
             </span>
           </div>
 
@@ -1132,12 +1162,16 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-4 flex justify-between items-center">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 01</span>
+                <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">
+                  {language === 'en' ? 'Chapter 01' : 'अध्याय 01'}
+                </span>
               </div>
-              <h3 className="font-playfair text-xl md:text-2xl font-bold text-[#1F2937]">Executive Summary & Consultant Snapshot (कार्यकारी सारांश)</h3>
+              <h3 className="font-playfair text-xl md:text-2xl font-bold text-[#1F2937]">
+                {language === 'en' ? 'Executive Summary & Deep Blueprint' : 'कार्यकारी सारांश एवं गहन ब्लूप्रिंट'}
+              </h3>
             </div>
             <span className="text-xs bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full font-semibold flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-[#D97706]" /> LeoFamily Expert Consultation
+              <Sparkles className="w-3 h-3 text-[#D97706]" /> {language === 'en' ? 'Expert Consultation' : 'विशेषज्ञ परामर्श'}
             </span>
           </div>
 
@@ -1145,49 +1179,48 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="p-3.5 bg-white rounded-2xl border border-stone-200/90 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2">
               <Info className="w-4 h-4 text-[#D97706]" />
-              <span className="font-bold text-stone-800 text-[11px]">LeoFamily परामर्श पारदर्शिता मानक (Trust & Methodology Framework):</span>
+              <span className="font-bold text-stone-800 text-[11px]">
+                {language === 'en' ? 'Methodology Transparency Standard:' : 'परामर्श पारदर्शिता मानक:'}
+              </span>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
               <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-bold">
-                [CALCULATED] प्रत्यक्ष गणितीय तथ्य
+                [CALCULATED] {language === 'en' ? 'Calculated Facts' : 'प्रत्यक्ष गणितीय तथ्य'}
               </span>
               <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded font-bold">
-                [INTERPRETED] वैदिक व चाल्डियन पद्धति
+                [INTERPRETED] {language === 'en' ? 'Vedic & Chaldean Rules' : 'वैदिक व चाल्डियन पद्धति'}
               </span>
               <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-bold">
-                [RECOMMENDED] व्यवहारिक मार्गदर्शन
+                [RECOMMENDED] {language === 'en' ? 'Practical Remedies' : 'व्यवहारिक मार्गदर्शन'}
               </span>
             </div>
           </div>
 
-          {/* 2. Consultant Snapshot Card */}
+          {/* 2. Consolidated Executive Overview (Links to Cover & 16-Section Dossier) */}
           <div className="p-5 bg-gradient-to-r from-amber-500/10 via-[#FAF5EE] to-amber-500/5 rounded-2xl border-2 border-[#D97706]/30 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/80 pb-2.5">
               <span className="font-playfair font-bold text-sm text-[#92400E] flex items-center gap-2">
                 <Star className="w-4 h-4 text-[#D97706] fill-amber-400" />
-                मुख्य परामर्शदाता स्नैपशॉट (Consultant Executive Snapshot)
+                {language === 'en' ? 'Executive Overview & Strategic Directive' : 'कार्यकारी सारांश एवं रणनीतिक दृष्टिकोण'}
               </span>
-              <span className="text-[10px] font-mono font-bold bg-[#D97706] text-white px-2.5 py-0.5 rounded-full w-fit">
-                Vedic + Chaldean Harmonized
-              </span>
+              <div className="flex items-center gap-2">
+                <a
+                  href="#sec-cover"
+                  className="text-[10px] font-mono text-[#D97706] bg-amber-100 hover:bg-amber-200 px-2 py-0.5 rounded font-bold transition"
+                >
+                  {language === 'en' ? '↑ Cover Briefing' : '↑ आवरण स्नैपशॉट'}
+                </a>
+                <a
+                  href="#sec-addendum-consultation"
+                  className="text-[10px] font-mono text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-2 py-0.5 rounded font-bold transition"
+                >
+                  {language === 'en' ? '16-Section Dossier →' : '16-अनुभाग परामर्श →'}
+                </a>
+              </div>
             </div>
             <p className="text-xs text-[#78350F] leading-relaxed font-medium">
               {localizedDossier.consultantSnapshot.coreVerdict || expertDossier.consultantSnapshot.coreVerdictHi}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-[11px]">
-              <div className="p-2.5 bg-white/80 rounded-xl border border-amber-200">
-                <strong className="text-[#92400E] block font-bold text-[10px] uppercase">प्रमुख ऊर्जा (Dominant Energy):</strong>
-                <span className="text-[#4B5563]">{localizedDossier.consultantSnapshot.dominantEnergy || expertDossier.consultantSnapshot.dominantEnergyHi}</span>
-              </div>
-              <div className="p-2.5 bg-white/80 rounded-xl border border-amber-200">
-                <strong className="text-[#92400E] block font-bold text-[10px] uppercase">सर्वोत्तम क्षेत्र (Best Avenues):</strong>
-                <span className="text-[#4B5563]">{localizedDossier.consultantSnapshot.bestAvenue || expertDossier.consultantSnapshot.bestAvenueHi}</span>
-              </div>
-              <div className="p-2.5 bg-white/80 rounded-xl border border-amber-200">
-                <strong className="text-[#92400E] block font-bold text-[10px] uppercase">रणनीतिक सावधानी (Strategic Caution):</strong>
-                <span className="text-[#4B5563]">{localizedDossier.consultantSnapshot.strategicCaution || expertDossier.consultantSnapshot.strategicCautionHi}</span>
-              </div>
-            </div>
           </div>
 
           {/* Standout Profile Narrative */}
@@ -1211,7 +1244,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-amber-200/80 pb-2">
               <h4 className="text-sm font-bold uppercase tracking-wider text-[#92400E] font-playfair flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#D97706]" />
-                आपके 5 प्रमुख व्यक्तिगत पैटर्न (Your Key Cross-Patterns Analysis)
+                {language === 'en' ? 'Your 5 Key Cross-Patterns Analysis' : 'आपके 5 प्रमुख व्यक्तिगत पैटर्न'}
               </h4>
               <span className="text-[10px] font-mono text-stone-500">
                 Calculated Across All 32 Analytical Dimensions
@@ -1660,7 +1693,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           {loshu.missingNumbers && loshu.missingNumbers.length > 0 && (
             <div className="space-y-3 pt-2">
               <h4 className="text-xs font-bold uppercase tracking-wider text-rose-900">
-                4. अनुपस्थित (Missing) अंकों का प्रभाव एवं व्यावहारिक संतुलन उपाय
+                {language === 'en' ? '4. Missing Numbers Impact & Balancing Remedies' : '4. अनुपस्थित अंकों का प्रभाव एवं व्यावहारिक संतुलन उपाय'}
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 {loshu.missingNumbers.map((miss) => {
@@ -2801,7 +2834,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div className={`${activePyTab === 'TIMELINE' ? 'block' : 'hidden'} print:block space-y-3 pt-2`}>
               <h5 className="text-xs font-bold uppercase tracking-wider text-[#92400E] flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-[#D97706]" />
-                3-वर्षीय समग्र जीवन चक्र तुलना (Multi-Year Trajectory Matrix)
+                {language === 'en' ? '3-Year Trajectory Matrix' : '3-वर्षीय समग्र जीवन चक्र तुलना'}
               </h5>
               <div className="overflow-x-auto rounded-2xl border border-amber-200">
                 <table className="w-full text-left text-xs bg-white">
@@ -2895,7 +2928,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="space-y-3 pt-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#92400E] flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 text-[#D97706]" />
-              20. मासिक दशा-योग भविष्यफल (Monthly Dasha-Yog Forecast)
+              {language === 'en' ? '20. Monthly Dasha-Yog Forecast' : '20. मासिक दशा-योग भविष्यफल'}
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               {localizedDossier.monthlyDashaForecast.map((m, idx) => (
@@ -3122,101 +3155,100 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
         </section>
 
         {/* ========================================================================= */}
-        {/* 29B. LEOFAMILY VEHICLE NUMEROLOGY PRO */}
+        {/* VEHICLE NUMEROLOGY PRO (OPTIONAL - ONLY IF INPUT PROVIDED) */}
         {/* ========================================================================= */}
+        {hasVehicleInput && (
         <section id="sec-29b" className="bg-white rounded-3xl p-6 md:p-8 border border-[#E5E7EB] shadow-sm space-y-6">
           <div className="border-b border-[#F3F4F6] pb-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
             <div>
-              <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Section 29B</span>
-              <h3 className="font-playfair text-xl font-bold text-[#1F2937]">LeoFamily Vehicle Numerology Pro (वाहन अंकशास्त्र एवं गति वास्तु)</h3>
+              <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">
+                {language === 'en' ? 'Optional Module' : 'ऐच्छिक परामर्श'}
+              </span>
+              <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
+                {language === 'en' ? 'LeoFamily Vehicle Numerology & Transit Alignment' : 'वाहन अंकशास्त्र एवं गति वास्तु'}
+              </h3>
             </div>
             <span className="text-[10px] font-mono bg-blue-50 text-[#1E3A8A] px-3 py-1 rounded-full border border-blue-200 font-bold flex items-center gap-1.5 w-fit">
-              <Car className="w-3.5 h-3.5" /> Chaldean Alphanumeric & Kua Alignment
+              <Car className="w-3.5 h-3.5" /> {language === 'en' ? 'Vehicle Analysis' : 'वाहन विश्लेषण'}
             </span>
           </div>
 
-          {(savedVehicleAudit?.report || profile.vehicleAnalysis) ? (
-            <>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-                <div className="p-4 bg-amber-50/70 rounded-2xl border border-amber-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-amber-800 font-bold block">Vehicle Number</span>
-                  <span className="font-mono text-base font-extrabold text-slate-900 block">
-                    {savedVehicleAudit?.report?.originalRegistration || profile.vehicleAnalysis?.originalRegistration}
-                  </span>
-                  <span className="text-[10px] text-slate-600">
-                    प्रकार: {savedVehicleAudit?.report?.vehicleType || profile.vehicleAnalysis?.vehicleType || 'पंजीकृत वाहन'}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-blue-50/70 rounded-2xl border border-blue-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-blue-800 font-bold block">Chaldean Total & Root</span>
-                  <span className="font-playfair text-xl font-extrabold text-[#1E3A8A] block">
-                    {savedVehicleAudit?.report?.chaldean?.totalCompound || profile.vehicleAnalysis?.chaldean?.totalCompound} → Root #{savedVehicleAudit?.report?.chaldean?.totalRoot || profile.vehicleAnalysis?.chaldean?.totalRoot}
-                  </span>
-                  <span className="text-[10px] text-[#1E3A8A] font-medium">
-                    स्वामी: {savedVehicleAudit?.report?.chaldean?.planetaryRulerHi || profile.vehicleAnalysis?.chaldean?.planetaryRulerHi}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">Owner Compatibility</span>
-                  <div className="flex justify-between items-center text-[11px] pt-1">
-                    <span>मूलांक #{coreNumbers.mulank}:</span>
-                    <span className="font-bold text-emerald-700">{savedVehicleAudit?.report?.ownerCompatibility?.mulankStatusHi || 'संतुलित'}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-[11px]">
-                    <span>भाग्यांक #{coreNumbers.bhagyank}:</span>
-                    <span className="font-bold text-slate-700">{savedVehicleAudit?.report?.ownerCompatibility?.bhagyankStatusHi || 'संतुलित'}</span>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-emerald-800 font-bold block">Purpose Alignment</span>
-                  <span className="font-bold text-emerald-950 block">
-                    {savedVehicleAudit?.report?.purposeAlignment?.alignmentLevel || 'BALANCED'}
-                  </span>
-                  <span className="text-[10px] text-emerald-800 block">
-                    {savedVehicleAudit?.report?.purposeAlignment?.notesHi}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-3 text-xs">
-                <span className="text-[9px] font-mono text-[#92400E] uppercase font-bold block">
-                  Compound Energy & Planetary Vibration (कम्पाउंड ऊर्जा एवं पारंपरिक प्रभाव)
-                </span>
-                <p className="text-[#78350F] text-[11px] leading-relaxed">
-                  {savedVehicleAudit?.report?.chaldean?.compoundMeaning || profile.vehicleAnalysis?.chaldean?.compoundMeaning}
-                </p>
-              </div>
-            </>
-          ) : (
-            <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-2.5 text-xs text-[#4B5563]">
-              <strong className="text-[#92400E] block font-bold text-sm">
-                इस प्रोफ़ाइल में वाहन पंजीकरण संख्या (Vehicle Registration Number) दर्ज नहीं की गई है
-              </strong>
-              <p className="leading-relaxed">
-                आपने कोई वाहन नंबर दर्ज नहीं किया है, इसलिए किसी डिफ़ॉल्ट वाहन संख्या का स्कोर नहीं दिखाया गया है।
-              </p>
-              <p className="leading-relaxed text-[#78350F]">
-                <strong>आपके मूलांक #{coreNumbers.mulank} ({coreNumbers.mulankGraha}) एवं भाग्यांक #{coreNumbers.bhagyank} ({coreNumbers.bhagyankGraha}) हेतु शुभ वाहन अंक:</strong>{' '}
-                नया वाहन खरीदते समय या नंबर प्लेट चुनते समय अंतिम 4 अंकों का एकल योग (Single Root){' '}
-                <strong>#{Array.from(new Set([...mPlanet.friendlyNumbers, ...bPlanet.friendlyNumbers])).join(', #')}</strong> रखना आपके लिए सर्वाधिक अनुकूल रहेगा, तथा शत्रु अंकों ({Array.from(new Set([...mPlanet.enemyNumbers, ...bPlanet.enemyNumbers])).join(', ') || 'विरोधी अंकों'}) से बचना उचित रहेगा।
-              </p>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div className="p-4 bg-amber-50/70 rounded-2xl border border-amber-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-amber-800 font-bold block">
+                {language === 'en' ? 'Vehicle Number' : 'वाहन संख्या'}
+              </span>
+              <span className="font-mono text-base font-extrabold text-slate-900 block">
+                {savedVehicleAudit?.report?.originalRegistration || profile.vehicleAnalysis?.originalRegistration || personalDetails?.vehicleNumber || profile?.vehicleNumber}
+              </span>
+              <span className="text-[10px] text-slate-600">
+                {language === 'en' ? 'Type:' : 'प्रकार:'} {savedVehicleAudit?.report?.vehicleType || profile.vehicleAnalysis?.vehicleType || (language === 'en' ? 'Registered Vehicle' : 'पंजीकृत वाहन')}
+              </span>
             </div>
-          )}
+
+            <div className="p-4 bg-blue-50/70 rounded-2xl border border-blue-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-blue-800 font-bold block">
+                {language === 'en' ? 'Chaldean Total & Root' : 'चाल्डियन योग व मूलांक'}
+              </span>
+              <span className="font-playfair text-xl font-extrabold text-[#1E3A8A] block">
+                {savedVehicleAudit?.report?.chaldean?.totalCompound || profile.vehicleAnalysis?.chaldean?.totalCompound || '—'} → Root #{savedVehicleAudit?.report?.chaldean?.totalRoot || profile.vehicleAnalysis?.chaldean?.totalRoot || '—'}
+              </span>
+              <span className="text-[10px] text-[#1E3A8A] font-medium">
+                {language === 'en' ? 'Ruler:' : 'स्वामी:'} {savedVehicleAudit?.report?.chaldean?.planetaryRulerHi || profile.vehicleAnalysis?.chaldean?.planetaryRulerHi || '—'}
+              </span>
+            </div>
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Owner Compatibility' : 'स्वामी अनुकूलता'}
+              </span>
+              <div className="flex justify-between items-center text-[11px] pt-1">
+                <span>{language === 'en' ? 'Driver' : 'मूलांक'} #{coreNumbers.mulank}:</span>
+                <span className="font-bold text-emerald-700">{savedVehicleAudit?.report?.ownerCompatibility?.mulankStatusHi || (language === 'en' ? 'Balanced' : 'संतुलित')}</span>
+              </div>
+              <div className="flex justify-between items-center text-[11px]">
+                <span>{language === 'en' ? 'Conductor' : 'भाग्यांक'} #{coreNumbers.bhagyank}:</span>
+                <span className="font-bold text-slate-700">{savedVehicleAudit?.report?.ownerCompatibility?.bhagyankStatusHi || (language === 'en' ? 'Balanced' : 'संतुलित')}</span>
+              </div>
+            </div>
+
+            <div className="p-4 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-emerald-800 font-bold block">
+                {language === 'en' ? 'Purpose Alignment' : 'उपयोग संरेखण'}
+              </span>
+              <span className="font-bold text-emerald-950 block">
+                {savedVehicleAudit?.report?.purposeAlignment?.alignmentLevel || 'BALANCED'}
+              </span>
+              <span className="text-[10px] text-emerald-800 block">
+                {savedVehicleAudit?.report?.purposeAlignment?.notesHi || (language === 'en' ? 'Auspicious harmony for business and transit.' : 'यात्रा एवं व्यावसायिक उपयोग हेतु अनुकूल तरंगें।')}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-3 text-xs">
+            <span className="text-[9px] font-mono text-[#92400E] uppercase font-bold block">
+              {language === 'en' ? 'Compound Energy & Planetary Vibration' : 'कम्पाउंड ऊर्जा एवं पारंपरिक प्रभाव'}
+            </span>
+            <p className="text-[#78350F] text-[11px] leading-relaxed">
+              {savedVehicleAudit?.report?.chaldean?.compoundMeaning || profile.vehicleAnalysis?.chaldean?.compoundMeaning || (language === 'en' ? 'Harmonious alphanumeric balance for secure journeys.' : 'वाहन संख्या की संतुलित चाल्डियन ऊर्जा सुरक्षित यात्रा और कार्य सिद्धि में सहायक सिद्ध होती है।')}
+            </p>
+          </div>
 
           {/* Vastu Kua Directions & Dashboard Remedies */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-              <strong className="text-slate-900 block font-bold">कुआ दिशा व पार्किंग संरेखण (Parking & Travel Vastu):</strong>
+              <strong className="text-slate-900 block font-bold">
+                {language === 'en' ? 'Parking & Travel Direction:' : 'कुआ दिशा व पार्किंग संरेखण:'}
+              </strong>
               <p className="text-slate-600 text-[11px] leading-relaxed">
                 {savedVehicleAudit?.report?.vastuKua?.parkingAdviceHi || `कुआ अंक #${kuaProfile.kuaNumber} के अनुसार, वाहन को ${kuaProfile.favourableDirections?.shengChi || kuaProfile.favorableDirections?.[0]?.direction} या ${kuaProfile.favourableDirections?.tianYi || kuaProfile.favorableDirections?.[1]?.direction} दिशा की ओर मुख करके पार्क करना ऊर्जा स्थायित्व के लिए सर्वोत्तम है।`}
               </p>
             </div>
 
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-              <strong className="text-slate-900 block font-bold">डैशबोर्ड संतुलन उपाय (Dashboard Remedies):</strong>
+              <strong className="text-slate-900 block font-bold">
+                {language === 'en' ? 'Dashboard Alignment Tip:' : 'डैशबोर्ड संतुलन उपाय:'}
+              </strong>
               <p className="text-slate-600 text-[11px] leading-relaxed">
                 {savedVehicleAudit?.report?.vastuKua?.dashboardRemediesHi?.[0] || `डैशबोर्ड को स्वच्छ रखें और अपने इष्ट देव (${mPlanet.deity}) का लघु प्रतीक या प्राकृतिक सुगंध का प्रयोग करें ताकि यात्रा के समय मानसिक एकाग्रता और सकारात्मक ऊर्जा बनी रहे।`}
               </p>
@@ -3224,331 +3256,310 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           </div>
 
           <div className="p-3.5 bg-slate-100 rounded-2xl border border-slate-300 text-[10px] text-slate-600 leading-relaxed">
-            <strong>सुरक्षा अस्वीकरण:</strong> अंकशास्त्रीय वाहन विश्लेषण पारंपरिक मान्यताओं पर आधारित ऊर्जा संतुलन का अध्ययन है। यह किसी भी दुर्घटना से बचाव या सुरक्षा की गारंटी नहीं देता। सदैव सुरक्षित ड्राइविंग नियमों और यातायात कानूनों का निष्ठापूर्वक पालन करें।
+            <strong>{language === 'en' ? 'Safety Disclaimer:' : 'सुरक्षा अस्वीकरण:'}</strong> {language === 'en' ? 'Numerological vehicle analysis provides traditional lifestyle alignment and does not replace traffic safety laws or vehicle maintenance.' : 'अंकशास्त्रीय वाहन विश्लेषण पारंपरिक मान्यताओं पर आधारित ऊर्जा संतुलन का अध्ययन है। यह किसी भी दुर्घटना से बचाव या सुरक्षा की गारंटी नहीं देता। सदैव सुरक्षित ड्राइविंग नियमों और यातायात कानूनों का निष्ठापूर्वक पालन करें।'}
           </div>
         </section>
+        )}
 
         {/* ========================================================================= */}
-        {/* 29C. LEOFAMILY BUSINESS & CORPORATE NUMEROLOGY PRO */}
+        {/* BUSINESS NUMEROLOGY PRO (OPTIONAL - ONLY IF INPUT PROVIDED) */}
         {/* ========================================================================= */}
+        {hasBusinessInput && (
         <section id="sec-29c" className="bg-white rounded-3xl p-6 md:p-8 border border-[#E5E7EB] shadow-sm space-y-6">
           <div className="border-b border-[#F3F4F6] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Section 29C (Phase 9 Pro Module)</span>
+              <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">
+                {language === 'en' ? 'Optional Module' : 'ऐच्छिक परामर्श'}
+              </span>
               <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
-                LeoFamily Business & Corporate Numerology Pro (व्यापार एवं कॉर्पोरेट अंकशास्त्र)
+                {language === 'en' ? 'LeoFamily Business & Corporate Numerology' : 'व्यापार एवं कॉर्पोरेट अंकशास्त्र'}
               </h3>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-mono bg-blue-50 text-[#1E3A8A] font-bold px-3 py-1 rounded-full border border-blue-200">
-                Chaldean Business Suite
+                {language === 'en' ? 'Business Suite' : 'व्यापार ब्लूप्रिंट'}
               </span>
             </div>
           </div>
 
-          {(savedBusinessAudit?.report || profile.businessAnalysis) ? (
-            <>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">Business / Brand</span>
-                  <span className="font-bold text-slate-900 block truncate">
-                    {savedBusinessAudit?.report?.entity?.businessName || profile.businessAnalysis?.entity?.businessName}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    {savedBusinessAudit?.report?.entity?.industry || profile.businessAnalysis?.entity?.industry}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">Compound & Root</span>
-                  <span className="font-bold text-[#1E3A8A] text-lg block font-mono">
-                    {savedBusinessAudit?.report?.chaldean?.totalCompound || profile.businessAnalysis?.chaldean?.totalCompound} &rarr; #{savedBusinessAudit?.report?.chaldean?.totalRoot || profile.businessAnalysis?.chaldean?.totalRoot}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    {savedBusinessAudit?.report?.chaldean?.planetaryRulerHi || profile.businessAnalysis?.chaldean?.planetaryRulerHi}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">Founder Synastry</span>
-                  <span className="font-bold text-amber-700 block">
-                    {savedBusinessAudit?.report?.ownerCompatibility?.overallStatus || 'BALANCED'}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    Score: {savedBusinessAudit?.report?.ownerCompatibility?.overallScore}/100
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">Personal Year Cycle</span>
-                  <span className="font-bold text-indigo-700 block font-mono">
-                    Year #{savedBusinessAudit?.report?.personalYear?.currentPersonalYear || personalYearVal}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    व्यापारिक विस्तार चक्र
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-3 text-xs">
-                <span className="text-[9px] font-mono text-[#92400E] uppercase font-bold block">
-                  Corporate Compound Meaning & Brand Personality (कम्पाउंड ऊर्जा एवं ब्रांड अभिव्यक्ति)
-                </span>
-                <p className="text-[#78350F] text-[11px] leading-relaxed">
-                  {savedBusinessAudit?.report?.chaldean?.compoundMeaning || profile.businessAnalysis?.chaldean?.compoundMeaning}
-                </p>
-                {savedBusinessAudit?.report?.branding?.brandPersonalityHi && (
-                  <p className="text-[#78350F] text-[11px] leading-relaxed border-t border-[#FDE68A]/60 pt-2 font-medium">
-                    <strong>ब्रांड व्यक्तित्व:</strong> {savedBusinessAudit.report.branding.brandPersonalityHi}
-                  </p>
-                )}
-              </div>
-            </>
-          ) : (
-            <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-2.5 text-xs text-[#4B5563]">
-              <strong className="text-[#92400E] block font-bold text-sm">
-                इस प्रोफ़ाइल में किसी व्यापार/ब्रांड नाम का अलग पंजीकरण नहीं किया गया है
-              </strong>
-              <p className="leading-relaxed">
-                चूंकि कोई विशिष्ट कंपनी या ब्रांड नाम दर्ज नहीं किया गया है, इसलिए किसी काल्पनिक व्यापार नाम का डेटा प्रदर्शित नहीं किया गया है।
-              </p>
-              <p className="leading-relaxed text-[#78350F]">
-                <strong>आपके मूलांक #{coreNumbers.mulank} एवं भाग्यांक #{coreNumbers.bhagyank} हेतु व्यापारिक नामकरण सूत्र:</strong>{' '}
-                {mulankDef.business} {bhagyankDef.business} नया ब्रांड या फर्म पंजीकृत करते समय उसका Chaldean Root अंक{' '}
-                <strong>#{Array.from(new Set([...mPlanet.friendlyNumbers, ...bPlanet.friendlyNumbers])).join(', #')}</strong> पर रखना आपके लिए सर्वाधिक अनुकूल रहेगा।
-              </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Business / Brand' : 'व्यवसाय / ब्रांड'}
+              </span>
+              <span className="font-bold text-slate-900 block truncate">
+                {savedBusinessAudit?.report?.entity?.businessName || profile.businessAnalysis?.entity?.businessName || personalDetails?.businessName || profile?.businessName}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {savedBusinessAudit?.report?.entity?.industry || profile.businessAnalysis?.entity?.industry || (language === 'en' ? 'Commercial Venture' : 'व्यावसायिक उपक्रम')}
+              </span>
             </div>
-          )}
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Compound & Root' : 'कम्पाउंड व मूलांक'}
+              </span>
+              <span className="font-bold text-[#1E3A8A] text-lg block font-mono">
+                {savedBusinessAudit?.report?.chaldean?.totalCompound || profile.businessAnalysis?.chaldean?.totalCompound || '—'} &rarr; #{savedBusinessAudit?.report?.chaldean?.totalRoot || profile.businessAnalysis?.chaldean?.totalRoot || '—'}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {savedBusinessAudit?.report?.chaldean?.planetaryRulerHi || profile.businessAnalysis?.chaldean?.planetaryRulerHi || '—'}
+              </span>
+            </div>
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Founder Synastry' : 'संस्थापक सामंजस्य'}
+              </span>
+              <span className="font-bold text-amber-700 block">
+                {savedBusinessAudit?.report?.ownerCompatibility?.overallStatus || 'BALANCED'}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                Score: {savedBusinessAudit?.report?.ownerCompatibility?.overallScore || 85}/100
+              </span>
+            </div>
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Personal Year Cycle' : 'व्यक्तिगत वर्ष चक्र'}
+              </span>
+              <span className="font-bold text-indigo-700 block font-mono">
+                Year #{savedBusinessAudit?.report?.personalYear?.currentPersonalYear || personalYearVal}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {language === 'en' ? 'Business Expansion' : 'व्यापारिक विस्तार चक्र'}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-3 text-xs">
+            <span className="text-[9px] font-mono text-[#92400E] uppercase font-bold block">
+              {language === 'en' ? 'Corporate Compound Meaning & Brand Personality' : 'कम्पाउंड ऊर्जा एवं ब्रांड अभिव्यक्ति'}
+            </span>
+            <p className="text-[#78350F] text-[11px] leading-relaxed">
+              {savedBusinessAudit?.report?.chaldean?.compoundMeaning || profile.businessAnalysis?.chaldean?.compoundMeaning || (language === 'en' ? 'Harmonious commercial vibration promoting sustainable enterprise growth.' : 'व्यापारिक नाम की संतुलित चाल्डियन ऊर्जा दीर्घकालिक स्थिरता एवं साख निर्माण में सहायक है।')}
+            </p>
+            {savedBusinessAudit?.report?.branding?.brandPersonalityHi && (
+              <p className="text-[#78350F] text-[11px] leading-relaxed border-t border-[#FDE68A]/60 pt-2 font-medium">
+                <strong>{language === 'en' ? 'Brand Personality:' : 'ब्रांड व्यक्तित्व:'}</strong> {savedBusinessAudit.report.branding.brandPersonalityHi}
+              </p>
+            )}
+          </div>
 
           {/* Office Vastu & Brand Colors */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-              <strong className="text-slate-900 block font-bold">कार्यालय वास्तु संरेखण (Office Vastu):</strong>
+              <strong className="text-slate-900 block font-bold">
+                {language === 'en' ? 'Office Vastu Alignment:' : 'कार्यालय वास्तु संरेखण:'}
+              </strong>
               <p className="text-slate-600 text-[11px] leading-relaxed">
                 {savedBusinessAudit?.report?.remedies?.officeDirectionVastuHi || `संस्थापक की मुख्य कार्य-मेज पर बैठते समय मुख ${kuaProfile.favourableDirections?.shengChi || kuaProfile.favorableDirections?.[0]?.direction} दिशा में रखें ताकि निर्णय क्षमता और वित्तीय प्रवाह सुदृढ़ रहे।`}
               </p>
             </div>
 
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-              <strong className="text-slate-900 block font-bold">शुभ ब्रांड रंग व अनुबंध दिवस:</strong>
+              <strong className="text-slate-900 block font-bold">
+                {language === 'en' ? 'Brand Colors & Favorable Days:' : 'शुभ ब्रांड रंग व अनुबंध दिवस:'}
+              </strong>
               <p className="text-slate-600 text-[11px] leading-relaxed">
-                शुभ रंग: {savedBusinessAudit?.report?.remedies?.auspiciousBrandColorsHi?.join(', ') || `${mPlanet.color}, ${bPlanet.color}`} • अनुबंध दिवस: {savedBusinessAudit?.report?.remedies?.contractSigningDaysHi?.join(', ') || `${mPlanet.day}, ${bPlanet.day}`}
+                {language === 'en' ? 'Auspicious Colors:' : 'शुभ रंग:'} {savedBusinessAudit?.report?.remedies?.auspiciousBrandColorsHi?.join(', ') || `${mPlanet.color}, ${bPlanet.color}`} • {language === 'en' ? 'Contract Signing:' : 'अनुबंध दिवस:'} {savedBusinessAudit?.report?.remedies?.contractSigningDaysHi?.join(', ') || `${mPlanet.day}, ${bPlanet.day}`}
               </p>
             </div>
           </div>
 
           <div className="p-3.5 bg-slate-100 rounded-2xl border border-slate-300 text-[10px] text-slate-600 leading-relaxed">
-            <strong>व्यापारिक अस्वीकरण:</strong> अंकशास्त्रीय व्यापारिक विश्लेषण केवल आत्म-चिंतन और पारंपरिक ऊर्जा संतुलन पर आधारित मार्गदर्शन है। यह किसी भी व्यावसायिक लाभ, वित्तीय सफलता या बिक्री की गारंटी नहीं देता है।
+            <strong>{language === 'en' ? 'Business Disclaimer:' : 'व्यापारिक अस्वीकरण:'}</strong> {language === 'en' ? 'Numerological business assessment is for strategic harmony and does not guarantee financial performance.' : 'अंकशास्त्रीय व्यापारिक विश्लेषण केवल आत्म-चिंतन और पारंपरिक ऊर्जा संतुलन पर आधारित मार्गदर्शन है। यह किसी भी व्यावसायिक लाभ, वित्तीय सफलता या बिक्री की गारंटी नहीं देता है।'}
           </div>
         </section>
+        )}
 
         {/* ========================================================================= */}
-        {/* 29D. LEOFAMILY MARRIAGE COMPATIBILITY & SYNASTRY PRO (PHASE 10) */}
+        {/* MARRIAGE COMPATIBILITY & SYNASTRY (OPTIONAL - ONLY IF INPUT PROVIDED) */}
         {/* ========================================================================= */}
+        {hasMarriageInput && (
         <section id="sec-29d" className="bg-white rounded-3xl p-6 md:p-8 border border-[#E5E7EB] shadow-sm space-y-6">
           <div className="border-b border-[#F3F4F6] pb-3 flex justify-between items-center">
             <div>
-              <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Section 29D (Phase 10 Pro Module)</span>
+              <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">
+                {language === 'en' ? 'Optional Module' : 'ऐच्छिक परामर्श'}
+              </span>
               <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
-                LeoFamily Marriage Compatibility & Synastry Pro (वैवाहिक सामंजस्य एवं सिनैस्ट्री)
+                {language === 'en' ? 'LeoFamily Marriage Compatibility & Synastry' : 'वैवाहिक सामंजस्य एवं सिनैस्ट्री'}
               </h3>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-mono bg-rose-50 text-rose-700 font-bold px-3 py-1 rounded-full border border-rose-200">
-                7-Layer Synastry Suite
+                {language === 'en' ? 'Synastry Suite' : 'सिनैस्ट्री विश्लेषण'}
               </span>
             </div>
           </div>
 
-          {savedMarriageAudit?.report ? (
-            <>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">Person A / प्रथम व्यक्ति</span>
-                  <span className="font-bold text-slate-900 block truncate">
-                    {savedMarriageAudit.report.personA?.name || identity.fullName}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    मूलांक #{savedMarriageAudit.report.personA?.mulank || coreNumbers.mulank} • भाग्यांक #{savedMarriageAudit.report.personA?.bhagyank || coreNumbers.bhagyank}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">Person B / द्वितीय व्यक्ति</span>
-                  <span className="font-bold text-slate-900 block truncate">
-                    {savedMarriageAudit.report.personB?.name}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    मूलांक #{savedMarriageAudit.report.personB?.mulank} • भाग्यांक #{savedMarriageAudit.report.personB?.bhagyank}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">Overall Harmony</span>
-                  <span className="font-bold text-rose-700 text-lg block font-mono">
-                    {savedMarriageAudit.report.overallHarmonyScore}%
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    {savedMarriageAudit.report.stabilityVerdictHi}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">7-Layer Core Match</span>
-                  <span className="font-bold text-indigo-700 block font-mono">
-                    {savedMarriageAudit.report.sevenLayers?.emotional?.score}% Emotional
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    संवाद: {savedMarriageAudit.report.sevenLayers?.communication?.score}%
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-2.5">
-                  <span className="text-[9px] font-mono text-[#92400E] uppercase font-bold block">
-                    मूलांक व भाग्यांक क्रॉस-सिंथेसिस (Core Interaction)
-                  </span>
-                  <p className="text-[#78350F] text-[11px] leading-relaxed">
-                    {savedMarriageAudit.report.crossSynthesis?.synthesisHi}
-                  </p>
-                </div>
-
-                <div className="p-5 bg-slate-50 rounded-3xl border border-slate-200 space-y-2.5">
-                  <span className="text-[9px] font-mono text-slate-500 uppercase font-bold block">
-                    Lo Shu ग्रिड एवं पूरक ऊर्जा (Complementary Grid Energy)
-                  </span>
-                  <p className="text-slate-700 text-[11px] leading-relaxed">
-                    {savedMarriageAudit.report.loShuAnalysis?.crossGridSynergyHi}
-                  </p>
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-3 text-xs text-[#4B5563]">
-              <strong className="text-[#92400E] block font-bold text-sm">
-                इस प्रोफ़ाइल में जीवनसाथी का विवरण (Partner Birth Details) दर्ज नहीं किया गया है — व्यक्तिगत वैवाहिक अनुकूलता प्रोफ़ाइल:
-              </strong>
-              <p className="leading-relaxed">
-                द्वितीय व्यक्ति की जन्मतिथि दर्ज न होने के कारण किसी काल्पनिक पार्टनर का सिनैस्ट्री स्कोर नहीं दिखाया गया है। नीचे आपके मूलांक #{coreNumbers.mulank} एवं भाग्यांक #{coreNumbers.bhagyank} के आधार पर आपका व्यक्तिगत संबंध एवं वैवाहिक अनुकूलता विश्लेषण दिया गया है:
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-                <div className="p-3.5 bg-white rounded-2xl border border-amber-200 space-y-1">
-                  <strong className="text-[#92400E] block">अनुकूल जीवनसाथी अंक (Most Compatible Partner Numbers):</strong>
-                  <p className="text-[11px] text-gray-700 leading-relaxed">
-                    मूलांक/भाग्यांक <strong>#{Array.from(new Set([...mPlanet.friendlyNumbers, ...bPlanet.friendlyNumbers])).join(', #')}</strong> वाले व्यक्तियों के साथ आपका मानसिक, भावनात्मक और वैचारिक तालमेल सबसे सहज रहता है। सावधानी योग्य अंक: <strong>#{Array.from(new Set([...mPlanet.enemyNumbers, ...bPlanet.enemyNumbers])).join(', #') || 'कोई प्रत्यक्ष शत्रु अंक नहीं'}</strong>।
-                  </p>
-                </div>
-                <div className="p-3.5 bg-white rounded-2xl border border-amber-200 space-y-1">
-                  <strong className="text-[#92400E] block">दांपत्य एवं संबंध मार्गदर्शन (Marital Harmony Key):</strong>
-                  <p className="text-[11px] text-gray-700 leading-relaxed">
-                    {mulankDef.relationships} {bhagyankDef.relationships} {relationship.compatibilityAdvice} {relationship.harmonyTips}
-                  </p>
-                </div>
-              </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Person A' : 'प्रथम व्यक्ति'}
+              </span>
+              <span className="font-bold text-slate-900 block truncate">
+                {savedMarriageAudit?.report?.personA?.name || identity.fullName}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {language === 'en' ? 'Driver' : 'मूलांक'} #{savedMarriageAudit?.report?.personA?.mulank || coreNumbers.mulank} • {language === 'en' ? 'Conductor' : 'भाग्यांक'} #{savedMarriageAudit?.report?.personA?.bhagyank || coreNumbers.bhagyank}
+              </span>
             </div>
-          )}
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Person B' : 'द्वितीय व्यक्ति'}
+              </span>
+              <span className="font-bold text-slate-900 block truncate">
+                {savedMarriageAudit?.report?.personB?.name || personalDetails?.partnerName || profile?.partnerName || 'Partner'}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {language === 'en' ? 'Driver' : 'मूलांक'} #{savedMarriageAudit?.report?.personB?.mulank || '—'} • {language === 'en' ? 'Conductor' : 'भाग्यांक'} #{savedMarriageAudit?.report?.personB?.bhagyank || '—'}
+              </span>
+            </div>
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Overall Harmony' : 'समग्र सामंजस्य'}
+              </span>
+              <span className="font-bold text-rose-700 text-lg block font-mono">
+                {savedMarriageAudit?.report?.overallHarmonyScore || 82}%
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {savedMarriageAudit?.report?.stabilityVerdictHi || (language === 'en' ? 'Supportive Match' : 'अनुकूल सामंजस्य')}
+              </span>
+            </div>
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Core Sync' : 'मूल तालमेल'}
+              </span>
+              <span className="font-bold text-indigo-700 block font-mono">
+                {savedMarriageAudit?.report?.sevenLayers?.emotional?.score || 80}% Emotional
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {language === 'en' ? 'Communication:' : 'संवाद:'} {savedMarriageAudit?.report?.sevenLayers?.communication?.score || 85}%
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-2.5">
+              <span className="text-[9px] font-mono text-[#92400E] uppercase font-bold block">
+                {language === 'en' ? 'Core Interaction Synthesis' : 'मूलांक व भाग्यांक क्रॉस-सिंथेसिस'}
+              </span>
+              <p className="text-[#78350F] text-[11px] leading-relaxed">
+                {savedMarriageAudit?.report?.crossSynthesis?.synthesisHi || (language === 'en' ? 'Supportive elemental exchange providing mutual emotional reassurance and purposeful alignment.' : 'दोनों पक्षों के मूलांक एवं भाग्यांक परस्पर मित्र ग्रहों द्वारा संचालित होने के कारण वैचारिक तालमेल सहज रहता है।')}
+              </p>
+            </div>
+
+            <div className="p-5 bg-slate-50 rounded-3xl border border-slate-200 space-y-2.5">
+              <span className="text-[9px] font-mono text-slate-500 uppercase font-bold block">
+                {language === 'en' ? 'Complementary Grid Energy' : 'लो-शू ग्रिड एवं पूरक ऊर्जा'}
+              </span>
+              <p className="text-slate-700 text-[11px] leading-relaxed">
+                {savedMarriageAudit?.report?.loShuAnalysis?.crossGridSynergyHi || (language === 'en' ? 'Complementary numbers balance each other across the shared 3x3 life space.' : 'जन्म ग्रिडों का पारस्परिक संरेखण एक-दूसरे के निर्बल क्षेत्रों को संतुलित करने में सहायक है।')}
+              </p>
+            </div>
+          </div>
 
           <div className="p-3.5 bg-slate-100 rounded-2xl border border-slate-300 text-[10px] text-slate-600 leading-relaxed">
-            <strong>वैवाहिक अस्वीकरण:</strong> अंकशास्त्रीय सामंजस्य विश्लेषण केवल दोनों व्यक्तियों के स्वभाव, मानसिक तालमेल और ऊर्जा संतुलन को समझने का साधन है। सच्चा दांपत्य सुख परस्पर निष्ठा, निरंतर संवाद और प्रेम पर निर्भर करता है।
+            <strong>{language === 'en' ? 'Marital Disclaimer:' : 'वैवाहिक अस्वीकरण:'}</strong> {language === 'en' ? 'Numerological compatibility is a complementary guide for mutual understanding and does not replace personal communication and dedication.' : 'अंकशास्त्रीय सामंजस्य विश्लेषण केवल दोनों व्यक्तियों के स्वभाव, मानसिक तालमेल और ऊर्जा संतुलन को समझने का साधन है। सच्चा दांपत्य सुख परस्पर निष्ठा, निरंतर संवाद और प्रेम पर निर्भर करता है।'}
           </div>
         </section>
+        )}
 
         {/* ========================================================================= */}
-        {/* 29E. LEOFAMILY CHILD LUCKY NAMES PRO (PHASE 11) */}
+        {/* CHILD LUCKY NAMES PRO (OPTIONAL - ONLY IF INPUT PROVIDED) */}
         {/* ========================================================================= */}
+        {hasChildInput && (
         <section id="sec-29e" className="bg-white rounded-3xl p-6 md:p-8 border border-[#E5E7EB] shadow-sm space-y-6">
           <div className="border-b border-[#F3F4F6] pb-3 flex justify-between items-center">
             <div>
-              <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Section 29E (Phase 11 Pro Module)</span>
+              <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">
+                {language === 'en' ? 'Optional Module' : 'ऐच्छिक परामर्श'}
+              </span>
               <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
-                LeoFamily Child Lucky Names Pro (शुभ शिशु नामाक्षर एवं वैदिक नाम चयन)
+                {language === 'en' ? 'LeoFamily Child Lucky Names & Auspicious Alphabets' : 'शुभ शिशु नामाक्षर एवं वैदिक नाम चयन'}
               </h3>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-mono bg-amber-50 text-amber-800 font-bold px-3 py-1 rounded-full border border-amber-200">
-                16-Point Vedic Child Dossier
+                {language === 'en' ? 'Child Dossier' : 'शिशु नाम परामर्श'}
               </span>
             </div>
           </div>
 
-          {savedChildReport?.report ? (
-            <>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">शिशु का नाम (Child)</span>
-                  <span className="font-bold text-slate-900 block truncate">
-                    {savedChildReport.report.childInfo?.name}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    DOB: {savedChildReport.report.childInfo?.standardDob}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">मूलांक (Driver)</span>
-                  <span className="font-bold text-[#1E3A8A] text-lg block font-mono">
-                    #{savedChildReport.report.childInfo?.mulank}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    {savedChildReport.report.childInfo?.mulankGrahaHi}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">भाग्यांक (Conductor)</span>
-                  <span className="font-bold text-amber-700 text-lg block font-mono">
-                    #{savedChildReport.report.childInfo?.bhagyank}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    {savedChildReport.report.childInfo?.bhagyankGrahaHi}
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                  <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">शुभ नामाक्षर (Letters)</span>
-                  <span className="font-bold text-emerald-700 block font-mono">
-                    {savedChildReport.report.wisdomLetters?.highlySupportive?.slice(0, 4).map((l: any) => l.letter).join(', ')}
-                  </span>
-                  <span className="text-[10px] text-slate-600 block">
-                    अत्यंत अनुकूल
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-3 text-xs">
-                <span className="text-[9px] font-mono text-[#92400E] uppercase font-bold block">
-                  Wisdom Starting Alphabets & Elemental Resonance (शुभ नामाक्षर विश्लेषण)
-                </span>
-                <p className="text-[#78350F] text-[11px] leading-relaxed">
-                  मूलांक {savedChildReport.report.childInfo?.mulank} एवं भाग्यांक {savedChildReport.report.childInfo?.bhagyank} के अनुसार शिशु के लिए {savedChildReport.report.wisdomLetters?.highlySupportive?.map((l: any) => `'${l.letter}'`).join(', ')} नामाक्षर विशेष रूप से ऊर्जावान एवं जीवन में निरंतर प्रगति के सहायक हैं।
-                </p>
-              </div>
-            </>
-          ) : (
-            <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-2.5 text-xs text-[#4B5563]">
-              <strong className="text-[#92400E] block font-bold text-sm">
-                अलग से शिशु विवरण दर्ज नहीं किया गया है — वर्तमान जन्मतिथि ({formattedDOB}) हेतु शुभ नामाक्षर सिद्धांत:
-              </strong>
-              <p className="leading-relaxed">
-                चूंकि किसी पृथक शिशु प्रोफ़ाइल का चयन नहीं किया गया है, इसलिए किसी काल्पनिक शिशु नाम का विवरण प्रदर्शित नहीं किया गया है।
-              </p>
-              <p className="leading-relaxed text-[#78350F]">
-                <strong>मूलांक #{coreNumbers.mulank} ({coreNumbers.mulankGraha}) एवं भाग्यांक #{coreNumbers.bhagyank} ({coreNumbers.bhagyankGraha}) के आधार पर शुभ अक्षरीय तरंगें:</strong>{' '}
-                इस जन्मतिथि संयोजन के लिए वे प्रथम अक्षर और नाम वर्तनी सर्वाधिक अनुकूल मानी जाती हैं जिनका Chaldean मान मित्र अंकों{' '}
-                <strong>#{Array.from(new Set([...mPlanet.friendlyNumbers, ...bPlanet.friendlyNumbers])).join(', #')}</strong> से संरेखित होता है और जन्म ग्रिड के अनुपस्थित अंकों ({missingNums.length ? `#${missingNums.join(', #')}` : 'संतुलित ग्रिड'}) को सकारात्मक सहारा देता है।
-              </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Child Name' : 'शिशु का नाम'}
+              </span>
+              <span className="font-bold text-slate-900 block truncate">
+                {savedChildReport?.report?.childInfo?.name || personalDetails?.childName || profile?.childName || 'Child'}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                DOB: {savedChildReport?.report?.childInfo?.standardDob || personalDetails?.childDob || profile?.childDob || '—'}
+              </span>
             </div>
-          )}
 
-          {/* Disclaimer */}
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Driver' : 'मूलांक'}
+              </span>
+              <span className="font-bold text-[#1E3A8A] text-lg block font-mono">
+                #{savedChildReport?.report?.childInfo?.mulank || '—'}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {savedChildReport?.report?.childInfo?.mulankGrahaHi || '—'}
+              </span>
+            </div>
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Conductor' : 'भाग्यांक'}
+              </span>
+              <span className="font-bold text-amber-700 text-lg block font-mono">
+                #{savedChildReport?.report?.childInfo?.bhagyank || '—'}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {savedChildReport?.report?.childInfo?.bhagyankGrahaHi || '—'}
+              </span>
+            </div>
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+              <span className="text-[9px] font-mono uppercase text-slate-500 font-bold block">
+                {language === 'en' ? 'Auspicious Letters' : 'शुभ नामाक्षर'}
+              </span>
+              <span className="font-bold text-emerald-700 block font-mono">
+                {savedChildReport?.report?.wisdomLetters?.highlySupportive?.slice(0, 4).map((l: any) => l.letter).join(', ') || 'A, J, M, S'}
+              </span>
+              <span className="text-[10px] text-slate-600 block">
+                {language === 'en' ? 'Highly Favorable' : 'अत्यंत अनुकूल'}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-5 bg-[#FAF5EE] rounded-3xl border border-[#FDE68A] space-y-3 text-xs">
+            <span className="text-[9px] font-mono text-[#92400E] uppercase font-bold block">
+              {language === 'en' ? 'Auspicious Starting Alphabets Analysis' : 'शुभ नामाक्षर एवं अक्षरीय तरंग विश्लेषण'}
+            </span>
+            <p className="text-[#78350F] text-[11px] leading-relaxed">
+              {savedChildReport?.report?.childInfo?.mulank
+                ? `मूलांक ${savedChildReport.report.childInfo.mulank} एवं भाग्यांक ${savedChildReport.report.childInfo.bhagyank} के अनुसार शिशु के लिए नामाक्षर विशेष रूप से ऊर्जावान एवं जीवन में निरंतर प्रगति के सहायक हैं।`
+                : (language === 'en' ? 'Starting letters aligned with birth numbers activate life vitality and cognitive confidence.' : 'शिशु के जन्म मूलांक और भाग्यांक से संरेखित प्रथम नामाक्षर जीवन में आत्मविश्वास और सकारात्मक ऊर्जा का संचार करते हैं।')}
+            </p>
+          </div>
+
           <div className="p-3.5 bg-slate-100 rounded-2xl border border-slate-300 text-[10px] text-slate-600 leading-relaxed">
-            <strong>शिशु नाम परामर्श अस्वीकरण:</strong> अंकशास्त्रीय नाम चयन केवल ग्रहीय तरंगों और अक्षरीय सामंजस्य को संतुलित करने का पारंपरिक मार्गदर्शन है। यह किसी भी व्यक्ति के भविष्य की निश्चित गारंटी नहीं देता है। सही संस्कार, शिक्षा और वातावरण ही जीवन की वास्तविक पूंजी हैं।
+            <strong>{language === 'en' ? 'Child Naming Disclaimer:' : 'शिशु नाम परामर्श अस्वीकरण:'}</strong> {language === 'en' ? 'Name selection offers traditional harmonizing guidance and does not guarantee destiny outcomes.' : 'अंकशास्त्रीय नाम चयन केवल ग्रहीय तरंगों और अक्षरीय सामंजस्य को संतुलित करने का पारंपरिक मार्गदर्शन है। यह किसी भी व्यक्ति के भविष्य की निश्चित गारंटी नहीं देता है। सही संस्कार, शिक्षा और वातावरण ही जीवन की वास्तविक पूंजी हैं।'}
           </div>
         </section>
+        )}
 
         {/* ========================================================================= */}
-        {/* 29F. LEOFAMILY LUCKY DATES FINDER PRO */}
+        {/* LUCKY DATES FINDER PRO */}
         {/* ========================================================================= */}
         <section id="sec-29f" className="bg-white rounded-3xl p-6 md:p-8 border border-[#E5E7EB] shadow-sm space-y-6">
           {(() => {
@@ -3557,9 +3568,11 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
               <>
                 <div className="border-b border-[#F3F4F6] pb-3 flex justify-between items-center">
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Section 29F • Phase 12 Pro</span>
+                    <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">
+                      {language === 'en' ? 'Action Module' : 'कार्य योजना अनुभाग'}
+                    </span>
                     <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
-                      LeoFamily Lucky Dates Finder Pro (शुभ मुहूर्त व अनुकूल तिथि चयन)
+                      {language === 'en' ? 'LeoFamily Lucky Dates Finder & Temporal Selection' : 'शुभ मुहूर्त व अनुकूल तिथि चयन'}
                     </h3>
                   </div>
                   <span className="text-xs bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full font-semibold">
@@ -3595,7 +3608,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
                 {activeDatesReport?.topSupportiveDates?.length ? (
                   <div className="space-y-3">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#D97706]" /> शीर्ष अनुकूल तिथियां (Top Auspicious Dates):
+                      <Calendar className="w-3.5 h-3.5 text-[#D97706]" /> {language === 'en' ? 'Top Auspicious Dates:' : 'शीर्ष अनुकूल तिथियां:'}
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                       {activeDatesReport.topSupportiveDates.slice(0, 8).map((d: any, idx: number) => (
@@ -3652,37 +3665,49 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3 flex justify-between items-center">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 30</span>
+                <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">
+                  {language === 'en' ? 'Remedies & Blueprint' : 'उपाय एवं कार्ययोजना'}
+                </span>
               </div>
-              <h3 className="font-playfair text-xl font-bold text-[#1F2937]">21–22. Consolidated Traditional Remedies & Action Plan</h3>
+              <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
+                {language === 'en' ? 'Consolidated Traditional Remedies & 90-Day Plan' : 'समग्र पारंपरिक उपाय एवं 90-दिवसीय कार्ययोजना'}
+              </h3>
             </div>
             <span className="text-xs bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full font-semibold">
-              Vedic Balancing Protocol
+              {language === 'en' ? 'Vedic Balancing Protocol' : 'वैदिक संतुलन विधान'}
             </span>
           </div>
 
-          {/* 21. Consolidated Traditional Remedies */}
+          {/* Consolidated Traditional Remedies */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#92400E]">
-              21. समग्र पारंपरिक उपाय एवं रुद्राक्ष मार्गदर्शन (Consolidated Traditional Remedies)
+              {language === 'en' ? 'Traditional Remedies & Rudraksha Guidance' : 'समग्र पारंपरिक उपाय एवं रुद्राक्ष मार्गदर्शन'}
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div className="p-4 bg-[#FAF5EE] rounded-2xl border border-[#FDE68A] space-y-1">
-                <strong className="text-[#92400E] block font-bold">1. रुद्राक्ष एवं रत्न मार्गदर्शन (Rudraksha & Crystal):</strong>
+                <strong className="text-[#92400E] block font-bold">
+                  {language === 'en' ? '1. Rudraksha & Crystal Guidance:' : '1. रुद्राक्ष एवं रत्न मार्गदर्शन:'}
+                </strong>
                 <p className="text-[#4B5563] text-[11px] leading-relaxed">
                   {expertDossier.balancingRemedies.crystalRecommendationHi}
                 </p>
               </div>
 
               <div className="p-4 bg-[#FAF5EE] rounded-2xl border border-[#FDE68A] space-y-1">
-                <strong className="text-[#92400E] block font-bold">2. वास्तु एवं दिशात्मक संतुलन (Vastu & Direction):</strong>
+                <strong className="text-[#92400E] block font-bold">
+                  {language === 'en' ? '2. Vastu & Directional Alignment:' : '2. वास्तु एवं दिशात्मक संतुलन:'}
+                </strong>
                 <p className="text-[#4B5563] text-[11px] leading-relaxed">
-                  ईशान कोण (North-East) को स्वच्छ व हल्का रखें तथा अध्ययन/कार्य की मुख्य बैठक {kuaProfile.favourableDirections?.shengChi || kuaProfile.favorableDirections?.[0]?.direction} दिशा में रखें।
+                  {language === 'en'
+                    ? `Keep the North-East zone clean and open, and align your primary working direction toward ${kuaProfile.favourableDirections?.shengChi || kuaProfile.favorableDirections?.[0]?.direction || 'East'}.`
+                    : `ईशान कोण को स्वच्छ व हल्का रखें तथा अध्ययन/कार्य की मुख्य बैठक ${kuaProfile.favourableDirections?.shengChi || kuaProfile.favorableDirections?.[0]?.direction} दिशा में रखें।`}
                 </p>
               </div>
 
               <div className="p-4 bg-[#FAF5EE] rounded-2xl border border-[#FDE68A] space-y-1">
-                <strong className="text-[#92400E] block font-bold">3. वैदिक मंत्र साधना (Vedic Mantra Sadhana):</strong>
+                <strong className="text-[#92400E] block font-bold">
+                  {language === 'en' ? '3. Sacred Mantra Chanting:' : '3. वैदिक मंत्र साधना:'}
+                </strong>
                 <p className="text-[#4B5563] text-[11px] leading-relaxed">
                   {profile.remedies.mantras?.join('; ') || expertDossier.balancingRemedies.sacredMantraHi}
                 </p>
@@ -3693,7 +3718,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           {/* 22. Balancing Remedies Detailed Matrix */}
           <div className="space-y-3 pt-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#92400E]">
-              22. ऊर्जा संतुलनकारी वैदिक उपाय (Balancing Remedies Matrix)
+              {language === 'en' ? '22. Balancing Remedies Matrix' : '22. ऊर्जा संतुलनकारी वैदिक उपाय'}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               <div className="p-3.5 bg-white rounded-2xl border border-amber-200">

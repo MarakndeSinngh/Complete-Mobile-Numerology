@@ -276,8 +276,14 @@ const App: React.FC = () => {
         description = "Planetary periods and 9-year cyclic forecasts.";
       } else if (path.includes('master-report')) {
         setCurrentPortal('MASTER_REPORT');
-        title = "32-अध्याय महा-परामर्श संपूर्ण रिपोर्ट - 32-Chapter Master Consultation Dossier";
-        description = "Full 360-degree Vedic and Chaldean life report blueprint.";
+        title = language === 'en'
+          ? "32-Chapter Master Consultation Dossier"
+          : language === 'hi-pure'
+          ? "32-अध्याय महा-परामर्श संपूर्ण प्रतिवेदन"
+          : "32-अध्याय महा-परामर्श संपूर्ण रिपोर्ट";
+        description = language === 'en'
+          ? "Full 360-degree Vedic and Chaldean life report blueprint."
+          : "सम्पूर्ण 360-डिग्री वैदिक एवं चाल्डियन जीवन ब्लूप्रिंट प्रतिवेदन।";
       } else if (path.includes('consultation-hub')) {
         setCurrentPortal('AI_CONSULTATION');
         title = "LeoFamily Consultation Hub - Vedic Guidance & Counsel";
@@ -512,15 +518,19 @@ const App: React.FC = () => {
             ) : (
               <div className="bg-white rounded-3xl p-8 text-center border border-[#E5E7EB] space-y-4 max-w-xl mx-auto my-8 shadow-xs">
                 <Award className="w-12 h-12 text-[#D97706] mx-auto" />
-                <h3 className="text-xl font-bold font-playfair">मास्टर न्यूमरोलॉजी रिपोर्ट (Master Report)</h3>
+                <h3 className="text-xl font-bold font-playfair">
+                  {language === 'en' ? 'Master Numerology Report' : 'मास्टर अंकशास्त्र संपूर्ण रिपोर्ट'}
+                </h3>
                 <p className="text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
-                  संपूर्ण 14-पृष्ठीय मास्टर रिपोर्ट जनरेट करने के लिए कृपया पहले अपनी प्रोफाइल दर्ज करें।
+                  {language === 'en'
+                    ? 'Please enter your profile details first to generate your complete master consultation dossier.'
+                    : 'संपूर्ण मास्टर परामर्श रिपोर्ट जनरेट करने के लिए कृपया पहले अपनी प्रोफाइल दर्ज करें।'}
                 </p>
                 <button
                   onClick={() => setIsProfileModalOpen(true)}
                   className="bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider shadow-md hover:from-[#B45309] hover:to-[#D97706] transition cursor-pointer"
                 >
-                  प्रोफाइल बनाएं (Create Profile)
+                  {language === 'en' ? 'Create Profile' : 'प्रोफाइल बनाएं'}
                 </button>
               </div>
             )}

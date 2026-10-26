@@ -207,7 +207,8 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
 
   // Safe numerical fallback parse
   const getCleanMobileDigits = (): number[] => {
-    return mobileData.mobileNumber.replace(/[^0-9]/g, '').split('').map(d => parseInt(d, 10));
+    const raw = mobileData?.mobileNumber || personalDetails?.mobile || '';
+    return raw.replace(/[^0-9]/g, '').split('').map(d => parseInt(d, 10));
   };
   const digitsArray = getCleanMobileDigits();
 
@@ -490,12 +491,12 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-[#FDFCF7] border border-[#D97706]/20 px-4 py-2.5 rounded-2xl shrink-0">
                 <div className="text-left sm:text-right">
                   <span className="block text-[8px] font-mono text-[#6B7280] uppercase tracking-wider font-bold">
-                    {language === 'en' ? 'Planetary Alignment (Neutral Assessment)' : 'ग्रहीय संरेखण (तथ्यात्मक स्थिति)'}
+                    {language === 'en' ? 'Planetary Alignment' : 'ग्रहीय संरेखण'}
                   </span>
                   <span className="text-xs font-bold text-[#D97706] block">
                     {language === 'en'
-                      ? 'Factual Pair Distribution (Neutral Baseline)'
-                      : 'तटस्थ एवं संतुलित (Factual Pair Distribution)'}
+                      ? 'Factual Pair Distribution'
+                      : 'तटस्थ एवं संतुलित'}
                   </span>
                   <span className="block text-[8px] font-mono text-slate-500 mt-0.5">
                     {language === 'en'
@@ -512,18 +513,18 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 pt-6">
               <div className="lg:col-span-2 space-y-4">
                 <h4 className="font-sans text-xs font-bold text-slate-800 uppercase tracking-wider">
-                  Vibrational Compatibility Analysis
+                  {language === 'en' ? 'Vibrational Compatibility Analysis' : 'कंपन अनुकूलता विश्लेषण'}
                 </h4>
                 <p className="text-base text-slate-800 leading-relaxed font-sans">
                   {compatibility.verdict}
                 </p>
                 <div className="bg-amber-50/60 border border-amber-200/50 p-3 rounded-2xl text-[11px] font-mono text-slate-700 space-y-1">
-                  <div className="font-bold text-[#92400E]">पारदर्शी गणना सूत्र (Transparent Formula):</div>
+                  <div className="font-bold text-[#92400E]">{language === 'en' ? 'Transparent Formula:' : 'पारदर्शी गणना सूत्र:'}</div>
                   <div>{normalizedReport.mobile.formulaDescription}</div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="bg-[#FDFCF7] border border-[#E5D7C6]/40 p-4 rounded-2xl space-y-1">
-                    <span className="text-[9px] font-mono text-[#6B7280] uppercase tracking-wider font-bold block">Driver Number (Mulank) Match</span>
+                  <div className="bg-[#FDFDFD] border border-[#E5D7C6]/40 p-4 rounded-2xl space-y-1">
+                    <span className="text-[9px] font-mono text-[#6B7280] uppercase tracking-wider font-bold block">{language === 'en' ? 'Driver Number Match' : 'मूलांक मिलान'}</span>
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold text-slate-900">Mulank #{dobData.birthNumber}</span>
                       <span className={`text-xs font-mono font-bold px-2.5 py-1 rounded-full ${

@@ -455,13 +455,13 @@ export const MOBILE_PAIR_DATABASE: Record<string, MobilePairRule> = {
   },
   '24': {
     pair: '24',
-    meaning: 'अवसाद, मूडी एवं 24 घंटे दिमाग चलना (Depression & Moody Thoughts)',
+    meaning: 'मानसिक थकान एवं अत्यधिक चिंतन (Mental Fatigue & Overthinking)',
     positive: 'तीव्र बौद्धिक सक्रियता, रात-दिन काम करने की क्षमता।',
-    negative: 'अवसाद, मूडी, नकारात्मक विचार, अपराधी मानसिकता, 24 घंटे दिमाग काम करता है।',
+    negative: 'मानसिक थकान, मूडी, अनियंत्रित विचार, 24 घंटे दिमाग सक्रिय रहना।',
     career: 'कुछ हासिल करने के लिए धैर्य रखना आवश्यक है।',
     wealth: 'अस्थिर और जल्दबाजी में किए गए निवेश से बचें।',
     relationship: 'मूड स्विंग्स के कारण रिश्तों में खिंचाव संभव।',
-    wellness: 'मानसिक अवसाद और अनिद्रा से बचने के लिए ध्यान और विश्राम करें।',
+    wellness: 'मानसिक तनाव और अनिद्रा से बचने के लिए ध्यान और विश्राम करें।',
     area: 'Health',
     severity: 30,
     source: { ...SOURCES.LEOFAMILY_MOBILE_PDF_D1, page: 7 }
@@ -561,11 +561,11 @@ export const MOBILE_PAIR_DATABASE: Record<string, MobilePairRule> = {
     pair: '28',
     meaning: 'अच्छे कर्मों से धन व अस्पताल खर्च (Karma Wealth & Hospital Expenses)',
     positive: 'अच्छे कर्मों से धन की प्राप्ति होती है।',
-    negative: 'अनुचित साझेदारी - हानि, अवसाद / मानसिक विकार / आत्महत्या की प्रवृत्ति, पैसे, दवा और अस्पताल पर खर्च, परिवार में दो शादियाँ, घर में सीलन या रिसाव।',
+    negative: 'अनुचित साझेदारी - हानि, अत्यधिक मानसिक तनाव / भावनात्मक शिथिलता, पैसे, दवा और अस्पताल पर खर्च, परिवार में दो शादियाँ, घर में सीलन या रिसाव।',
     career: 'साझेदारी में बड़ा नुकसान; अकेले काम करना बेहतर।',
     wealth: 'धन केवल सत्कर्मों से टिकता है; अस्पताल और दवाइयों पर खर्च का जोखिम।',
     relationship: 'परिवार में दो शादियों के योग (जैसे एक ही परिवार में दो बहनें या एक व्यक्ति की दो शादियाँ)।',
-    wellness: 'अवसाद, मानसिक विकार और घर में सीलन/रिसाव से बचाव रखें।',
+    wellness: 'मानसिक तनाव, भावनात्मक शिथिलता और घर में सीलन/रिसाव से बचाव रखें।',
     area: 'Health',
     severity: 25,
     source: { ...SOURCES.LEOFAMILY_MOBILE_PDF_D1, page: 9 }
@@ -574,7 +574,7 @@ export const MOBILE_PAIR_DATABASE: Record<string, MobilePairRule> = {
     pair: '82',
     meaning: 'साझेदारी हानि एवं मानसिक तनाव (Partnership Loss & Seelan in House)',
     positive: 'सत्कर्मों द्वारा धन लाभ।',
-    negative: 'साझेदारी में हानि, अवसाद, दवा व अस्पताल खर्च, घर में सीलन या रिसाव, दो शादियों के योग।',
+    negative: 'साझेदारी में हानि, मानसिक तनाव, दवा व अस्पताल खर्च, घर में सीलन या रिसाव, दो शादियों के योग।',
     career: 'पार्टनरशिप बिजनेस से पूरी तरह बचें।',
     wealth: 'अनावश्यक दवा और अस्पताल खर्चों से बचने के लिए दान-पुण्य करें।',
     relationship: 'पारिवारिक रिश्तों में धैर्य और विश्वास रखें।',
@@ -858,9 +858,9 @@ export const MOBILE_PAIR_DATABASE: Record<string, MobilePairRule> = {
   },
   '84': {
     pair: '84',
-    meaning: 'रक्त रोग, अवसाद एवं कानूनी मुद्दे (Blood Disease & Depression)',
+    meaning: 'रक्त रोग, मानसिक तनाव एवं कानूनी मुद्दे (Blood Health & Stress)',
     positive: 'कड़े संघर्ष से जूझने की शक्ति।',
-    negative: 'दीर्घकालिक रोग, यौन सुख की कमी, रक्त रोग, अवसाद व तनाव, कानूनी मुद्दे।',
+    negative: 'दीर्घकालिक रोग, यौन सुख की कमी, रक्त संवेदनशीलता, मानसिक थकान, कानूनी मुद्दे।',
     career: 'कार्यक्षेत्र में भारी संघर्ष और कानूनी सतर्कता।',
     wealth: 'अचानक हानि से बचने के लिए कागजात सुरक्षित रखें।',
     relationship: 'आपसी समझ और संवाद बनाए रखें।',
@@ -1280,9 +1280,9 @@ export const MULTIPLE_REPETITION_CAUTIONS: Record<number, {
   },
   2: {
     pattern: '2222 (4 या अधिक बार)',
-    hindiMeaning: 'मूड स्विंग, अवसाद, ज़्यादा सोचना',
-    englishMeaning: 'Mood Swings, Depression, Over Thinking',
-    traditionalCaution: 'इस course methodology में इसे traditional caution के रूप में देखा जाता है कि 2 का अत्यधिक दोहराव मानसिक चंचलता और अवसाद की संभावना बढ़ा सकता है।',
+    hindiMeaning: 'मूड स्विंग, मानसिक थकान, ज़्यादा सोचना',
+    englishMeaning: 'Mood Swings, Low Spirits, Over Thinking',
+    traditionalCaution: 'इस course methodology में इसे traditional caution के रूप में देखा जाता है कि 2 का अत्यधिक दोहराव मानसिक चंचलता और भावनात्मक थकान की संभावना बढ़ा सकता है।',
     source: { ...SOURCES.LEOFAMILY_MOBILE_PDF_D1, page: 4 }
   },
   3: {
@@ -1350,8 +1350,8 @@ export const REPEATED_DIGIT_HEALTH_CAUTIONS: RepeatedDigitHealthCaution[] = [
     digit: 2,
     threshold: '3 या अधिक बार',
     minCount: 3,
-    traditionalHealthIssues: ['भय / तनाव (Stress & Anxiety)', 'अवसाद (Depression)', 'निम्न रक्तचाप (Low BP)', 'अपच / अस्थमा'],
-    traditionalCautionHindi: 'पारंपरिक अंकशास्त्र के अनुसार 2 का 3 या अधिक बार दोहराव होने पर चिंता, अवसाद, निम्न रक्तचाप और अस्थमा से पीड़ित व्यक्तियों को सावधानी बरतने की सलाह दी जाती है।',
+    traditionalHealthIssues: ['भय / तनाव (Stress & Anxiety)', 'भावनात्मक शिथिलता (Emotional Fatigue)', 'निम्न रक्तचाप (Low BP)', 'अपच / अस्थमा'],
+    traditionalCautionHindi: 'पारंपरिक अंकशास्त्र के अनुसार 2 का 3 या अधिक बार दोहराव होने पर चिंता, भावनात्मक शिथिलता, निम्न रक्तचाप और अस्थमा से पीड़ित व्यक्तियों को सावधानी बरतने की सलाह दी जाती है।',
     source: { ...SOURCES.LEOFAMILY_MOBILE_PDF_D1, page: 44 }
   },
   {
@@ -1390,7 +1390,7 @@ export const REPEATED_DIGIT_HEALTH_CAUTIONS: RepeatedDigitHealthCaution[] = [
     digit: 7,
     threshold: 'एकाधिक बार',
     minCount: 3,
-    traditionalHealthIssues: ['अवसाद (Depression)', 'चिंता व भ्रम (Confusion)', 'चयापचय संबंधी समस्याएँ (Metabolism)'],
+    traditionalHealthIssues: ['भावनात्मक शिथिलता (Emotional Fatigue)', 'चिंता व भ्रम (Confusion)', 'चयापचय संबंधी समस्याएँ (Metabolism)'],
     traditionalCautionHindi: 'पारंपरिक अंकशास्त्र के अनुसार 7 के अत्यधिक दोहराव में भ्रम, चिंता व चयापचय संतुलन बनाए रखने की सलाह दी जाती है।',
     source: { ...SOURCES.LEOFAMILY_MOBILE_PDF_D1, page: 44 }
   },

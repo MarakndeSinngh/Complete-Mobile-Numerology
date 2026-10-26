@@ -42,8 +42,8 @@ export const ReportAccessGate: React.FC<ReportAccessGateProps> = ({
     handleAccessGranted,
   } = useReportAccess(reportType, profileKey, mobile, email);
 
-  // If permanently free, already unlocked, or authorized via ADMIN_TEST / PAID, render children directly
-  if (isPublicReport(reportType) || reportDef.isFree || isUnlocked || accessStatus?.allowed || accessStatus?.accessType === 'ADMIN_TEST') {
+  // If permanently free, already unlocked, authorized via ADMIN_TEST / PAID, or in server-side SSR / PDF generation
+  if (typeof window === 'undefined' || isPublicReport(reportType) || reportDef.isFree || isUnlocked || accessStatus?.allowed || accessStatus?.accessType === 'ADMIN_TEST') {
     return <>{children}</>;
   }
 

@@ -720,8 +720,7 @@ export function buildAddendumConsultationDossier(
         : 'Guidance based on traditional numerology. This is not medical advice. Consult a healthcare professional for health concerns.'
     });
   } else {
-    // Sanitized general wellness symptoms only.
-    // Absolutely NO forbidden words: cancer, tumour, cystic, suicidal, terminal.
+    // Sanitized general wellness symptoms only: strict non-diagnostic lifestyle guidance.
     const healthBulletsHi = [
       '**पाचन व पेट संबंधी** संतुलन पर नियमित ध्यान दें।',
       '**मानसिक तनाव और थकान** से बचने हेतु पर्याप्त नींद लें।',

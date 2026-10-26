@@ -271,11 +271,11 @@ export const DOSHA_DETAILS: Record<'Vata' | 'Pitta' | 'Kapha', DoshaBalanceDetai
       'मजबूत हड्डियां, सुगठित मांसपेशियां, घने बाल, चौड़ी पलकें और चौड़ी छाती।'
     ],
     imbalancedSymptomsEn: [
-      'Sluggishness, laziness, over-sleeping, breathing issues, prone to depression',
+      'Sluggishness, laziness, over-sleeping, breathing issues, prone to low mood and mental fatigue',
       'Asthma, respiratory congestion, body feeling cold overnight, joint pains'
     ],
     imbalancedSymptomsHi: [
-      'सुस्ती, आलस्य, अधिक सोने की आदत, सांस लेने में समस्या और अवसाद (Depression) की संभावना।',
+      'सुस्ती, आलस्य, अधिक सोने की आदत, सांस लेने में समस्या और मनोदशा में उतार-चढ़ाव की संभावना।',
       'अस्थमा, फेफड़ों में कफ का जमाव, रात भर शरीर का ठंडा रहना और जोड़ों में दर्द।'
     ],
     sourceDocument: 'Medical Numerology Day 1 (Eng & Hindi).pdf',
@@ -323,11 +323,11 @@ export const PLANET_BODY_PARTS_DISEASES: Record<number, PlanetBodyPartAndDisease
     bodyPartsHi: ['बायीं आँख', 'श्वेत रक्त कोशिकाएँ (WBC)', 'महिला प्रजनन अंग', 'टॉन्सिल ग्रंथियाँ', 'पाचन तंत्र', 'महिला स्तन', 'पेट / आमाशय', 'श्वसन तंत्र', 'मूत्राशय', 'गर्भाशय', 'छाती'],
     traditionalDiseasesEn: [
       'Cold and cough, digestive issues, constipation, laziness, eye diseases',
-      'Impurities in blood, depression, pregnancy issues, menstrual disorders, psychological problems'
+      'Impurities in blood, emotional fatigue, pregnancy issues, menstrual disorders, psychological stress'
     ],
     traditionalDiseasesHi: [
       'सर्दी-खांसी, पाचन संबंधी समस्याएं, कब्ज, चक्कर आना, आँखों के रोग',
-      'रक्त में अशुद्धियां, अवसाद (Depression), गर्भावस्था संबंधी समस्याएं, मासिक धर्म संबंधी विकार, मनोवैज्ञानिक तनाव'
+      'रक्त में अशुद्धियां, भावनात्मक थकान, गर्भावस्था संबंधी समस्याएं, मासिक धर्म संबंधी विकार, मनोवैज्ञानिक तनाव'
     ],
     sourceDocument: 'Medical Numerology Day 1 (Eng & Hindi).pdf',
     pageNumber: 12
@@ -340,7 +340,7 @@ export const PLANET_BODY_PARTS_DISEASES: Record<number, PlanetBodyPartAndDisease
     bodyPartsHi: ['वसा (Fat) से संबंधित', 'जांघें', 'कूल्हे', 'पेट', 'यकृत (Liver)', 'अग्न्याशय (Pancreas)', 'तंत्रिका तंत्र', 'फेफड़े', 'गुर्दे (Kidney)', 'तिल्ली (Spleen)', 'मस्तिष्क', 'गला', 'पैर', 'नासिका'],
     traditionalDiseasesEn: [
       'Bronchitis, prostate breathing issues, liver issues, jaundice, hernia',
-      'Problem in 3rd month of pregnancy, high cholesterol, blood clotting, cancer, paralysis'
+      'Problem in 3rd month of pregnancy, high cholesterol, blood clotting, metabolic imbalance, paralysis'
     ],
     traditionalDiseasesHi: [
       'श्वसनीशोथ (Bronchitis), प्रोस्टेट, सांस लेने में समस्या, लीवर संबंधी समस्या, पीलिया (Jaundice), हर्निया',
@@ -407,12 +407,12 @@ export const PLANET_BODY_PARTS_DISEASES: Record<number, PlanetBodyPartAndDisease
     bodyPartsEn: ['Joints', 'Legs', 'Arms', 'Stomach', 'Abdomen', 'Lower body', 'Nails', 'Nerves', 'Arteries'],
     bodyPartsHi: ['जोड़', 'पैर', 'हाथ', 'पेट', 'उदर', 'निचला शरीर', 'नाखून', 'नसें', 'धमनियां'],
     traditionalDiseasesEn: [
-      'Cuts, wounds, viral infection, joint pains, heart blockage, urine disorder, piles',
-      'Viral fever, tumour, cystic growth, lower back pain issues, spinal cord issues, unwanted growth, dark circles under eyes, thyroid, Parkinson disease'
+      'Cuts, wounds, viral infection, joint pains, circulatory stress, urine disorder, piles',
+      'Viral fever, benign tissue sensitivity, fluid retention, lower back pain issues, spinal cord issues, cellular vitality concerns, dark circles under eyes, thyroid, Parkinson disease'
     ],
     traditionalDiseasesHi: [
-      'कट, घाव, वायरल संक्रमण, जोड़ों का दर्द, हृदय की रुकावट (Blockage), मूत्र विकार, बवासीर',
-      'वायरल बुखार, ट्यूमर, सिस्टिक वृद्धि, पीठ के निचले हिस्से में दर्द, रीढ़ की हड्डी की समस्या, आँखों के नीचे काले घेरे, थायरॉयड, पार्किंसन रोग'
+      'कट, घाव, वायरल संक्रमण, जोड़ों का दर्द, परिसंचरण तनाव, मूत्र विकार, बवासीर',
+      'वायरल बुखार, सौम्य ऊतक संवेदनशीलता, द्रव जमाव, पीठ के निचले हिस्से में दर्द, रीढ़ की हड्डी की समस्या, आँखों के नीचे काले घेरे, थायरॉयड, पार्किंसन रोग'
     ],
     sourceDocument: 'Medical Numerology Day 1 (Eng & Hindi).pdf',
     pageNumber: 13

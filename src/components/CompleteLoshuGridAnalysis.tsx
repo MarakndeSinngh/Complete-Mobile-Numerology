@@ -101,11 +101,21 @@ interface CompleteLoshuGridAnalysisProps {
 export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps> = ({ initialProfile }) => {
   const { language } = useLanguage();
   // Main states
-  const [name, setName] = useState('');
-  const [dob, setDob] = useState('');
-  const [gender, setGender] = useState('MALE');
-  const [analysisResult, setAnalysisResult] = useState<LoshuAnalysisResult | null>(null);
-  const [masterReport, setMasterReport] = useState<LoshuMasterReport | null>(null);
+  const [name, setName] = useState(initialProfile?.name || '');
+  const [dob, setDob] = useState(initialProfile?.dob || '');
+  const [gender, setGender] = useState(initialProfile?.gender || 'MALE');
+  const [analysisResult, setAnalysisResult] = useState<LoshuAnalysisResult | null>(() => {
+    if (initialProfile?.dob) {
+      return computeLoshuAnalysis(initialProfile.dob, initialProfile.name || 'Fate seeker', (initialProfile.gender as any) || 'MALE');
+    }
+    return null;
+  });
+  const [masterReport, setMasterReport] = useState<LoshuMasterReport | null>(() => {
+    if (initialProfile?.dob) {
+      return computeLoshuMasterReport(initialProfile.dob, initialProfile.name || 'Fate seeker', (initialProfile.gender as any) || 'MALE');
+    }
+    return null;
+  });
   const [mobileNumber, setMobileNumber] = useState('');
   const [calcDob, setCalcDob] = useState('');
   
@@ -664,7 +674,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
               <div id="master-sec-scores" className="space-y-6 scroll-mt-6">
                 <div className="flex gap-2.5 items-center pb-2 border-b border-[#E5E7EB]">
                   <span className="w-8 h-8 rounded-full bg-[#D97706]/10 text-[#D97706] flex items-center justify-center font-mono font-bold text-xs">01</span>
-                  <h4 className="font-cinzel text-xl font-bold text-slate-800 uppercase tracking-widest">Lo Shu ग्रिड मुख्य सारांश (Summary Dashboard)</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Lo Shu Grid Summary Dashboard' : 'लो शू ग्रिड मुख्य सारांश'}</h4>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -711,7 +721,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
               <div id="master-sec-grid" className="glass-panel p-8 md:p-10 rounded-[40px] bg-white border border-[#E5E7EB] shadow-sm space-y-8 scroll-mt-6">
                 <div className="flex gap-2.5 items-center pb-2 border-b border-[#E5E7EB]">
                   <span className="w-8 h-8 rounded-full bg-[#D97706]/10 text-[#D97706] flex items-center justify-center font-mono font-bold text-xs">02</span>
-                  <h4 className="font-cinzel text-xl font-bold text-slate-800 uppercase tracking-widest">Lo Shu ग्रिड संपूर्ण विवरण (Grid Parameters)</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Lo Shu Grid Full Parameters' : 'लो शू ग्रिड संपूर्ण विवरण'}</h4>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
@@ -752,7 +762,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                     })()}
 
                     <div className="p-5 bg-[#FBD784]/10 border border-[#D97706]/10 rounded-3xl space-y-3">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase font-mono tracking-widest text-[#D97706]">ग्रह प्रभाव विश्लेषण (Ruler Influence)</h4>
+                      <h4 className="text-xs font-bold text-slate-800 uppercase font-mono tracking-widest text-[#D97706]">{language === 'en' ? 'Planetary Influence Analysis' : 'ग्रह प्रभाव विश्लेषण'}</h4>
                       <div className="space-y-2">
                         <div>
                           <span className="text-[10px] font-mono text-slate-400 uppercase">सबसे प्रभावी नंबर:</span>
@@ -785,7 +795,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                   {/* Right: Grid Representation & Repeated Values meanings */}
                   <div className="space-y-6">
                     <div className="p-6 bg-[#FDFCF7] border border-amber-200/80 rounded-[35px] space-y-4">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase font-mono tracking-widest text-center text-[#D97706]">नंबरों की पुनरावृत्ति व तीव्रता (Repetition Analysis)</h4>
+                      <h4 className="text-xs font-bold text-slate-800 uppercase font-mono tracking-widest text-center text-[#D97706]">{language === 'en' ? 'Number Repetition & Frequency' : 'नंबरों की पुनरावृत्ति व तीव्रता'}</h4>
                       
                       {masterReport.gridAnalysis.repeated.length > 0 ? (
                         <div className="space-y-4 text-left">
@@ -816,7 +826,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                         <div className="text-left space-y-1">
                           <h5 className="font-cinzel text-base font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
                             <Sparkles className="w-4 h-4 fill-[#D97706]/20 text-[#D97706]" />
-                            प्रशासक गणना उपकरण (Admin Lo Shu Matrix Diagnostics)
+                            {language === 'en' ? 'Admin Lo Shu Matrix Diagnostics' : 'प्रशासक गणना उपकरण'}
                           </h5>
                           <p className="text-[11px] text-slate-500 max-w-2xl leading-relaxed">
                             आंतरिक डायग्नोस्टिक हेतु: जन्म तारीख से निकाले गए नंबर एवं <strong>भाग्यांक (Conductor)</strong> सत्यापन।
@@ -1050,7 +1060,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
 
                 {/* SECTION 5: CHARACTER PROFILING GRID (Right 2 Spans) */}
                 <div className="lg:col-span-2 bg-white p-8 md:p-10 rounded-[40px] border border-[#E5E7EB] shadow-sm space-y-6 text-left">
-                  <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest pb-2 border-b border-slate-100">मनोवैज्ञानिक एवं स्वभाव प्रोफाइलिंग (Psychological Profiling)</h4>
+                  <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest pb-2 border-b border-slate-100">{language === 'en' ? 'Psychological & Temperament Profiling' : 'मनोवैज्ञानिक एवं स्वभाव प्रोफाइलिंग'}</h4>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
                     {[
@@ -1129,7 +1139,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="bg-white p-8 md:p-10 rounded-[40px] border border-[#E5E7EB] shadow-sm space-y-6 text-left border-t-8 border-t-purple-600">
                   <div className="flex gap-2 items-center">
                     <ShieldCheck className="w-5 h-5 text-purple-600" />
-                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">पारिवारिक एवं पैतृक कर्म विश्लेषण (Family Karma)</h4>
+                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Family & Ancestral Karma Analysis' : 'पारिवारिक एवं पैतृक कर्म विश्लेषण'}</h4>
                   </div>
                   
                   <div className="space-y-4 text-xs leading-relaxed text-slate-600">
@@ -1166,7 +1176,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                   <div className="flex justify-between items-center flex-wrap gap-4 pb-2 border-b border-slate-100">
                     <div className="flex gap-2 items-center">
                       <Landmark className="w-5 h-5 text-emerald-600" />
-                      <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">धन मनोविज्ञान एवं माइंडसेट (Wealth Psychology)</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Wealth Psychology & Mindset' : 'धन मनोविज्ञान एवं माइंडसेट'}</h4>
                     </div>
                     <div className="flex gap-3 text-xs font-mono font-bold uppercase">
                       <span className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
@@ -1216,7 +1226,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="bg-white p-8 md:p-10 rounded-[40px] border border-[#E5E7EB] shadow-sm space-y-8 text-left border-t-8 border-t-blue-600">
                   <div className="flex gap-2 items-center pb-2 border-b border-slate-100">
                     <TrendingUp className="w-5 h-5 text-blue-600" />
-                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">करियर ब्लूप्रिंट (Career Blueprint)</h4>
+                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Career Blueprint' : 'करियर ब्लूप्रिंट'}</h4>
                   </div>
 
                   {/* Career Suitability Metrics Wheel */}
@@ -1268,7 +1278,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="bg-[#FFFDF5] p-8 md:p-10 rounded-[40px] border border-amber-200/60 shadow-sm space-y-6 text-left border-l-4 border-l-amber-600">
                   <div className="space-y-1 text-left">
                     <span className="text-[9px] font-mono text-[#D97706] uppercase tracking-wider block font-bold">SECTION 10: छुपी हुई प्रतिभाएं</span>
-                    <h4 className="font-cinzel text-lg font-black text-slate-900 uppercase tracking-widest">प्राकृतिक गुण एवं छिपी हुई क्षमताएं (HIDDEN TALENTS)</h4>
+                    <h4 className="font-cinzel text-lg font-black text-slate-900 uppercase tracking-widest">{language === 'en' ? 'Natural Attributes & Hidden Talents' : 'प्राकृतिक गुण एवं छिपी हुई क्षमताएं'}</h4>
                   </div>
                   
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs leading-relaxed text-slate-600">
@@ -1314,8 +1324,8 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                         <div key={lesson.digit} className="p-6 bg-white border border-slate-200 rounded-[35px] shadow-sm space-y-4 border-t-4 border-t-red-500 hover:border-red-500/35 transition">
                           <div className="flex justify-between items-center pb-2 border-b border-slate-100">
                             <div>
-                              <span className="text-[10px] font-mono text-red-500 uppercase tracking-wider block font-bold">अनुपस्थित तत्व (MISSING ELEMENT)</span>
-                              <h4 className="text-sm font-black text-slate-800">अंक #{lesson.digit} का कार्मिक पाठ (Karmic Lesson)</h4>
+                              <span className="text-[10px] font-mono text-red-500 uppercase tracking-wider block font-bold">{language === 'en' ? 'MISSING ELEMENT' : 'अनुपस्थित तत्व'}</span>
+                              <h4 className="text-sm font-black text-slate-800">{language === 'en' ? `Karmic Lesson of Number #${lesson.digit}` : `अंक #${lesson.digit} का कार्मिक पाठ`}</h4>
                             </div>
                             <div className="w-10 h-10 shrink-0 rounded-full bg-red-100/50 text-red-700 font-mono font-black text-base flex items-center justify-center border border-red-500/20 shadow-inner">
                               {lesson.digit}
@@ -1433,7 +1443,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="bg-white p-8 md:p-10 rounded-[40px] border border-[#E5E7EB] shadow-sm space-y-6 text-left border-t-8 border-t-amber-600">
                   <div className="flex gap-2 items-center">
                     <Phone className="w-5 h-5 text-amber-600" />
-                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">लोशू + मोबाइल न्यूमेरोलॉजी मिलान (Lo Shu + Mobile Fusion)</h4>
+                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Lo Shu + Mobile Numerology Fusion' : 'लोशू + मोबाइल न्यूमेरोलॉजी मिलान'}</h4>
                   </div>
 
                   <p className="text-xs text-slate-500 leading-relaxed font-sans">
@@ -1482,7 +1492,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="bg-white p-8 md:p-10 rounded-[40px] border border-[#E5E7EB] shadow-sm space-y-6 text-left border-t-8 border-t-indigo-600">
                   <div className="flex gap-2 items-center">
                     <Compass className="w-5 h-5 text-indigo-600" />
-                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">लोशू + न्यूमेरो वास्तु मिलान (Lo Shu + Numero Vaastu)</h4>
+                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Lo Shu + Numero Vaastu Fusion' : 'लोशू + न्यूमेरो वास्तु मिलान'}</h4>
                   </div>
 
                   <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs leading-relaxed">
@@ -1587,7 +1597,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="bg-[#FFFDF5] p-8 md:p-10 rounded-[40px] border border-amber-200/70 shadow-sm space-y-6 text-left border-t-8 border-t-amber-600">
                   <div className="space-y-1 pb-2 border-b border-amber-200/40 text-left">
                     <span className="text-[9px] font-mono text-[#D97706] uppercase block font-bold">SECTION 17: वर्षफल एवं गोचर (TRANSIT CODES)</span>
-                    <h4 className="font-cinzel text-lg font-black text-slate-900 uppercase tracking-widest">पर्सनल ईयर राशिफल (PERSONAL YEAR FORECAST)</h4>
+                    <h4 className="font-cinzel text-lg font-black text-slate-900 uppercase tracking-widest">{language === 'en' ? 'Personal Year Forecast' : 'पर्सनल ईयर राशिफल'}</h4>
                   </div>
 
                   <div className="space-y-3 font-mono text-xs text-slate-700">
@@ -1635,11 +1645,11 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="flex justify-between items-center pb-2 border-b border-slate-100 flex-wrap gap-4">
                   <div className="flex gap-2 items-center">
                     <Shield className="w-5 h-5 text-[#D97706]" />
-                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">लाल किताब एवं सिद्ध उपाय (Siddha Remedies Altar)</h4>
+                    <h4 className="font-cinzel text-lg font-bold text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Lal Kitab & Siddha Remedies' : 'लाल किताब एवं सिद्ध उपाय'}</h4>
                   </div>
                   
                   <div className="flex gap-3 text-xs font-mono font-bold uppercase text-[#D97706]">
-                    <span>शुभ रंग (Lucky Colors): {masterReport.remedies.luckyColours.join(', ')}</span>
+                    <span>{language === 'en' ? 'Lucky Colors' : 'शुभ रंग'}: {masterReport.remedies.luckyColours.join(', ')}</span>
                   </div>
                 </div>
 
@@ -1706,7 +1716,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
               <div className="border-t-4 border-dashed border-slate-300 pt-12 space-y-6">
                 <div className="text-center space-y-4">
                   <span className="text-4xl text-[#D97706]/20">⚜️</span>
-                  <h3 className="font-cinzel text-xl md:text-2xl font-black text-slate-800 uppercase tracking-widest">Section 19: संपूर्ण परामर्श रिपोर्ट (Consultation Report)</h3>
+                  <h3 className="font-cinzel text-xl md:text-2xl font-black text-slate-800 uppercase tracking-widest">{language === 'en' ? 'Section 19: Complete Consultation Report' : 'अनुभाग 19: संपूर्ण परामर्श रिपोर्ट'}</h3>
                   <p className="text-slate-400 text-xs max-w-lg mx-auto">यह संपूर्ण 19-आयामी रिपोर्ट आपके जीवन के सभी महत्वपूर्ण पहलुओं को समेटे हुए है, जिसे आप प्रिंट या पीडीएफ के रूप में सुरक्षित रख सकते हैं।</p>
                 </div>
 
@@ -2144,7 +2154,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                   <div className="flex gap-3 items-center">
                     <span className="text-3xl text-amber-500">🏆</span>
                     <div className="space-y-0.5">
-                      <h3 className="font-playfair text-lg font-bold text-[#1F2937]">सक्रिय राजयोग एवं शक्ति प्लेन (Strength Arrows)</h3>
+                      <h3 className="font-playfair text-lg font-bold text-[#1F2937]">{language === 'en' ? 'Active Rajyoga & Strength Planes' : 'सक्रिय राजयोग एवं शक्ति प्लेन'}</h3>
                       <p className="text-xs text-slate-500">पूर्ण पंक्तियाँ, स्तंभ या विकर्ण जो प्रबल भाग्य और क्षमताओं को दर्शाते हैं।</p>
                     </div>
                   </div>
@@ -2177,7 +2187,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                   <div className="flex gap-3 items-center">
                     <span className="text-3xl text-red-500">⚠️</span>
                     <div className="space-y-0.5">
-                      <h3 className="font-playfair text-lg font-bold text-[#1F2937]">दुर्बलता एवं रिक्त प्लेन (Weakness Arrows)</h3>
+                      <h3 className="font-playfair text-lg font-bold text-[#1F2937]">{language === 'en' ? 'Weakness & Empty Planes' : 'दुर्बलता एवं रिक्त प्लेन'}</h3>
                       <p className="text-xs text-slate-500">पूरी तरह से खाली रेखाएं जो कुछ तत्वों की कमी की ओर इशारा करती हैं।</p>
                     </div>
                   </div>
@@ -2213,7 +2223,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
 
               {/* Standard Planes visual key index */}
               <div className="glass-panel p-8 rounded-[40px] bg-white border-[#E5E7EB] shadow-sm space-y-4 text-left">
-                <h4 className="font-playfair text-lg font-bold text-[#1F2937]">लोशू ग्रिड मुख्य प्लेन्स संदर्भ निर्देशिका (Reference Guide)</h4>
+                <h4 className="font-playfair text-lg font-bold text-[#1F2937]">{language === 'en' ? 'Lo Shu Grid Planes Reference Guide' : 'लोशू ग्रिड मुख्य प्लेन्स संदर्भ निर्देशिका'}</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-2">
                   <div className="p-4 bg-[#F8F4EF]/50 rounded-2xl border border-[#E5E7EB]/60">
                     <span className="block text-xs font-bold text-[#1F2937]">मानसिक प्लेन (Mental Plane: 4-9-2)</span>
@@ -2246,7 +2256,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 {/* Colors Altar */}
                 <div className="p-8 bg-white border border-[#E5E7EB] rounded-[40px] shadow-sm space-y-4">
                   <span className="text-3xl">🎨</span>
-                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">शुभ रंग (Lucky Colors)</h3>
+                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">{language === 'en' ? 'Lucky Colors' : 'शुभ रंग'}</h3>
                   <div className="flex flex-wrap gap-2 pt-2">
                     {analysisResult.luckyDetails.colors.map((color, idx) => (
                       <span key={idx} className="bg-[#F8F4EF] text-[#D97706] border border-[#D97706]/15 rounded-xl px-4 py-2 text-xs font-semibold">
@@ -2260,7 +2270,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 {/* Gemstone Altar */}
                 <div className="p-8 bg-white border border-[#E5E7EB] rounded-[40px] shadow-sm space-y-4">
                   <span className="text-3xl">💎</span>
-                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">अनुकूल रत्न (Cosmic Gemstones)</h3>
+                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">{language === 'en' ? 'Cosmic Gemstones' : 'अनुकूल रत्न'}</h3>
                   <div className="flex flex-wrap gap-2 pt-2">
                     {analysisResult.luckyDetails.gemstones.map((gem, idx) => (
                       <span key={idx} className="bg-blue-50 text-[#1E3A8A] border border-blue-200 rounded-xl px-4 py-2 text-xs font-semibold">
@@ -2274,7 +2284,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 {/* Lucky Numbers list */}
                 <div className="p-8 bg-white border border-[#E5E7EB] rounded-[40px] shadow-sm space-y-4">
                   <span className="text-3xl">⚜️</span>
-                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">शुभ एवं मित्र अंक (Lucky Numbers)</h3>
+                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">{language === 'en' ? 'Lucky & Harmonious Numbers' : 'शुभ एवं मित्र अंक'}</h3>
                   <div className="flex flex-wrap gap-2 pt-2">
                     {analysisResult.luckyDetails.numbers.map((numVal, idx) => (
                       <span key={idx} className="w-9 h-9 rounded-full bg-amber-50 text-[#D97706] border border-[#D97706]/20 flex items-center justify-center font-bold text-xs">
@@ -2351,7 +2361,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
               {/* Complete chronologial lifespan table */}
               <div className="glass-panel p-8 rounded-[40px] bg-white border-[#E5E7EB] shadow-sm space-y-6 text-left">
                 <div className="flex justify-between items-center pb-2 border-b border-[#E5E7EB]/70">
-                  <h3 className="font-playfair text-xl font-bold text-[#1F2937]">वैदिक अंकज्योतिष महादशा जीवन चक्र (Mahadasha Timeline)</h3>
+                  <h3 className="font-playfair text-xl font-bold text-[#1F2937]">{language === 'en' ? 'Vedic Numerology Mahadasha Timeline' : 'वैदिक अंकज्योतिष महादशा जीवन चक्र'}</h3>
                   <span className="text-[10px] font-mono text-[#D97706] bg-[#D97706]/10 border border-[#D97706]/20 px-3 py-1 rounded-full uppercase font-bold">100-वर्षीय जीवन चक्र</span>
                 </div>
 
@@ -2359,12 +2369,12 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                   <table className="w-full text-left text-xs min-w-[600px]">
                     <thead className="bg-[#F8F4EF]/75 font-mono text-slate-500 uppercase tracking-wider text-[9px] border-b border-[#E5E7EB]">
                       <tr>
-                        <th className="p-4 font-bold">स्वामी ग्रह (Planet)</th>
-                        <th className="p-4 font-bold">अवधि (Length)</th>
-                        <th className="p-4 font-bold">आयु अंतराल (Age Range)</th>
-                        <th className="p-4 font-bold">वर्ष अवधि (Years)</th>
-                        <th className="p-4 font-bold">मुख्य प्रभाव एवं फल (Impact)</th>
-                        <th className="p-4 font-bold">स्थिति (Status)</th>
+                        <th className="p-4 font-bold">{language === 'en' ? 'Ruling Planet' : 'स्वामी ग्रह'}</th>
+                        <th className="p-4 font-bold">{language === 'en' ? 'Period Length' : 'अवधि'}</th>
+                        <th className="p-4 font-bold">{language === 'en' ? 'Age Range' : 'आयु अंतराल'}</th>
+                        <th className="p-4 font-bold">{language === 'en' ? 'Years' : 'वर्ष अवधि'}</th>
+                        <th className="p-4 font-bold">{language === 'en' ? 'Primary Impact & Effects' : 'मुख्य प्रभाव एवं फल'}</th>
+                        <th className="p-4 font-bold">{language === 'en' ? 'Status' : 'स्थिति'}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E5E7EB] font-sans text-[#1F2937]">
@@ -2408,7 +2418,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 
                 {/* Pinnacle Cycles */}
                 <div className="p-8 bg-white border border-[#E5E7EB] rounded-[40px] shadow-sm space-y-6 text-left border-l-4 border-l-[#D97706]">
-                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">शिखर काल चक्र (Pinnacle Cycles)</h3>
+                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">{language === 'en' ? 'Pinnacle Cycles' : 'शिखर काल चक्र'}</h3>
                   <div className="space-y-4">
                     {analysisResult.pinnacles.map((p, idx) => (
                       <div key={idx} className="flex gap-4 items-start p-4 bg-[#F8F4EF]/50 rounded-2xl border border-[#E5E7EB]/50">
@@ -2426,7 +2436,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
 
                 {/* Challenges */}
                 <div className="p-8 bg-white border border-[#E5E7EB] rounded-[40px] shadow-sm space-y-6 text-left border-l-4 border-l-[#1E3A8A]">
-                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">जीवन की चुनौतियाँ (Vedic Challenges)</h3>
+                  <h3 className="font-playfair text-lg font-bold text-[#1F2937]">{language === 'en' ? 'Life Challenges' : 'जीवन की चुनौतियाँ'}</h3>
                   <div className="space-y-4">
                     {analysisResult.challenges.map((c, idx) => (
                       <div key={idx} className="flex gap-4 items-start p-4 bg-blue-50/20 rounded-2xl border border-blue-200/50">
@@ -2454,7 +2464,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
               <div className="p-8 bg-white border border-[#E5E7EB] rounded-[40px] shadow-sm space-y-6 text-left">
                 <div className="text-left space-y-1">
                   <span className="text-[9px] font-mono uppercase text-[#D97706] tracking-widest font-bold">ग्रिड कुंडली मिलान (Grid Synastry)</span>
-                  <h3 className="font-playfair text-xl font-bold text-[#1F2937]">द्वैत लोशू ग्रिड अनुकूलता मिलान (Dual Grid Compatibility)</h3>
+                  <h3 className="font-playfair text-xl font-bold text-[#1F2937]">{language === 'en' ? 'Dual Lo Shu Grid Compatibility' : 'द्वैत लोशू ग्रिड अनुकूलता मिलान'}</h3>
                   <p className="text-slate-500 text-xs">
                     अपने जीवनसाथी, बिजनेस पार्टनर या परिवार के सदस्य का विवरण दर्ज करें ताकि दोनों ग्रिड के ओवरलैप होने वाले प्लेन और संबंधों की अनुकूलता का सटीक विश्लेषण प्राप्त हो सके।
                   </p>
@@ -2538,7 +2548,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                     variants={itemVariants}
                     className="p-8 bg-white border border-[#E5E7EB] rounded-[40px] shadow-sm space-y-6"
                   >
-                    <h4 className="font-playfair text-xl font-bold text-[#1F2937] pb-2 border-b border-[#E5E7EB]">ग्रहीय अनुकूलता रिपोर्ट (Affinity Report)</h4>
+                    <h4 className="font-playfair text-xl font-bold text-[#1F2937] pb-2 border-b border-[#E5E7EB]">{language === 'en' ? 'Planetary Affinity Report' : 'ग्रहीय अनुकूलता रिपोर्ट'}</h4>
                     <div className="space-y-4 text-xs leading-relaxed text-slate-700">
                       
                       <div>
@@ -2586,7 +2596,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="flex gap-4 items-center">
                   <div className="bg-amber-100 p-3 rounded-full text-2xl">🔮</div>
                   <div>
-                    <h3 className="font-playfair text-xl font-bold text-[#1F2937]">विस्तृत एस्ट्रो-गुरु परामर्श रिपोर्ट (Gemini AI Report)</h3>
+                    <h3 className="font-playfair text-xl font-bold text-[#1F2937]">{language === 'en' ? 'Detailed Astro-Guru Consultation Report' : 'विस्तृत एस्ट्रो-गुरु परामर्श रिपोर्ट'}</h3>
                     <p className="text-slate-500 text-xs">सर्वर-साइड जेमिनी AI के माध्यम से शुद्ध, स्वाभाविक और आदरपूर्ण हिंदी में एक संपूर्ण व्यक्तिगत अंकज्योतिष रिपोर्ट तैयार करें।</p>
                   </div>
                 </div>
@@ -2642,7 +2652,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
                 <div className="bg-white p-8 md:p-12 rounded-[40px] border border-[#E5E7EB] shadow-sm space-y-8 select-all text-left max-w-4xl mx-auto border-t-8 border-t-[#D97706] print:border-none print:shadow-none print:p-0">
                   <div className="text-center space-y-3 pb-6 border-b border-slate-200">
                     <span className="text-3xl">⚜️</span>
-                    <h2 className="font-cinzel text-2.5xl font-extrabold tracking-widest text-[#1F2937] uppercase">लोशू ग्रिड आध्यात्मिक महावेध (Loshu Life Map)</h2>
+                    <h2 className="font-cinzel text-2.5xl font-extrabold tracking-widest text-[#1F2937] uppercase">{language === 'en' ? 'Lo Shu Grid Spiritual Life Map' : 'लोशू ग्रिड आध्यात्मिक महावेध'}</h2>
                     <span className="text-[#D97706] font-mono text-[10px] tracking-widest uppercase font-bold">व्यक्तिगत परामर्श रिपोर्ट: {analysisResult.personalDetails.name}</span>
                   </div>
                   
@@ -2677,7 +2687,7 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
           {activeSubTab === 'HISTORY' && (
             <div className="space-y-6 animate-in duration-500 text-left select-all">
               <div className="bg-white p-8 rounded-[40px] border border-[#E5E7EB] shadow-sm space-y-4 text-left">
-                <h3 className="font-playfair text-xl font-bold text-[#1F2937]">संरचित डेवलपर JSON आउटपुट स्कीमा (Structured JSON)</h3>
+                <h3 className="font-playfair text-xl font-bold text-[#1F2937]">{language === 'en' ? 'Structured Developer JSON Schema' : 'संरचित डेवलपर JSON आउटपुट स्कीमा'}</h3>
                 <p className="text-slate-500 text-xs">
                   नीचे लोशू ग्रिड और सभी ज्योतिषीय गणनाओं का मशीन-पठनीय JSON ऑब्जेक्ट है। यह भविष्य के API या डेटाबेस एकीकरण के लिए पूर्णतः संगत है।
                 </p>

@@ -251,7 +251,7 @@ async function runPhase9TestSuite() {
   assert(
     'REPORT_CONSISTENCY',
     'Free Report Renders All 11 Sections & Shared Values for 05/08/1983',
-    freeValidHtml.includes('मूलांक (Driver) एवं भाग्यांक (Conductor) का गहन विश्लेषण') &&
+    (freeValidHtml.includes('मूलांक एवं भाग्यांक का गहन विश्लेषण') || freeValidHtml.includes('Driver & Conductor In-Depth Analysis') || freeValidHtml.includes('मूलांक (Driver) एवं भाग्यांक (Conductor) का गहन विश्लेषण')) &&
       freeValidHtml.includes('व्यक्तिगत वर्ष') &&
       freeValidHtml.includes('#5') &&
       freeValidHtml.includes('#7') &&

@@ -151,9 +151,9 @@ export const PAIR_MEANINGS: Record<string, PairMeaning> = {
     severity: 75
   },
   '24': {
-    meaning: 'Severe Depression & Overthinking',
+    meaning: 'Deep Mental Fatigue & Overthinking',
     positive: 'Active mind, constant processing.',
-    negative: 'Criminal or risky mindset, mental sadness, insomnia, 24-hr high brain load.',
+    negative: 'Restless mindset, mental sadness, insomnia, 24-hr high brain load.',
     area: 'Health',
     severity: 20
   },
@@ -207,9 +207,9 @@ export const PAIR_MEANINGS: Record<string, PairMeaning> = {
     severity: 40
   },
   '28': {
-    meaning: 'Depression & Medicine Overspend',
+    meaning: 'Emotional Fatigue & Medicine Overspend',
     positive: 'Money flows primarily when doing good Karma/charity projects.',
-    negative: 'Mental disorders, suicide tendencies, hospital overspends, family leakages.',
+    negative: 'Emotional stress, prolonged low moods, hospital overspends, family leakages.',
     area: 'Health',
     severity: 15
   },
@@ -388,7 +388,7 @@ export const PAIR_MEANINGS: Record<string, PairMeaning> = {
   '84': {
     meaning: 'Legal Obstacles & Deep Stress',
     positive: 'Incredible patience under severe strain.',
-    negative: 'Constant hurdles, blood disease, depression, lawsuits active.',
+    negative: 'Constant hurdles, blood disease, prolonged low mood, lawsuits active.',
     area: 'Health',
     severity: 15
   },
@@ -527,7 +527,7 @@ export const PAIR_MEANINGS: Record<string, PairMeaning> = {
   '77': {
     meaning: 'Spiritual Research & Separation',
     positive: 'Over thinker, researcher mind, high intuition.',
-    negative: 'Can bring deep disappointment, isolation, and depression.',
+    negative: 'Can bring deep disappointment, isolation, and prolonged low mood.',
     area: 'Spiritual',
     severity: 60
   },
