@@ -686,20 +686,21 @@ export function checkMobileDOBCompatibility(
 
   score = Math.max(10, Math.min(100, score));
 
-  let rating = 'तटस्थ (Neutral)';
+  // Factual Pair Distribution & Alignment Label (Neutral, objective assessment)
+  let rating = 'तटस्थ एवं संतुलित (Factual Pair Distribution)';
   let verdict = '';
-  if (score >= 85) {
-    rating = 'अति अनुकूल एवं शुभ (Highly Auspicious) 🌟';
-    verdict = `आपका मोबाइल कुल योग ${mobileReduced} आपके मूलांक (Driver) #${driver} और भाग्यांक (Conductor) #${conductor} के साथ अद्भुत ग्रह तालमेल बनाता है। यह वित्तीय अड़चनों को दूर कर भौतिक समृद्धि को आकर्षित करता है।`;
-  } else if (score >= 70) {
-    rating = 'अनुकूल एवं फलदायी (Favorable) 👍';
-    verdict = `मोबाइल कुल योग ${mobileReduced} आपकी जन्मतिथि के साथ संतुलित ऊर्जा साझा करता है। यह व्यापार और दैनिक संवाद के लिए एक विश्वसनीय माध्यम है।`;
-  } else if (score >= 50) {
-    rating = 'सामान्य (सुधार आवश्यक) ⚖️';
-    verdict = `आपका मोबाइल कुल योग ${mobileReduced} तटस्थ या हल्का घर्षणकारी है। स्पेलिंग में सुधार या अंतिम अंकों में सकारात्मक बदलाव से ऊर्जा को अनुकूल बनाया जा सकता है।`;
+  if (isDriverFriendly && isConductorFriendly) {
+    rating = 'संतुलित एवं सहयोगी (Factual Harmonious Pairs)';
+    verdict = `मोबाइल कुल योग ${mobileReduced} आपके मूलांक #${driver} और भाग्यांक #${conductor} दोनों के साथ मित्रवत ग्रह युति साझा करता है। यह संख्यात्मक रूप से संतुलित ऊर्जा विन्यास प्रस्तुत करता है।`;
+  } else if (isDriverFriendly || isConductorFriendly) {
+    rating = 'आंशिक अनुकूल (Factual Mixed Pairs)';
+    verdict = `मोबाइल कुल योग ${mobileReduced} आपके मूलांक #${driver} या भाग्यांक #${conductor} में से एक के साथ मित्रवत तथा दूसरे के साथ तटस्थ ऊर्जा साझा करता है।`;
+  } else if (isDriverEnemy || isConductorEnemy) {
+    rating = 'सतर्कता आवश्यक (Factual Caution Pairs)';
+    verdict = `मोबाइल कुल योग ${mobileReduced} आपके मूलांक #${driver} या भाग्यांक #${conductor} के साथ विरोधी ग्रहीय तरंग साझा करता है। संख्यात्मक संतुलन हेतु सावधानी आवश्यक है।`;
   } else {
-    rating = 'प्रतिकूल / उपाय आवश्यक ⚠️';
-    verdict = `ऊर्जा में स्पष्ट प्रतिरोध दिखाई दे रहा है। मोबाइल कुल योग ${mobileReduced} आपके मूलांक #${driver} या भाग्यांक #${conductor} के साथ टकराव पैदा करता है। इससे अनपेक्षित विलंब या संवाद में गलतफहमी हो सकती है। उपाय करना अत्यंत लाभकारी रहेगा।`;
+    rating = 'तटस्थ एवं संतुलित (Factual Neutral Distribution)';
+    verdict = `मोबाइल कुल योग ${mobileReduced} आपकी जन्मतिथि के साथ तटस्थ ग्रहीय सामंजस्य में है।`;
   }
 
   const explanations: string[] = [];

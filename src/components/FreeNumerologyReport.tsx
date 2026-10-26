@@ -897,9 +897,25 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
                         {plane.completionPercentage}% ({plane.status})
                       </span>
                     </div>
-                    <div className="text-[10px] font-mono text-stone-500">
-                      अंक: {plane.digits.join('-')} • उपस्थित: {plane.presentDigits.join(', ') || 'कोई नहीं'}
-                    </div>
+                    {(() => {
+                      const birthPresent = (plane.digits || []).filter(d => (birthGrid[d] || 0) > 0);
+                      const birthPct = Math.round((birthPresent.length / (plane.digits?.length || 3)) * 100);
+                      return (
+                        <div className="text-[10px] font-mono text-stone-600 bg-amber-50/70 p-2 rounded-xl border border-amber-200/60 space-y-0.5">
+                          <div className="font-bold text-amber-900 flex justify-between">
+                            <span>Enhanced grid coverage (DOB + Mulank + Bhagyank):</span>
+                            <span>{plane.completionPercentage}% ({plane.presentDigits.length}/3)</span>
+                          </div>
+                          <div className="text-stone-500 flex justify-between">
+                            <span>DOB-only coverage:</span>
+                            <span>{birthPct}% ({birthPresent.length}/3)</span>
+                          </div>
+                          <div className="text-[9px] text-stone-400 pt-0.5 border-t border-stone-200">
+                            अंक: {plane.digits.join('-')} • उपस्थित: {plane.presentDigits.join(', ') || 'कोई नहीं'}
+                          </div>
+                        </div>
+                      );
+                    })()}
                     <p className="text-[11px] text-stone-600 leading-relaxed">
                       {plane.completionPercentage === 100
                         ? (pDef?.strengths.join('; ') || plane.interpretation || plane.meaning)

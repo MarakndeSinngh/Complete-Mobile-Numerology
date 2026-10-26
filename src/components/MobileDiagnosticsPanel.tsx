@@ -17,6 +17,7 @@ import { HINDI_PAIR_MEANINGS } from '../services/hindiPairs';
 import { checkMobileDOBCompatibility } from '../services/numerologyEngine';
 import { formatDateIndian } from '../utils/dateUtils';
 import { buildNormalizedNumerologyReport, NormalizedNumerologyReport } from '../core/normalizedReport';
+import { useLanguage } from '../i18n';
 
 interface MobileDiagnosticsPanelProps {
   personalDetails: PersonalDetails;
@@ -137,6 +138,7 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
   remedies,
   isQuickMode = false
 }) => {
+  const { language } = useLanguage();
   // Use remedies from prop or fallback
   const internalRemedies = remedies;
 
@@ -487,16 +489,22 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
               </div>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-[#FDFCF7] border border-[#D97706]/20 px-4 py-2.5 rounded-2xl shrink-0">
                 <div className="text-left sm:text-right">
-                  <span className="block text-[8px] font-mono text-[#6B7280] uppercase tracking-wider font-bold">Planetary Alignment</span>
+                  <span className="block text-[8px] font-mono text-[#6B7280] uppercase tracking-wider font-bold">
+                    {language === 'en' ? 'Planetary Alignment (Neutral Assessment)' : 'ग्रहीय संरेखण (तथ्यात्मक स्थिति)'}
+                  </span>
                   <span className="text-xs font-bold text-[#D97706] block">
-                    {compatibility.rating.replace(/Highly Auspicious/g, 'Very Favorable').replace(/100%/g, '')}
+                    {language === 'en'
+                      ? 'Factual Pair Distribution (Neutral Baseline)'
+                      : 'तटस्थ एवं संतुलित (Factual Pair Distribution)'}
                   </span>
                   <span className="block text-[8px] font-mono text-slate-500 mt-0.5">
-                    युग्म विश्लेषण: {normalizedReport.mobile.positivePairsCount} शुभ • {normalizedReport.mobile.neutralPairsCount} सामान्य • {normalizedReport.mobile.challengingPairsCount} सावधानी
+                    {language === 'en'
+                      ? `Pairs: ${normalizedReport.mobile.positivePairsCount} Supportive • ${normalizedReport.mobile.neutralPairsCount} Neutral • ${normalizedReport.mobile.challengingPairsCount} Caution`
+                      : `युग्म विश्लेषण: ${normalizedReport.mobile.positivePairsCount} शुभ (सहयोगी) • ${normalizedReport.mobile.neutralPairsCount} सामान्य • ${normalizedReport.mobile.challengingPairsCount} सावधानी`}
                   </span>
                 </div>
                 <div className="px-3 py-1.5 bg-[#D97706] text-white rounded-xl flex items-center justify-center font-mono text-xs font-black shadow-xs">
-                  {Math.min(95, compatibility.score)}% सामंजस्य
+                  {normalizedReport.mobile.positivePairsCount} : {normalizedReport.mobile.challengingPairsCount} {language === 'en' ? 'Ratio' : 'अनुपात'}
                 </div>
               </div>
             </div>
@@ -822,13 +830,6 @@ const MobileDiagnosticsPanel: React.FC<MobileDiagnosticsPanelProps> = ({
                 A visual 3x3 spatial mapping showing where the active digits of your mobile number align within the energetic zones of your life. Color-coded by their planetary frequency under Chaldean cosmic rules.
               </p>
             </div>
-            {isAdmin && (
-              <div className="shrink-0">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/10 text-[#D97706] border border-[#D97706]/20 rounded-full font-mono text-[9px] uppercase tracking-wider font-extrabold bg-[#FDFCF7]">
-                  <Compass className="w-3.5 h-3.5 text-amber-600" /> Active Grid Telemetry
-                </span>
-              </div>
-            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

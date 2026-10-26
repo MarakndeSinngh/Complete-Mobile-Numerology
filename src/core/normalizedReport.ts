@@ -34,10 +34,17 @@ export interface GridPlaneCoverage {
   nameHi: string;
   nameEn: string;
   digits: number[];
+  // Enhanced grid coverage (DOB + Mulank + Bhagyank)
   presentDigits: number[];
   missingDigits: number[];
   presentCount: number;
   coveragePct: number; // 0%, 33%, 67%, 100%
+  // DOB-only coverage
+  birthPresentDigits: number[];
+  birthMissingDigits: number[];
+  birthPresentCount: number;
+  birthCoveragePct: number; // 0%, 33%, 67%, 100%
+  basisLabel: string; // "Enhanced grid coverage (DOB + Mulank + Bhagyank)"
   status: 'Complete' | 'Partial' | 'Missing';
 }
 
@@ -256,11 +263,18 @@ export function buildNormalizedNumerologyReport(
   ];
 
   const planes: GridPlaneCoverage[] = PLANE_DEFS.map(p => {
-    // Check against enhanced grid presence
+    // Check against enhanced grid presence (DOB + Mulank + Bhagyank)
     const presentInPlane = p.digits.filter(d => enhancedGrid[d] > 0);
     const missingInPlane = p.digits.filter(d => enhancedGrid[d] === 0);
     const presentCount = presentInPlane.length;
     const coveragePct = Math.round((presentCount / p.digits.length) * 100);
+
+    // Check against DOB-only birth grid presence
+    const birthPresentInPlane = p.digits.filter(d => birthGrid[d] > 0);
+    const birthMissingInPlane = p.digits.filter(d => birthGrid[d] === 0);
+    const birthPresentCount = birthPresentInPlane.length;
+    const birthCoveragePct = Math.round((birthPresentCount / p.digits.length) * 100);
+
     const status: 'Complete' | 'Partial' | 'Missing' =
       presentCount === p.digits.length ? 'Complete' : presentCount > 0 ? 'Partial' : 'Missing';
 
@@ -273,6 +287,11 @@ export function buildNormalizedNumerologyReport(
       missingDigits: missingInPlane,
       presentCount,
       coveragePct,
+      birthPresentDigits: birthPresentInPlane,
+      birthMissingDigits: birthMissingInPlane,
+      birthPresentCount,
+      birthCoveragePct,
+      basisLabel: 'Enhanced grid coverage (DOB + Mulank + Bhagyank)',
       status
     };
   });

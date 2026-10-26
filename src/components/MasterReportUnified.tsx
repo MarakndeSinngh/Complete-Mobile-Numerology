@@ -1133,9 +1133,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 01</span>
-                {isAdmin && (
-                  <span className="text-[10px] font-mono text-stone-600 bg-stone-100 px-2 py-0.5 rounded font-bold border border-stone-200">Sample Section 3 & 8: Executive Core</span>
-                )}
               </div>
               <h3 className="font-playfair text-xl md:text-2xl font-bold text-[#1F2937]">Executive Summary & Consultant Snapshot (कार्यकारी सारांश)</h3>
             </div>
@@ -1373,9 +1370,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 02</span>
-              {isAdmin && (
-                <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 1: Driver & Conductor Analysis</span>
-              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Core Numbers, Tithi Frequency & Planetary Aspect (मूलांक, भाग्यांक एवं ग्रह दृष्टि)</h3>
           </div>
@@ -1508,9 +1502,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 03 – 07</span>
-              {isAdmin && (
-                <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 4 & 5: Lo Shu Natal Matrix & Number Frequencies</span>
-              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
               Birth Lo Shu Grid vs. Enhanced LeoFamily Grid & Per-Number Frequency Analysis
@@ -1709,9 +1700,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 08 & 09</span>
-              {isAdmin && (
-                <span className="text-[10px] font-mono text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-bold">Sample Section 5: Planes & Arrows of Pythagoras</span>
-              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Planes of Expression & Master Arrows</h3>
           </div>
@@ -1756,11 +1744,27 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
                         {p.status} ({p.strengthPercentage ?? p.completionPercentage ?? 0}%)
                       </span>
                     </div>
-                    <div className="font-mono text-[10px] text-gray-600 flex flex-wrap gap-3">
-                      <span>अंक: {(p.digits || []).join('-')}</span>
-                      <span>उपस्थित: {p.presentDigits?.length ? p.presentDigits.join(', ') : 'कोई नहीं'}</span>
-                      {p.missingDigits?.length ? <span>अनुपस्थित: {p.missingDigits.join(', ')}</span> : null}
-                    </div>
+                    {(() => {
+                      const birthPresentInPlane = (p.digits || []).filter(d => (birthGrid[d] || 0) > 0);
+                      const birthCoveragePct = Math.round((birthPresentInPlane.length / (p.digits?.length || 3)) * 100);
+                      return (
+                        <div className="font-mono text-[10px] text-gray-700 bg-amber-50/70 p-2 rounded-xl border border-amber-200/60 space-y-1">
+                          <div className="flex flex-wrap items-center justify-between gap-1 text-[#92400E] font-bold">
+                            <span>Enhanced grid coverage (DOB + Mulank + Bhagyank):</span>
+                            <span>{p.strengthPercentage ?? p.completionPercentage ?? 0}% ({p.presentDigits?.length || 0}/3)</span>
+                          </div>
+                          <div className="flex flex-wrap items-center justify-between gap-1 text-slate-600">
+                            <span>DOB-only coverage:</span>
+                            <span>{birthCoveragePct}% ({birthPresentInPlane.length}/3)</span>
+                          </div>
+                          <div className="text-[9px] text-slate-500 pt-0.5 border-t border-amber-200/40 flex flex-wrap gap-2">
+                            <span>अंक: {(p.digits || []).join('-')}</span>
+                            <span>उपस्थित (Enhanced): {p.presentDigits?.length ? p.presentDigits.join(', ') : 'कोई नहीं'}</span>
+                            <span>उपस्थित (DOB-only): {birthPresentInPlane.length ? birthPresentInPlane.join(', ') : 'कोई नहीं'}</span>
+                          </div>
+                        </div>
+                      );
+                    })()}
                     <p className="text-[11px] leading-relaxed text-gray-800">
                       {p.interpretation || planeMaster?.description}
                     </p>
@@ -1826,9 +1830,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 10 – 12</span>
-              {isAdmin && (
-                <span className="text-[10px] font-mono text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded font-bold">Sample Section 2: Core Traits & 81 Vedic Planetary Yogas</span>
-              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">81 Combinations, Karmic Matrix, Life Challenges & Archetype</h3>
           </div>
@@ -1965,9 +1966,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 13 – 17</span>
-                {isAdmin && (
-                  <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 3 & 8: Life Domains & Professional Aptitude</span>
-                )}
               </div>
               <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Psychological, Education, Career, Wealth & Family Matrices</h3>
             </div>
@@ -2161,9 +2159,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 18</span>
-              {isAdmin && (
-                <span className="text-[10px] font-mono text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded font-bold">Sample Section 7: Mobile Numerology & 81-Pair Matrix</span>
-              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Mobile Numerology Diagnostics (मोबाइल अंक विश्लेषण)</h3>
           </div>
@@ -2275,9 +2270,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 19 – 21</span>
-              {isAdmin && (
-                <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 6: Name Numerology & Spelling Balance</span>
-              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Name Numerology (Chaldean & Pythagorean Engines)</h3>
           </div>
@@ -2389,9 +2381,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 22 – 24</span>
-              {isAdmin && (
-                <span className="text-[10px] font-mono text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded font-bold">Sample Section 10: Numero Vastu & Spatial Orientation</span>
-              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Numero Vastu, Kua & Directional Alignment</h3>
           </div>
@@ -2500,9 +2489,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="border-b border-[#F3F4F6] pb-3">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapters 25 – 27</span>
-              {isAdmin && (
-                <span className="text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">Sample Section 11: Personal Year & Vedic Timing Analysis</span>
-              )}
             </div>
             <h3 className="font-playfair text-xl font-bold text-[#1F2937]">Time Cycles, Vedic Mahadasha, Pinnacles, Event Windows & Monthly Forecast</h3>
           </div>
@@ -3667,9 +3653,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase text-[#D97706] font-bold tracking-wider">Chapter 30</span>
-                {isAdmin && (
-                  <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold">Sample Section 9: Consolidated Remedies & Harmonization</span>
-                )}
               </div>
               <h3 className="font-playfair text-xl font-bold text-[#1F2937]">21–22. Consolidated Traditional Remedies & Action Plan</h3>
             </div>
@@ -3843,9 +3826,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase text-amber-400 font-bold tracking-wider">Chapters 31 – 32</span>
-                {isAdmin && (
-                  <span className="text-[10px] font-mono text-amber-200 bg-white/10 px-2 py-0.5 rounded font-bold">Sample Section 9: 90-Day Action Roadmap & Executive Guidance</span>
-                )}
               </div>
               <h3 className="font-playfair text-xl md:text-2xl font-bold text-white">
                 23. LeoFamily Final Expert Consultation Summary (अंतिम परामर्श निष्कर्ष)

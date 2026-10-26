@@ -400,10 +400,10 @@ async function startServer() {
       }
 
       // Compute additional premium modules for the report
-      const dobStr = personalDetails.dob || "1990-01-01";
-      const medReport = generateMedicalNumerologyReport(dobStr, personalDetails.name);
-      const vaastuReport = generateNumeroVaastuReport(dobStr, personalDetails.gender || 'MALE', personalDetails.name);
-      const dashaReport = calculateDashaAndYearForecast(dobStr, 2026);
+      const dobStr = personalDetails.dob || "";
+      const medReport = dobStr ? generateMedicalNumerologyReport(dobStr, personalDetails.name) : null;
+      const vaastuReport = dobStr ? generateNumeroVaastuReport(dobStr, personalDetails.gender || 'MALE', personalDetails.name) : null;
+      const dashaReport = dobStr ? calculateDashaAndYearForecast(dobStr, 2026) : null;
 
       // Calculate or extract consecutive pairs from the mobile number digits
       const mobileRaw = personalDetails.mobile || "";

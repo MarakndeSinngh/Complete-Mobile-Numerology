@@ -455,10 +455,18 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
             >
               <div className="flex items-start justify-between w-full gap-4">
                 <div className="space-y-2 text-left">
-                  <span className="text-[9px] font-mono uppercase bg-[#D97706]/10 text-[#D97706] border border-[#D97706]/20 px-2.5 py-0.5 rounded-full font-bold">मूलांक (Driver / Psychic Number)</span>
-                  <h3 className="font-playfair text-2xl font-black text-[#1F2937]">मूलांक #{analysisResult.mulank}</h3>
+                  <span className="text-[9px] font-mono uppercase bg-[#D97706]/10 text-[#D97706] border border-[#D97706]/20 px-2.5 py-0.5 rounded-full font-bold">
+                    {language === 'en' ? 'Driver Number (Psychic Number)' : language === 'hi-pure' ? 'मूलांक (आत्मिक अंक)' : 'मूलांक (Driver / Psychic Number)'}
+                  </span>
+                  <h3 className="font-playfair text-2xl font-black text-[#1F2937]">
+                    {language === 'en' ? `Driver Number #${analysisResult.mulank}` : `मूलांक #${analysisResult.mulank}`}
+                  </h3>
                   <p className="text-slate-500 text-xs leading-relaxed max-w-xs">
-                    यह आपके व्यक्तित्व, स्वाभाविक प्रतिभा और तात्कालिक निर्णय लेने की शैली को दर्शाता है।
+                    {language === 'en'
+                      ? 'Reflects your core personality, innate talents, and immediate decision-making style.'
+                      : language === 'hi-pure'
+                      ? 'यह आपकी मूल प्रकृति, सहज प्रतिभा एवं तात्कालिक निर्णय क्षमता का द्योतक है।'
+                      : 'यह आपके व्यक्तित्व, स्वाभाविक प्रतिभा और तात्कालिक निर्णय लेने की शैली को दर्शाता है।'}
                   </p>
                 </div>
                 <div className="w-16 h-16 shrink-0 rounded-full bg-[#FDFCF7] border-2 border-[#D97706]/20 text-[#D97706] font-playfair font-black text-3xl flex items-center justify-center shadow-inner">
@@ -468,7 +476,13 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
               {analysisResult.chaldeanMulank && (
                 <div className="pt-3 border-t border-slate-100 text-left space-y-1">
                   <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#D97706] font-bold">
-                    <span>Chaldean Rank #{analysisResult.chaldeanMulank.compound}</span>
+                    <span>
+                      {language === 'en'
+                        ? `Chaldean Compound #${analysisResult.chaldeanMulank.compound}`
+                        : language === 'hi-pure'
+                        ? `चाल्डियन यौगिक अंक #${analysisResult.chaldeanMulank.compound}`
+                        : `चाल्डियन संयुक्त अंक #${analysisResult.chaldeanMulank.compound}`}
+                    </span>
                     <span>•</span>
                     <span>{analysisResult.chaldeanMulank.ruler}</span>
                   </div>
@@ -487,10 +501,18 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
             >
               <div className="flex items-start justify-between w-full gap-4">
                 <div className="space-y-2 text-left">
-                  <span className="text-[9px] font-mono uppercase bg-blue-50 text-[#1E3A8A] border border-blue-200 px-2.5 py-0.5 rounded-full font-bold">भाग्यांक (Conductor / Destiny Number)</span>
-                  <h3 className="font-playfair text-2xl font-black text-[#1F2937]">भाग्यांक #{analysisResult.bhagyank}</h3>
+                  <span className="text-[9px] font-mono uppercase bg-blue-50 text-[#1E3A8A] border border-blue-200 px-2.5 py-0.5 rounded-full font-bold">
+                    {language === 'en' ? 'Conductor Number (Destiny Number)' : language === 'hi-pure' ? 'भाग्यांक (भाग्य पथ अंक)' : 'भाग्यांक (Conductor / Destiny Number)'}
+                  </span>
+                  <h3 className="font-playfair text-2xl font-black text-[#1F2937]">
+                    {language === 'en' ? `Conductor Number #${analysisResult.bhagyank}` : `भाग्यांक #${analysisResult.bhagyank}`}
+                  </h3>
                   <p className="text-slate-500 text-xs leading-relaxed max-w-xs">
-                    यह आपके जीवन का मुख्य उद्देश्य, करियर की दिशा और भाग्य का समग्र प्रवाह निर्धारित करता है।
+                    {language === 'en'
+                      ? 'Governs your overarching life purpose, career trajectory, and total destiny flow.'
+                      : language === 'hi-pure'
+                      ? 'यह आपके जीवन के परम उद्देश्य, आजीविका के मार्ग एवं समग्र प्रारब्ध का निर्धारण करता है।'
+                      : 'यह आपके जीवन का मुख्य उद्देश्य, करियर की दिशा और भाग्य का समग्र प्रवाह निर्धारित करता है।'}
                   </p>
                 </div>
                 <div className="w-16 h-16 shrink-0 rounded-full bg-blue-50/50 border-2 border-blue-200 text-[#1E3A8A] font-playfair font-black text-3xl flex items-center justify-center shadow-inner">
@@ -500,7 +522,13 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
               {analysisResult.chaldeanBhagyank && (
                 <div className="pt-3 border-t border-slate-100 text-left space-y-1">
                   <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#1E3A8A] font-bold">
-                    <span>Chaldean Rank #{analysisResult.chaldeanBhagyank.compound}</span>
+                    <span>
+                      {language === 'en'
+                        ? `Chaldean Compound #${analysisResult.chaldeanBhagyank.compound}`
+                        : language === 'hi-pure'
+                        ? `चाल्डियन यौगिक अंक #${analysisResult.chaldeanBhagyank.compound}`
+                        : `चाल्डियन संयुक्त अंक #${analysisResult.chaldeanBhagyank.compound}`}
+                    </span>
                     <span>•</span>
                     <span>{analysisResult.chaldeanBhagyank.ruler}</span>
                   </div>
@@ -2058,6 +2086,56 @@ export const CompleteLoshuGridAnalysis: React.FC<CompleteLoshuGridAnalysisProps>
           {/* TAB 2: PLANES & ARROWS */}
           {activeSubTab === 'PLANES' && (
             <div className="space-y-8 animate-in duration-500">
+              
+              {/* 8 Traditional Planes with Coverage Basis */}
+              <div className="glass-panel p-8 rounded-[40px] bg-white border-[#E5E7EB] shadow-sm space-y-6 text-left">
+                <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#E5E7EB] pb-4">
+                  <div>
+                    <h3 className="font-playfair text-xl font-bold text-[#1F2937]">
+                      {language === 'en' ? '8 Traditional Planes: Grid Coverage Analysis' : 'लो शू ग्रिड के 8 मुख्य तल: कवरेज एवं सामर्थ्य'}
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      {language === 'en'
+                        ? 'Transparent comparison: Enhanced grid coverage (DOB + Mulank + Bhagyank) vs. DOB-only birth coverage.'
+                        : 'पारदर्शी तुलना: विस्तारित ग्रिड कवरेज (DOB + मूलांक + भाग्यांक) बनाम केवल जन्मतिथि (DOB) कवरेज।'}
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-mono px-3 py-1 bg-amber-50 text-amber-900 border border-amber-200 rounded-full font-bold shrink-0">
+                    Enhanced vs. DOB-only
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                  {normalizedReport.loshu.planes.map((p) => (
+                    <div key={p.id} className="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200 space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="font-bold text-stone-900 text-sm">
+                          {language === 'en' ? p.nameEn : p.nameHi}
+                        </span>
+                        <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
+                          p.status === 'Complete' ? 'bg-emerald-100 text-emerald-800' :
+                          p.status === 'Partial' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'
+                        }`}>
+                          {p.status}
+                        </span>
+                      </div>
+                      <div className="space-y-1 font-mono text-[10px] bg-white p-2.5 rounded-xl border border-stone-200/60">
+                        <div className="text-amber-900 font-bold flex justify-between">
+                          <span>Enhanced grid coverage (DOB + Mulank + Bhagyank):</span>
+                          <span>{p.coveragePct}% ({p.presentCount}/3)</span>
+                        </div>
+                        <div className="text-slate-600 flex justify-between">
+                          <span>DOB-only coverage:</span>
+                          <span>{p.birthCoveragePct}% ({p.birthPresentCount}/3)</span>
+                        </div>
+                      </div>
+                      <div className="text-[10px] font-mono text-stone-500">
+                        अंक: {p.digits.join('-')} • उपस्थित: {p.presentDigits.join(', ') || 'कोई नहीं'}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 

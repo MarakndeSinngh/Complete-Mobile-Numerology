@@ -211,7 +211,13 @@ const AstroDashboard: React.FC<AstroDashboardProps> = ({ dobData, nameData, mobi
             <h3 className="font-playfair text-xl font-bold text-[#1F2937] tracking-wider">LeoFamily Lo Shu Grid</h3>
             <span className="text-[10px] font-mono bg-[#D97706]/10 text-[#D97706] px-3.5 py-1.5 rounded-full uppercase tracking-wider font-bold border border-[#D97706]/20">3-Layer Architecture</span>
           </div>
-          <p className="text-xs text-[#6B7280]">Shows material, will, and emotional planes synthesized across Birth DOB, Driver (Mulank), and Conductor (Bhagyank) layers.</p>
+          <p className="text-xs text-[#6B7280]">
+            {language === 'en'
+              ? 'Shows material, will, and emotional planes synthesized across Birth DOB, Driver (Mulank), and Conductor (Bhagyank) layers.'
+              : language === 'hi-pure'
+              ? 'यह जन्मतिथि, मूलांक (आत्मिक अंक) एवं भाग्यांक (प्रारब्ध अंक) के आधार पर मानसिक, इच्छाशक्ति एवं कर्म तलों का संश्लेषित स्वरूप प्रस्तुत करता है।'
+              : 'यह जन्मतिथि (DOB), मूलांक (Driver) और भाग्यांक (Conductor) के स्तरों पर मानसिक, इच्छाशक्ति और कर्म तलों का संश्लेषित स्वरूप दर्शाता है।'}
+          </p>
 
           <div className="grid grid-cols-3 gap-3 max-w-[280px] mx-auto pt-4">
             {loshoTemplate.map((row, rIdx) =>

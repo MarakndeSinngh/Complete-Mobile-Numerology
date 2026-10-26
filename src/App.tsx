@@ -276,7 +276,7 @@ const App: React.FC = () => {
         description = "Planetary periods and 9-year cyclic forecasts.";
       } else if (path.includes('master-report')) {
         setCurrentPortal('MASTER_REPORT');
-        title = "Comprehensive Master Numerology Dossier - 30+ Sections";
+        title = "32-अध्याय महा-परामर्श संपूर्ण रिपोर्ट - 32-Chapter Master Consultation Dossier";
         description = "Full 360-degree Vedic and Chaldean life report blueprint.";
       } else if (path.includes('consultation-hub')) {
         setCurrentPortal('AI_CONSULTATION');
