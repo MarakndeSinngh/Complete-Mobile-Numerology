@@ -313,7 +313,7 @@ export interface ReportAccessCheckResult {
   reportType: CanonicalReportType;
   profileKey: string;
   reason?: string;
-  accessType?: 'FREE' | 'PAID' | 'ALWAYS_FREE' | 'ADMIN_TEST' | 'PUBLIC';
+  accessType?: 'FREE' | 'PAID' | 'ALWAYS_FREE' | 'ADMIN_TEST' | 'PUBLIC' | 'TEMPORARY_FREE';
   entitlementId?: string;
 }
 
