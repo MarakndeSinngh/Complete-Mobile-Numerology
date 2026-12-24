@@ -663,16 +663,16 @@ class ReportAccessEngine {
       };
     }
 
-    const authUser = await this.resolveAuthenticatedUser(authHeader, optionalEmail);
-
-    // Temporary promotion: only verified sessions can access registered reports.
+    // Temporary public promotion: no session or database required.
     // Set TEMPORARY_FREE_MASTER_REPORT_ACCESS=false to restore normal entitlements.
     const temporaryFree = process.env.TEMPORARY_FREE_MASTER_REPORT_ACCESS !== 'false';
-    if (temporaryFree && authUser?.emailVerified) {
+    if (temporaryFree && reportType === 'MASTER_REPORT') {
       return { allowed: true, requiresPayment: false, isFirstFreeReport: false,
         isFreeReportType: false, canClaimFree: false, price: 0, reportType,
         profileKey: safeKey, accessType: 'TEMPORARY_FREE' };
     }
+
+    const authUser = await this.resolveAuthenticatedUser(authHeader, optionalEmail);
 
     if (authUser) {
       // 2b. ADMIN / INTERNAL TEST ACCESS CHECK (RULE 2: Zero Database Dependency)
