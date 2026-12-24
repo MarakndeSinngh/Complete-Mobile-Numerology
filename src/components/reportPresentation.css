@@ -1,0 +1,25 @@
+/* Scoped consultation report foundation; calculations remain untouched. */
+.leo-report-shell { max-width: 72rem; margin-inline: auto; }
+.leo-report-shell #master-report-container,
+.leo-report-shell #free-report-printable-dossier {
+  background: #fffdfa;
+  color: #28233a;
+  border-color: #e5d9c4;
+  line-height: 1.65;
+}
+.leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(p,li) { line-height: 1.75; }
+.leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(h1,h2,h3) { text-wrap: balance; }
+.leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(h2,h3) { scroll-margin-top: 1.5rem; }
+.leo-report-shell :is(#master-report-container,#free-report-printable-dossier) table { width: 100%; border-collapse: collapse; }
+.leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(th,td) { padding: .65rem .75rem; text-align: start; }
+.leo-report-shell :is(#master-report-container,#free-report-printable-dossier) button:focus-visible { outline: 2px solid #6b46a5; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .leo-report-shell #master-report-container,
+  .leo-report-shell #free-report-printable-dossier { padding: 1rem; overflow-wrap: anywhere; }
+  .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(th,td) { padding: .4rem; }
+}
+@media print {
+  .leo-report-shell #free-report-printable-dossier { background: white; border: 0; padding: 0; }
+  .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(h2,h3) { break-after: avoid; }
+  .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(tr,img) { break-inside: avoid; }
+}
