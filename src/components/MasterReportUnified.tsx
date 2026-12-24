@@ -1,3 +1,4 @@
+import './reportPresentation.css';
 import React, { useState, useRef } from 'react';
 import { useLanguage } from '../i18n';
 import { CompleteNumerologyProfile } from '../core/types';
@@ -747,7 +748,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
       mobile={identity.mobile}
       title={language === 'hi' ? '32-अध्याय महा-परामर्श संपूर्ण रिपोर्ट' : '32-Section Master Consultation Dossier'}
     >
-      <div className="space-y-8 animate-in fade-in duration-500 text-left">
+      <div className="leo-report-shell space-y-8 animate-in fade-in duration-500 text-left">
       {/* Top Banner with Action Controls */}
       <div className="bg-white border border-[#E5E7EB] rounded-3xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 no-print">
         <div>
