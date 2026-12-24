@@ -665,6 +665,15 @@ class ReportAccessEngine {
 
     const authUser = await this.resolveAuthenticatedUser(authHeader, optionalEmail);
 
+    // Temporary promotion: only verified sessions can access registered reports.
+    // Set TEMPORARY_FREE_MASTER_REPORT_ACCESS=false to restore normal entitlements.
+    const temporaryFree = process.env.TEMPORARY_FREE_MASTER_REPORT_ACCESS !== 'false';
+    if (temporaryFree && authUser?.emailVerified) {
+      return { allowed: true, requiresPayment: false, isFirstFreeReport: false,
+        isFreeReportType: false, canClaimFree: false, price: 0, reportType,
+        profileKey: safeKey, accessType: 'TEMPORARY_FREE' };
+    }
+
     if (authUser) {
       // 2b. ADMIN / INTERNAL TEST ACCESS CHECK (RULE 2: Zero Database Dependency)
       // Strictly server-authorized: must be authenticated user matching server-only allowlist
