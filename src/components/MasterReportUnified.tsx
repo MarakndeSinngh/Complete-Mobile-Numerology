@@ -467,6 +467,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
   // Quick navigation menu items mapped to pillars (sequential, no 29B–29F, optional omitted without input)
   const navItems = [
     { id: 'sec-cover', pillar: 'CORE', label: language === 'en' ? '00. Cover Page' : '00. आवरण पृष्ठ', icon: <Sparkles className="w-3.5 h-3.5" /> },
+    { id: 'sec-executive-overview', label: language === 'en' ? 'Executive Summary' : 'कार्यकारी सारांश', icon: <FileText className="w-4 h-4" />, pillar: 'ALL' },
     { id: 'sec-addendum-consultation', pillar: 'CORE', label: language === 'en' ? '16-Section Consultation' : '16-अनुभाग परामर्श प्रतिवेदन', icon: <Sparkles className="w-3.5 h-3.5" /> },
     { id: 'sec-01', pillar: 'CORE', label: language === 'en' ? '01. Executive Summary' : '01. कार्यकारी सारांश', icon: <Sparkles className="w-3.5 h-3.5" /> },
     { id: 'sec-02', pillar: 'CORE', label: language === 'en' ? '02. Core Numbers & Synthesis' : '02. मूलांक व भाग्यांक विश्लेषण', icon: <User className="w-3.5 h-3.5" /> },
@@ -1098,6 +1099,30 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
               "यथा पिण्डे तथा ब्रह्माण्डे" • (As in the Microcosm, so in the Macrocosm)
             </div>
           </div>
+        </section>
+
+        <section id="sec-executive-overview" className="leo-executive-summary bg-white border border-amber-200 rounded-3xl p-5 md:p-8 space-y-5" style={{ breakAfter: 'page' }}>
+          <header className="space-y-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#92400E]">{language === 'en' ? 'Consultation at a glance' : 'परामर्श एक नज़र में'}</p>
+            <h2 className="font-playfair text-2xl font-bold text-[#28233A]">{language === 'en' ? 'Executive Summary' : 'कार्यकारी सारांश'}</h2>
+            <p className="text-sm text-slate-600">{language === 'en' ? 'Core calculated indicators. Detailed interpretations follow.' : 'मुख्य गणना परिणाम। विस्तृत व्याख्या संबंधित अध्यायों में दी गई है।'}</p>
+          </header>
+          <dl className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {[
+              { label: language === 'en' ? 'Birth Number' : 'मूलांक', value: hasValidDob ? coreNumbers.mulank : '—' },
+              { label: language === 'en' ? 'Destiny Number' : 'भाग्यांक', value: hasValidDob ? coreNumbers.bhagyank : '—' },
+              { label: language === 'en' ? 'Personal Year' : 'पर्सनल ईयर', value: hasValidDob ? personalYearVal : '—' },
+              { label: language === 'en' ? 'Kua Number' : 'कुआ अंक', value: hasValidDob && kuaProfile.kuaNumber ? kuaProfile.kuaNumber : '—' },
+              { label: language === 'en' ? 'Name Number' : 'नाम अंक', value: hasProvidedName ? nameNumerology?.chaldean.rootNumber ?? '—' : '—' },
+              { label: language === 'en' ? 'Mobile Root' : 'मोबाइल मूलांक', value: hasProvidedMobile ? mobileAnalysis?.rootNumber ?? '—' : '—' },
+            ].map(item => (
+              <div key={item.label} className="rounded-xl border border-amber-100 bg-[#FFFBF3] p-3">
+                <dt className="text-xs text-slate-600">{item.label}</dt>
+                <dd className="mt-1 text-2xl font-bold text-[#51376B]">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-xs leading-relaxed text-slate-600">{language === 'en' ? 'Astrology data is shown only when validated birth details and chart results are available. These indicators are traditional interpretive tools, not guarantees.' : 'ज्योतिषीय परिणाम केवल मान्य जन्म विवरण और सत्यापित कुंडली उपलब्ध होने पर दिखाए जाते हैं। ये पारंपरिक व्याख्यात्मक संकेत हैं, निश्चित भविष्यवाणियाँ नहीं।'}</p>
         </section>
 
         {!hasValidDob ? (
