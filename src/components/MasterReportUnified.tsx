@@ -469,7 +469,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
   const navItems = [
     { id: 'sec-cover', pillar: 'CORE', label: language === 'en' ? '00. Cover Page' : '00. आवरण पृष्ठ', icon: <Sparkles className="w-3.5 h-3.5" /> },
     { id: 'sec-executive-overview', label: language === 'en' ? 'Executive Summary' : 'कार्यकारी सारांश', icon: <FileText className="w-4 h-4" />, pillar: 'ALL' },
-    { id: 'sec-addendum-consultation', pillar: 'CORE', label: language === 'en' ? '16-Section Consultation' : '16-अनुभाग परामर्श प्रतिवेदन', icon: <Sparkles className="w-3.5 h-3.5" /> },
+    { id: 'sec-addendum-consultation', pillar: 'CORE', label: language === 'en' ? 'Detailed Appendix' : 'विस्तृत परामर्श Appendix', icon: <Sparkles className="w-3.5 h-3.5" /> },
     { id: 'sec-01', pillar: 'CORE', label: language === 'en' ? '01. Executive Summary' : '01. कार्यकारी सारांश', icon: <Sparkles className="w-3.5 h-3.5" /> },
     { id: 'sec-02', pillar: 'CORE', label: language === 'en' ? '02. Core Numbers & Synthesis' : '02. मूलांक व भाग्यांक विश्लेषण', icon: <User className="w-3.5 h-3.5" /> },
     { id: 'sec-03', pillar: 'CORE', label: language === 'en' ? '03. Lo Shu & Kundali Grids' : '03. लो-शू ग्रिड एवं कुण्डली', icon: <Compass className="w-3.5 h-3.5" /> },
@@ -1102,7 +1102,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           </div>
         </section>
 
-        <section id="sec-executive-overview" className="leo-executive-summary bg-white border border-amber-200 rounded-3xl p-5 md:p-8 space-y-5" style={{ breakAfter: 'page' }}>
+        <section id="sec-executive-overview" className="leo-executive-summary bg-white border border-amber-200 rounded-3xl p-5 md:p-8 space-y-5">
           <header className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[#92400E]">{language === 'en' ? 'Consultation at a glance' : 'परामर्श एक नज़र में'}</p>
             <h2 className="font-playfair text-2xl font-bold text-[#28233A]">{language === 'en' ? 'Executive Summary' : 'कार्यकारी सारांश'}</h2>
@@ -1156,35 +1156,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           </section>
         ) : (
           <>
-        {/* ========================================================================= */}
-        {/* 16-SECTION AUTHENTIC CONSULTATION DOSSIER (ADDENDUM / STUDENT SAMPLE ARCHITECTURE) */}
-        {/* ========================================================================= */}
-        <section
-          id="sec-addendum-consultation"
-          className="space-y-4 print-avoid-break mb-8"
-        >
-          <div className="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 p-5 rounded-3xl border border-amber-300 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-amber-600 text-white rounded-xl shadow-xs">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-playfair text-xl font-bold text-slate-900 dark:text-slate-100">
-                  {language === 'en' ? '16-Section Authentic Consultation Report' : '16-अनुभाग प्रामाणिक परामर्श प्रतिवेदन'}
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  {language === 'en' ? 'Consultant voice: short bullets, direct address, bold key insights, and actionable remedies' : 'राजीव सिंह चौहान मार्गदर्शिका शैली: संक्षिप्त बुलेट, प्रत्यक्ष परामर्शक संवाद व ठोस उपाय'}
-                </p>
-              </div>
-            </div>
-            <span className="text-[11px] font-mono font-bold px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-300 rounded-full">
-              {language === 'en' ? 'Complete 16 Sections' : 'सम्पूर्ण 16 अनुभाग'}
-            </span>
-          </div>
-
-          <AddendumConsultationSections dossier={addendumDossier} />
-        </section>
-
         {/* ========================================================================= */}
         {/* 01. EXECUTIVE SUMMARY */}
         {/* ========================================================================= */}
@@ -3970,6 +3941,38 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           </div>
         </section>
           </>
+        )}
+
+        {hasValidDob && (
+        {/* ========================================================================= */}
+        {/* 16-SECTION AUTHENTIC CONSULTATION DOSSIER (ADDENDUM / STUDENT SAMPLE ARCHITECTURE) */}
+        {/* ========================================================================= */}
+        <section
+          id="sec-addendum-consultation"
+          className="consultation-appendix space-y-4 mb-8"
+        >
+          <div className="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 p-5 rounded-3xl border border-amber-300 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-amber-600 text-white rounded-xl shadow-xs">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-playfair text-xl font-bold text-slate-900 dark:text-slate-100">
+                  {language === 'en' ? 'Detailed Consultation Appendix' : 'विस्तृत परामर्श: सभी 16 अनुभाग'}
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  {language === 'en' ? 'Consultant voice: short bullets, direct address, bold key insights, and actionable remedies' : 'राजीव सिंह चौहान मार्गदर्शिका शैली: संक्षिप्त बुलेट, प्रत्यक्ष परामर्शक संवाद व ठोस उपाय'}
+                </p>
+              </div>
+            </div>
+            <span className="text-[11px] font-mono font-bold px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-300 rounded-full">
+              {language === 'en' ? '16 Detailed Sections' : 'सभी 16 विस्तृत अनुभाग'}
+            </span>
+          </div>
+
+          <AddendumConsultationSections dossier={addendumDossier} />
+        </section>
+
         )}
 
         {/* ========================================================================= */}
