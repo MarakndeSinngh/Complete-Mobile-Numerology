@@ -79,7 +79,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
   remedies
 }) => {
   const { language } = useLanguage();
-  const [activeSection, setActiveSection] = useState<string>('executive-summary');
+  const [activeSection, setActiveSection] = useState<string>('sec-cover');
   const [pdfGenerating, setPdfGenerating] = useState<boolean>(false);
   const reportRef = useRef<HTMLDivElement>(null);
 
@@ -495,11 +495,11 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
   });
 
   const scrollToSection = (id: string) => {
+    const element = reportRef.current?.querySelector<HTMLElement>(`#${id}`);
+    if (!element) return;
     setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
   // Print-CSS based native browser output (Selectable text, zero clipping, < 3 MB)
@@ -789,7 +789,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
       </div>
 
       {/* 5-Pillar Category & Quick Jump Navigation Bar */}
-      <div className="bg-white border border-[#E5E7EB] rounded-3xl p-4 shadow-sm space-y-3 no-print">
+      <div role="navigation" aria-label={language === 'en' ? 'Master report sections' : 'मास्टर रिपोर्ट अनुभाग'} className="bg-white border border-[#E5E7EB] rounded-3xl p-4 shadow-sm space-y-3 no-print">
         {/* Top: 5 Pillar Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
           {reportPillars.map((pillar) => (
@@ -839,6 +839,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           {filteredNavItems.map((item) => (
             <button
               key={item.id}
+              aria-current={activeSection === item.id ? 'location' : undefined}
               onClick={() => scrollToSection(item.id)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
                 activeSection === item.id
