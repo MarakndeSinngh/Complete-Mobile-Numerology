@@ -473,7 +473,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
     { id: 'sec-02', pillar: 'CORE', label: language === 'en' ? '02. Core Numbers & Synthesis' : '02. मूलांक व भाग्यांक विश्लेषण', icon: <User className="w-3.5 h-3.5" /> },
     { id: 'sec-03', pillar: 'CORE', label: language === 'en' ? '03. Lo Shu & Kundali Grids' : '03. लो-शू ग्रिड एवं कुण्डली', icon: <Compass className="w-3.5 h-3.5" /> },
     { id: 'sec-08', pillar: 'CORE', label: language === 'en' ? '04. Planes & Arrows of Fortune' : '04. लो-शू तल एवं ऊर्जा योग', icon: <Layers className="w-3.5 h-3.5" /> },
-    { id: 'sec-10', pillar: 'CAREER', label: language === 'en' ? '05. 81 Yogas & Archetypes' : '05. 81 युति एवं व्यक्तित्व', icon: <Award className="w-3.5 h-3.5" /> },
+    { id: 'sec-10', pillar: 'CAREER', label: language === 'en' ? '05. 81 Yogas & Archetypes' : '05. 81 संयोजन और व्यक्तित्व', icon: <Award className="w-3.5 h-3.5" /> },
     { id: 'sec-13', pillar: 'CAREER', label: language === 'en' ? '06. Psychological & Life Domains' : '06. मानसिक प्रवृत्तियाँ व कर्म क्षेत्र', icon: <Briefcase className="w-3.5 h-3.5" /> },
     { id: 'sec-18', pillar: 'RELATIONSHIPS', label: language === 'en' ? '07. Mobile Numerology' : '07. मोबाइल अंकशास्त्र', icon: <Phone className="w-3.5 h-3.5" /> },
     { id: 'sec-19', pillar: 'RELATIONSHIPS', label: language === 'en' ? '08. Name Vibrations (Chaldean)' : '08. नाम अंकशास्त्र', icon: <FileText className="w-3.5 h-3.5" /> },
@@ -1447,7 +1447,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
                 </span>
               </div>
               <p className="text-xs text-[#374151] leading-relaxed">
-                <strong>मूल स्वभाव एवं बाह्य व्यक्तित्व:</strong> {mulankDef.mulankMeaning}
+                <strong>आपका मूल स्वभाव और बाहरी व्यक्तित्व:</strong> {mulankDef.mulankMeaning}
               </p>
               <p className="text-xs text-[#4B5563] leading-relaxed">
                 <strong>मानसिक एवं व्यावहारिक दृष्टिकोण:</strong> {mulankDef.personality} {mulankDef.communication}
@@ -1720,7 +1720,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           {loshu.missingNumbers && loshu.missingNumbers.length > 0 && (
             <div className="space-y-3 pt-2">
               <h4 className="text-xs font-bold uppercase tracking-wider text-rose-900">
-                {language === 'en' ? '4. Missing Numbers Impact & Balancing Remedies' : '4. अनुपस्थित अंकों का प्रभाव एवं व्यावहारिक संतुलन उपाय'}
+                {language === 'en' ? '4. Missing Numbers Impact & Balancing Remedies' : '4. गायब अंकों का असर और संतुलन के उपाय'}
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 {loshu.missingNumbers.map((miss) => {
@@ -1734,7 +1734,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
                           मिसिंग अंक #{miss.digit} ({miss.graha} • {miss.element})
                         </strong>
                         <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${isCompensated ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}`}>
-                          {isCompensated ? 'मूलांक/भाग्यांक से पूरित' : 'जन्म ग्रिड में अनुपस्थित'}
+                          {isCompensated ? 'मूलांक/भाग्यांक से शामिल' : 'जन्म ग्रिड में मौजूद नहीं'}
                         </span>
                       </div>
                       <p className="text-[11px] text-gray-700 leading-relaxed">{mDetail?.traditionalMeaning || miss.missingTheme}</p>
@@ -1860,7 +1860,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
                       <div className="flex justify-between items-center border-b border-[#FDE68A] pb-1.5">
                         <strong className="text-sm font-bold text-[#92400E]">{arrowMaster?.hindiName || arrow.name}</strong>
                         <span className="text-[10px] font-bold text-[#B45309] bg-white px-2 py-0.5 rounded border border-[#FDE68A]">
-                          {arrow.type === 'STRENGTH' ? 'सक्रिय शक्ति तीर (Present)' : 'अनुपस्थित तीर (Missing Lesson)'} • {(arrow.digits || []).join('-')}
+                          {arrow.type === 'STRENGTH' ? 'मौजूद शक्ति रेखा (Present)' : 'गायब रेखा (Missing Lesson)'} • {(arrow.digits || []).join('-')}
                         </span>
                       </div>
                       <p className="text-xs text-[#374151] leading-relaxed">
@@ -1960,7 +1960,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <div className="space-y-3 pt-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#92400E] flex items-center gap-1.5">
               <AlertTriangle className="w-3.5 h-3.5 text-[#D97706]" />
-              6. जीवन की प्रमुख चुनौतियां एवं कार्मिक पाठ (4 Life Challenges & Lessons)
+              6. जीवन की मुख्य चुनौतियाँ और उनसे जुड़ी सीख (4 Life Challenges & Lessons)
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {expertDossier.lifeChallenges.map((ch, idx) => (
@@ -1988,7 +1988,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           {/* Dominant Archetype & Karmic */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-1">
             <div className="p-4 bg-[#FAF5EE] rounded-2xl border border-[#FDE68A] space-y-2">
-              <strong className="text-[#92400E] block font-bold">प्रमुख एवं सहायक व्यक्तित्व आर्किटाइप (Dominant & Secondary Archetype):</strong>
+              <strong className="text-[#92400E] block font-bold">आपके व्यक्तित्व के मुख्य और सहायक पहलू (Dominant & Secondary Archetype):</strong>
               <h5 className="font-playfair font-bold text-sm text-[#B45309]">
                 {personality.title}
               </h5>
@@ -2002,14 +2002,14 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             </div>
 
             <div className="p-4 bg-[#FAF5EE] rounded-2xl border border-[#FDE68A] space-y-2">
-              <strong className="text-[#92400E] block font-bold">कार्मिक ऋण एवं आत्म-विकास (Karmic Debt & Lessons):</strong>
+              <strong className="text-[#92400E] block font-bold">कार्मिक ऋण और खुद को बेहतर समझने की सीख (Karmic Debt & Lessons):</strong>
               <p className="text-[#4B5563] leading-relaxed">
                 {profile.karmic?.hasKarmicDebt
                   ? `आपकी जन्म कुंडली में कार्मिक ऋण अंक (${profile.karmic.karmicDebtNumbers.map((k) => k.number).join(', ')}) सक्रिय है: ${profile.karmic.karmicDebtNumbers.map((k) => `${k.meaning} — उपाय: ${k.remedy}`).join(' | ')}`
                   : 'आपकी जन्मतिथि में 13, 14, 16 या 19 जैसा कोई प्रत्यक्ष कार्मिक ऋण अंक (Karmic Debt) नहीं है, जो पूर्व संचित ऊर्जा में सापेक्षिक संतुलन दर्शाता है।'}
               </p>
               <div className="text-[11px] text-[#78350F] bg-white/80 p-2.5 rounded-xl border border-amber-200/70">
-                <strong>कार्मिक अभ्यास:</strong>{' '}
+                <strong>कार्मिक सीख से जुड़ा अभ्यास:</strong>{' '}
                 {missingNums.length > 0
                   ? `अंक #${missingNums.join(', #')} की ऊर्जा को दैनिक जीवन में धैर्य, संगठनात्मक अनुशासन और नियमित ध्यान के द्वारा संतुलित करें।`
                   : 'आपके पास एक स्वाभाविक संतुलित ऊर्जा ग्रिड है। अपने विचारों को लगातार रचनात्मक कार्यों में लगाएं।'}
