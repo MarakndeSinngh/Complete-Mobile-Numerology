@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 type Planet={name:string;sign:string;nakshatra:string;house:number};
 export function NavamshaEvidence({dob,mulank,bhagyank}:{dob:string;mulank:number;bhagyank:number}){
- const [time,setTime]=useState(''),[lat,setLat]=useState(''),[lon,setLon]=useState(''),[zone,setZone]=useState('5.5');
+ const [time,setTime]=useState(''),[lat,setLat]=useState(''),[lon,setLon]=useState(''),[zone,setZone]=useState('');
  const [planets,setPlanets]=useState<Planet[]>([]),[message,setMessage]=useState(''),[loading,setLoading]=useState(false);
  const m=dob?.match(/^(\d{4})-(\d{2})-(\d{2})$/)||dob?.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
  const parts=m?(m[1].length===4?[+m[1],+m[2],+m[3]]:[+m[3],+m[2],+m[1]]):[];
