@@ -22,4 +22,8 @@
   .leo-report-shell #free-report-printable-dossier { background: white; border: 0; padding: 0; }
   .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(h2,h3) { break-after: avoid; }
   .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(tr,img) { break-inside: avoid; }
+  .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(p,li) { orphans: 3; widows: 3; }
+  .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) thead { display: table-header-group; }
+  .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) tfoot { display: table-footer-group; }
+  .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(a,h2,h3,h4) { overflow-wrap: anywhere; }
 }
