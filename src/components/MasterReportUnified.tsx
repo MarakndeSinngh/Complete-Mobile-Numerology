@@ -456,7 +456,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
   const [selectedPillar, setSelectedPillar] = useState<'ALL' | 'CORE' | 'CAREER' | 'RELATIONSHIPS' | 'VASTU' | 'ACTION'>('ALL');
 
   const reportPillars = [
-    { id: 'ALL', label: language === 'en' ? 'All Chapters' : 'सम्पूर्ण अध्याय', range: '01+' },
+    { id: 'ALL', label: language === 'en' ? 'All Chapters' : 'सभी अध्याय', range: '01+' },
     { id: 'CORE', label: language === 'en' ? '1. Core Foundation' : '1. आधारभूत अंक', range: '01–04', targetId: 'sec-01' },
     { id: 'CAREER', label: language === 'en' ? '2. Career & Finance' : '2. आजीविका एवं कर्म', range: '05–06', targetId: 'sec-10' },
     { id: 'RELATIONSHIPS', label: language === 'en' ? '3. Relationships & Personal' : '3. संबंध एवं व्यक्तिगत', range: '07–08', targetId: 'sec-18' },
@@ -747,7 +747,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
       profileKey={profileKey}
       profileName={identity.fullName}
       mobile={identity.mobile}
-      title={language === 'hi' ? '32-अध्याय महा-परामर्श संपूर्ण रिपोर्ट' : '32-Section Master Consultation Dossier'}
+      title={language === 'hi' ? 'आपकी पूरी 32-अध्याय मास्टर रिपोर्ट' : '32-Chapter Master Consultation Report'}
     >
       <div className="leo-report-shell space-y-8 animate-in fade-in duration-500 text-left">
       {/* Top Banner with Action Controls */}
@@ -879,7 +879,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
                 </>
               ) : (
                 <>
-                  जन्मतिथि आधारित गणनाओं (मूलांक, भाग्यांक, लो-शू ग्रिड, पर्सनल ईयर और वैदिक दशा) को सक्रिय करने के लिए कृपया मान्य जन्मतिथि (DD/MM/YYYY) दर्ज करें। किसी काल्पनिक या डिफ़ॉल्ट तिथि का उपयोग नहीं किया गया है।
+                  मूलांक, भाग्यांक, लो-शू ग्रिड, पर्सनल ईयर और वैदिक दशा की गणना के लिए अपनी सही जन्मतिथि (DD/MM/YYYY) भरें। हमने कोई अनुमानित तारीख नहीं ली है।
                 </>
               )}
             </p>
@@ -1068,7 +1068,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
                   <p className="text-[#4B5563] text-xs leading-relaxed">
                     {hasValidDob
                       ? (interpretations.career.strengths.slice(0, 3).join(', ') || localizedDossier.consultantSnapshot.bestAvenue || 'बौद्धिक स्पष्टता, कूटनीतिक संवाद, रणनीतिक प्रबंधन एवं त्वरित निर्णय क्षमता')
-                      : 'मान्य जन्मतिथि उपलब्ध होने पर आपके मूलांक-भाग्यांक एवं लो-शू ग्रिड के प्रमुख सामर्थ्य यहाँ प्रदर्शित किए जाएंगे।'}
+                      : 'सही जन्मतिथि मिलने पर यहाँ आपके मूलांक, भाग्यांक और लो-शू ग्रिड की मुख्य खूबियाँ दिखेंगी।'}
                   </p>
                 </div>
                 <div className="p-3.5 bg-white/90 rounded-xl border border-amber-200 space-y-1">
@@ -1105,7 +1105,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           <header className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[#92400E]">{language === 'en' ? 'Consultation at a glance' : 'परामर्श एक नज़र में'}</p>
             <h2 className="font-playfair text-2xl font-bold text-[#28233A]">{language === 'en' ? 'Executive Summary' : 'कार्यकारी सारांश'}</h2>
-            <p className="text-sm text-slate-600">{language === 'en' ? 'Core calculated indicators. Detailed interpretations follow.' : 'मुख्य गणना परिणाम। विस्तृत व्याख्या संबंधित अध्यायों में दी गई है।'}</p>
+            <p className="text-sm text-slate-600">{language === 'en' ? 'Core calculated indicators. Detailed interpretations follow.' : 'आपके मुख्य अंकों की गणना यहाँ है। इनका मतलब आगे संबंधित अध्यायों में समझाया गया है।'}</p>
           </header>
           <dl className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {[
@@ -1132,7 +1132,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           >
             <div className="flex items-center gap-2.5 text-[#92400E] font-bold text-base">
               <AlertTriangle className="w-5 h-5 text-[#D97706] flex-shrink-0" />
-              <span>जन्मतिथि अनुपलब्ध या अमान्य — जन्मतिथि-आधारित 32-अध्याय गणनाएं स्थगित (Valid Date of Birth Required)</span>
+              <span>जन्मतिथि सही नहीं है — जन्मतिथि से जुड़ी गणना के लिए सही तारीख जरूरी है।</span>
             </div>
             <p className="leading-relaxed">
               आपकी प्रोफ़ाइल में मान्य जन्मतिथि (<strong>DD/MM/YYYY</strong> या <strong>YYYY-MM-DD</strong>) उपलब्ध नहीं है। LeoFamily की सटीकता नीति के अनुसार किसी काल्पनिक या डिफ़ॉल्ट तिथि (जैसे आज की तारीख, 1 जनवरी, या अनुमानित जन्म वर्ष) का उपयोग करके कृत्रिम गणना नहीं की जाती है।
