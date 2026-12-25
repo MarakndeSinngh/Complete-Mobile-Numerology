@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     const data=await upstream.json();
     if(data.statusCode!==200||!data.output||typeof data.output!=='object'||Array.isArray(data.output)) return res.status(502).json({error:'Invalid astrology response'});
     const planets=Object.entries(data.output).filter(([name,p])=>name.length<=40&&p&&typeof p==='object'&&Number.isInteger(p.current_sign)&&p.current_sign>=1&&p.current_sign<=12&&typeof p.zodiac_sign_name==='string'&&p.zodiac_sign_name.length<50&&typeof p.nakshatra_name==='string'&&p.nakshatra_name.length<60&&Number.isInteger(p.house_number)&&p.house_number>=1&&p.house_number<=12).map(([name,p])=>({name,sign:p.zodiac_sign_name,nakshatra:p.nakshatra_name,house:p.house_number}));
-    if(!planets.length) return res.status(502).json({error:'No validated planetary positions'});
+    if(planets.length < 9 || planets.length !== Object.keys(data.output).length || new Set(planets.map(p=>p.name.toLowerCase())).size !== planets.length) return res.status(502).json({error:'Incomplete or invalid planetary positions'});
     return res.status(200).json({planets});
   } catch {return res.status(502).json({error:'Astrology provider unavailable'});}
 }
