@@ -84,3 +84,20 @@
     page-break-after: always !important;
   }
 }
+
+/* Native browser PDF: long sections must flow rather than leave large blank areas. */
+@media print {
+  #master-report-container section:not(#sec-cover),
+  #master-report-container .print-avoid-break:not(#sec-cover),
+  #master-report-container .consultation-section-card {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  #master-report-container .consultation-section-card {
+    margin-bottom: 3mm !important;
+    padding: 4mm !important;
+  }
+  #master-report-container .consultation-section-card ul {
+    margin-bottom: 2mm !important;
+  }
+}
