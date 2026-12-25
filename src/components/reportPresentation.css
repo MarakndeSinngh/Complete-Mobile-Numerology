@@ -27,3 +27,49 @@
   .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) tfoot { display: table-footer-group; }
   .leo-report-shell :is(#master-report-container,#free-report-printable-dossier) :is(a,h2,h3,h4) { overflow-wrap: anywhere; }
 }
+
+
+/* Reading-first PDF layout: compact without hiding any consultation content. */
+@media print {
+  #master-report-container { font-size: 10.5pt; line-height: 1.45; }
+  #master-report-container.space-y-10 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem !important;
+  }
+  #master-report-container #sec-cover {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 7mm 5mm !important;
+    gap: 5mm !important;
+  }
+  #master-report-container #sec-cover :is(.space-y-7,.space-y-8) > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 4mm !important;
+  }
+  #master-report-container #sec-cover :is(.py-6,.pb-6) {
+    padding-block: 3mm !important;
+  }
+  #master-report-container section:not(#sec-cover) {
+    margin-bottom: 4mm;
+  }
+  #master-report-container :is(p,li) {
+    line-height: 1.55;
+    orphans: 3;
+    widows: 3;
+  }
+  #master-report-container :is(.rounded-xl,.rounded-2xl,.border-l-4) {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  #master-report-container :is(tr,img,blockquote) {
+    break-inside: avoid-page;
+  }
+  #master-report-container :is(h1,h2,h3,h4) {
+    break-after: avoid-page;
+  }
+  #master-report-container :is(th,td) {
+    padding: 2mm 2.5mm;
+  }
+  #master-report-container .no-print,
+  #master-report-container .print\\:hidden {
+    display: none !important;
+  }
+}
