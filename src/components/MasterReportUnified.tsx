@@ -1197,7 +1197,7 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
                 </span>
               </div>
               <h3 className="font-playfair text-xl md:text-2xl font-bold text-[#1F2937]">
-                {language === 'en' ? 'Executive Summary & Deep Blueprint' : 'कार्यकारी सारांश एवं गहन ब्लूप्रिंट'}
+                {language === 'en' ? 'Executive Summary & Deep Blueprint' : 'आपके जीवन का सार और आगे की दिशा'}
               </h3>
             </div>
             <span className="text-xs bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full font-semibold flex items-center gap-1">
@@ -1215,13 +1215,13 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             </div>
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
               <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-bold">
-                [CALCULATED] {language === 'en' ? 'Calculated Facts' : 'प्रत्यक्ष गणितीय तथ्य'}
+                [CALCULATED] {language === 'en' ? 'Calculated Facts' : 'गणना से मिले परिणाम'}
               </span>
               <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded font-bold">
-                [INTERPRETED] {language === 'en' ? 'Vedic & Chaldean Rules' : 'वैदिक व चाल्डियन पद्धति'}
+                [INTERPRETED] {language === 'en' ? 'Vedic & Chaldean Rules' : 'पद्धति के अनुसार अर्थ'}
               </span>
               <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-bold">
-                [RECOMMENDED] {language === 'en' ? 'Practical Remedies' : 'व्यवहारिक मार्गदर्शन'}
+                [RECOMMENDED] {language === 'en' ? 'Practical Remedies' : 'आपके लिए सुझाव'}
               </span>
             </div>
           </div>
@@ -1231,20 +1231,20 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/80 pb-2.5">
               <span className="font-playfair font-bold text-sm text-[#92400E] flex items-center gap-2">
                 <Star className="w-4 h-4 text-[#D97706] fill-amber-400" />
-                {language === 'en' ? 'Executive Overview & Strategic Directive' : 'कार्यकारी सारांश एवं रणनीतिक दृष्टिकोण'}
+                {language === 'en' ? 'Executive Overview & Strategic Directive' : 'आपकी रिपोर्ट की मुख्य बातें'}
               </span>
               <div className="flex items-center gap-2">
                 <a
                   href="#sec-cover"
                   className="text-[10px] font-mono text-[#D97706] bg-amber-100 hover:bg-amber-200 px-2 py-0.5 rounded font-bold transition"
                 >
-                  {language === 'en' ? '↑ Cover Briefing' : '↑ आवरण स्नैपशॉट'}
+                  {language === 'en' ? '↑ Cover Briefing' : '↑ रिपोर्ट की शुरुआत'}
                 </a>
                 <a
                   href="#sec-addendum-consultation"
                   className="text-[10px] font-mono text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-2 py-0.5 rounded font-bold transition"
                 >
-                  {language === 'en' ? '16-Section Dossier →' : '16-अनुभाग परामर्श →'}
+                  {language === 'en' ? '16-Section Dossier →' : 'विस्तार से समझें →'}
                 </a>
               </div>
             </div>
