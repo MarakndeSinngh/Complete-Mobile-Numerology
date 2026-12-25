@@ -36,226 +36,226 @@ export const MASTER_REPORT_32_SECTIONS = [
   {
     num: '01',
     category: 'CORE',
-    titleHi: 'कार्यकारी सारांश एवं मुख्य प्रोफाइल',
+    titleHi: 'आपकी रिपोर्ट का मुख्य सार',
     titleEn: 'Executive Summary & Core Snapshot',
-    desc: 'समस्त गणनाओं का संक्षिप्त निष्कर्ष, मुख्य ग्रहीय ऊर्जा एवं व्यक्तित्व का समग्र आईना।'
+    desc: 'आपके मुख्य अंकों और रिपोर्ट के प्रमुख नतीजों की आसान झलक।'
   },
   {
     num: '02',
     category: 'CORE',
-    titleHi: 'मूलांक, भाग्यांक व आत्म-चेतना समन्वय',
+    titleHi: 'मूलांक, भाग्यांक और आपका स्वभाव',
     titleEn: 'Core Numbers & Synthesis (Driver & Conductor)',
-    desc: 'जन्म अंक एवं संपूर्ण जन्मतिथि योग की गहरी व्याख्या, ग्रहीय स्वामी एवं प्राकृतिक स्वभाव।'
+    desc: 'मूलांक और भाग्यांक कैसे निकाले जाते हैं और अंकशास्त्र में उनका क्या मतलब माना जाता है।'
   },
   {
     num: '03',
     category: 'CORE',
-    titleHi: '3x3 लो शू जन्म कुंडली ग्रिड',
+    titleHi: '3x3 लो शू जन्म ग्रिड',
     titleEn: 'Natal 3x3 Lo Shu Birth Grid',
-    desc: 'प्राचीन 3x3 अंक चक्र में जन्म अंकों की स्थिति एवं प्राकृतिक संतुलन का मानचित्र।'
+    desc: 'जन्मतिथि के अंक ग्रिड में कहाँ आते हैं और पारंपरिक व्याख्या क्या है।'
   },
   {
     num: '04',
     category: 'CORE',
-    titleHi: '3-स्तरीय संश्लेषित ग्रिड विश्लेषण',
+    titleHi: 'लो शू ग्रिड की तीन स्तरों पर समझ',
     titleEn: 'Enhanced 3-Layer Lo Shu Matrix',
-    desc: 'जन्म अंक, मूलांक व भाग्यांक के संयुक्त प्रभाव से निर्मित संपूर्ण ऊर्जा ग्रिड।'
+    desc: 'जन्मतिथि, मूलांक और भाग्यांक से बने ग्रिड को अलग-अलग समझें।'
   },
   {
     num: '05',
     category: 'CORE',
-    titleHi: 'सक्रिय एवं उपस्थित अंक आवृत्तियां',
+    titleHi: 'आपकी जन्मतिथि में मौजूद अंक',
     titleEn: 'Active & Present Number Frequencies',
-    desc: 'आपके ग्रिड में उपस्थित अंकों की शक्ति, उनकी कार्यशैली एवं प्राकृतिक प्रतिभाएं।'
+    desc: 'ग्रिड में मौजूद अंक, उनकी संख्या और उनसे जुड़ी पारंपरिक खूबियाँ।'
   },
   {
     num: '06',
     category: 'CORE',
-    titleHi: 'रिक्त अंक एवं कार्मिक पाठ',
+    titleHi: 'गायब अंक और उनसे जुड़ी सीख',
     titleEn: 'Missing Numbers & Karmic Lessons',
-    desc: 'ग्रिड में अनुपस्थित अंकों से उत्पन्न जीवन चुनौतियां एवं उनके व्यावहारिक समाधान।'
+    desc: 'ग्रिड में कौन से अंक नहीं हैं और उनसे जुड़ी पारंपरिक सीख।'
   },
   {
     num: '07',
     category: 'CORE',
-    titleHi: 'अंकों की पुनरावृत्ति एवं अति-ऊर्जा प्रभाव',
+    titleHi: 'बार-बार आने वाले अंक और उनका असर',
     titleEn: 'Number Repetition & Over-Energy Analysis',
-    desc: 'एक ही अंक के बार-बार आने से स्वभाव पर पड़ने वाले सकारात्मक व नकारात्मक प्रभाव।'
+    desc: 'कौन से अंक बार-बार आते हैं और अंकशास्त्र में उनकी क्या व्याख्या है।'
   },
   {
     num: '08',
     category: 'CORE',
-    titleHi: '8 सफलता, मानसिक एवं व्यावहारिक तल',
+    titleHi: 'सफलता और संतुलन के 8 पहलू',
     titleEn: '8 Success & Balance Planes',
-    desc: 'मानसिक तल, भावनात्मक तल, व्यावहारिक तल, राजयोग एवं इच्छा शक्ति का स्कोर।'
+    desc: 'सोच, भावनाओं, व्यवहार और संतुलन से जुड़े पारंपरिक अंक पैटर्न।'
   },
   {
     num: '09',
     category: 'CORE',
-    titleHi: 'पाइथागोरस एवं कार्मिक योग तीर',
+    titleHi: 'पाइथागोरस अंक रेखाएँ और खूबियाँ',
     titleEn: 'Arrows of Pythagoras & Strength',
-    desc: 'अंक चक्र में बनने वाले विशेष तीर (तीक्ष्ण बुद्धि, दृढ़ संकल्प, संवेदनशीलता आदि)।'
+    desc: 'ग्रिड में बनने वाली विशेष रेखाएँ और उनसे जुड़ी पारंपरिक व्याख्याएँ।'
   },
   {
     num: '10',
     category: 'CAREER_FINANCE',
-    titleHi: '81 वैदिक ग्रहीय युति एवं फल',
+    titleHi: 'मूलांक और भाग्यांक के 81 संयोजन',
     titleEn: '81 Vedic Planetary Yogas',
-    desc: 'मूलांक और भाग्यांक के 81 विशिष्ट संयोजनों में से आपके संयोजन का प्रामाणिक फल।'
+    desc: 'मूलांक और भाग्यांक के संयोजन की पारंपरिक अंकशास्त्रीय व्याख्या।'
   },
   {
     num: '11',
     category: 'CAREER_FINANCE',
-    titleHi: 'मुख्य व्यक्तित्व प्रारूप एवं प्रारब्ध',
+    titleHi: 'आपके व्यक्तित्व और काम करने का तरीका',
     titleEn: 'Primary Archetype & Karmic Blueprint',
-    desc: 'नेतृत्व, रचनात्मकता, शोध या व्यापार — आपका मूल प्रारब्ध एवं कर्म क्षेत्र।'
+    desc: 'नेतृत्व, रचनात्मकता, शोध या व्यापार से जुड़ी पारंपरिक व्याख्याएँ।'
   },
   {
     num: '12',
     category: 'CAREER_FINANCE',
-    titleHi: 'जीवन दिशा, भाग्यांक एवं आत्म अभिलाषा',
+    titleHi: 'जीवन की दिशा और आपकी अंदरूनी इच्छाएँ',
     titleEn: 'Life Destiny & Soul Urge Coordinates',
-    desc: 'हृदय की सच्ची इच्छा, अंतरात्मा का उद्देश्य एवं जीवन में संतोष प्राप्ति का मार्ग।'
+    desc: 'अंदरूनी इच्छाओं और जीवन की दिशा से जुड़े अंकशास्त्रीय संकेत।'
   },
   {
     num: '13',
     category: 'CAREER_FINANCE',
-    titleHi: 'मानसिक, भावनात्मक एवं व्यावहारिक सोच',
+    titleHi: 'आपकी सोच, भावनाएँ और व्यवहार',
     titleEn: 'Psychological & Cognitive Dynamics',
-    desc: 'तनाव में प्रतिक्रिया, निर्णय लेने की शैली एवं कार्य निष्पादन का मनोवैज्ञानिक ऑडिट।'
+    desc: 'सोच, फैसले लेने और तनाव में प्रतिक्रिया से जुड़े पारंपरिक संकेत।'
   },
   {
     num: '14',
     category: 'CAREER_FINANCE',
-    titleHi: 'करियर, आजीविका व अनुकूल व्यवसाय',
+    titleHi: 'करियर, नौकरी और व्यवसाय के विकल्प',
     titleEn: 'Career Aptitude & Professional Alignment',
-    desc: 'नौकरी, व्यवसाय, पार्टनरशिप, सरकारी क्षेत्र या स्वतंत्र उद्यम हेतु अनुकूल सुझाव।'
+    desc: 'नौकरी, व्यवसाय और काम के विकल्पों पर विचार करने के लिए पारंपरिक सुझाव।'
   },
   {
     num: '15',
     category: 'CAREER_FINANCE',
-    titleHi: 'धन, वित्तीय समृद्धि एवं जोखिम प्रबंधन',
+    titleHi: 'पैसे और आर्थिक फैसलों की समझ',
     titleEn: 'Wealth, Finance & Abundance Blueprint',
-    desc: 'धन संचय की क्षमता, निवेश की रणनीतियां एवं वित्तीय अस्थिरता से बचाव के उपाय।'
+    desc: 'बचत, खर्च और आर्थिक फैसलों पर विचार करने के लिए सामान्य सुझाव।'
   },
   {
     num: '16',
     category: 'RELATIONSHIPS',
-    titleHi: 'प्रेम, दांपत्य एवं संबंध अनुकूलता',
+    titleHi: 'प्यार, शादी और रिश्तों में तालमेल',
     titleEn: 'Love, Marriage & Relationship Approach',
-    desc: 'जीवनसाथी, परिवार एवं मित्रों के साथ तालमेल, मित्र-शत्रु अंक एवं प्रेम जीवन।'
+    desc: 'रिश्तों, परिवार और जीवनसाथी के साथ तालमेल की पारंपरिक व्याख्या।'
   },
   {
     num: '17',
     category: 'RELATIONSHIPS',
-    titleHi: 'सामाजिक प्रतिष्ठा एवं नेतृत्व क्षमता',
+    titleHi: 'सामाजिक पहचान और नेतृत्व का तरीका',
     titleEn: 'Social Image & Leadership Style',
-    desc: 'समाज में छवि, आकर्षण, जनसंपर्क तथा कार्यस्थल पर नेतृत्व करने की स्वाभाविक शैली।'
+    desc: 'सामाजिक पहचान और नेतृत्व से जुड़े पारंपरिक अंकशास्त्रीय संकेत।'
   },
   {
     num: '18',
     category: 'RELATIONSHIPS',
-    titleHi: 'मोबाइल 10-अंकीय 81 जोड़ी गहन विश्लेषण',
+    titleHi: 'मोबाइल नंबर की 81 जोड़ियों का विश्लेषण',
     titleEn: 'Mobile 81-Pair Deep Matrix',
-    desc: 'फोन नंबर के सभी 9 संयोजनों का विस्तृत परीक्षण एवं कैरियर/धन पर प्रभाव।'
+    desc: 'मोबाइल नंबर की जोड़ियों की गणना और उनकी पारंपरिक व्याख्या।'
   },
   {
     num: '19',
     category: 'RELATIONSHIPS',
-    titleHi: 'चाल्डियन संयुक्त नामांक एवं स्पेलिंग कंपन',
+    titleHi: 'चाल्डियन नामांक और नाम की स्पेलिंग',
     titleEn: 'Chaldean Compound Name Analysis',
-    desc: 'नाम की ध्वनि तरंगों का चाल्डियन अंकशास्त्र अनुसार मूल्यांकन एवं अनुकूलता।'
+    desc: 'नाम की स्पेलिंग से बनने वाले चाल्डियन अंक और उनकी व्याख्या।'
   },
   {
     num: '20',
     category: 'RELATIONSHIPS',
-    titleHi: 'पाइथागोरियन नामांक एवं प्रकटीकरण',
+    titleHi: 'पाइथागोरियन नामांक और खुद को व्यक्त करना',
     titleEn: 'Pythagorean Name Frequency & Expression',
-    desc: 'नाम के स्वर और व्यंजन का संतुलन तथा अभिव्यक्ति अंक का सूक्ष्म विश्लेषण।'
+    desc: 'नाम के अक्षरों से बनने वाले पाइथागोरियन अंक और उनका पारंपरिक अर्थ।'
   },
   {
     num: '21',
     category: 'RELATIONSHIPS',
-    titleHi: 'नाम स्पेलिंग शुद्धि एवं अक्षर संतुलन',
+    titleHi: 'नाम की स्पेलिंग और अक्षरों का संतुलन',
     titleEn: 'Name Spell Correction & Letter Tuning',
-    desc: 'यदि नाम मित्र अंक पर न हो, तो स्पेलिंग में न्यूनतम बदलाव से शुभ कंपन लाना।'
+    desc: 'नाम की स्पेलिंग और अक्षरों के संतुलन से जुड़े पारंपरिक सुझाव।'
   },
   {
     num: '22',
     category: 'OCCULT_VASTU',
-    titleHi: 'न्यूमेरो वास्तु एवं 8-दिशा ऊर्जा संतुलन',
+    titleHi: 'न्यूमेरो वास्तु और आठ दिशाओं का संतुलन',
     titleEn: 'Numero Vastu & Directional Alignment',
-    desc: 'जन्मतिथि अनुसार गृह व कार्यस्थल की 8 दिशाओं का संतुलन एवं दोष निवारण।'
+    desc: 'घर और कार्यस्थल की आठ दिशाओं से जुड़े पारंपरिक वास्तु विचार।'
   },
   {
     num: '23',
     category: 'OCCULT_VASTU',
-    titleHi: 'कुआ अंक एवं अष्ट दिशा शुभ-अशुभ चक्र',
+    titleHi: 'कुआ अंक और आठ दिशाओं की समझ',
     titleEn: 'Kua Number & 8 Mansions Compass Harmony',
-    desc: 'शेंग ची (धन), तियान यी (स्वास्थ्य), यान नियन (संबंध) व फू वेई (शांति) दिशाएं।'
+    desc: 'कुआ अंक और आठ दिशाओं की पारंपरिक व्याख्या।'
   },
   {
     num: '24',
     category: 'OCCULT_VASTU',
-    titleHi: 'आवास एवं कार्यस्थल ऊर्जा अभिविन्यास',
+    titleHi: 'घर और कार्यस्थल की दिशाएँ',
     titleEn: 'Residential & Workplace Spatial Energy',
-    desc: 'घर का मुख्य द्वार, शयनकक्ष, तिजोरी एवं अध्ययन कक्ष हेतु अनुकूल दिशाएं।'
+    desc: 'मुख्य द्वार, शयनकक्ष, तिजोरी और पढ़ाई की जगह से जुड़े वास्तु विचार।'
   },
   {
     num: '25',
     category: 'OCCULT_VASTU',
-    titleHi: 'व्यक्तिगत वर्ष चक्र एवं 3-वर्षीय कालखंड',
+    titleHi: 'पर्सनल ईयर और अगले तीन साल',
     titleEn: 'Personal Year Cyclic Vibration & 3-Year Forecast',
-    desc: 'वर्तमान वर्ष का अंक, उसके प्रभाव, अनुकूल कार्य एवं आगामी 2 वर्षों का पूर्वावलोकन।'
+    desc: 'इस साल का पर्सनल ईयर अंक और अगले दो साल की पारंपरिक झलक।'
   },
   {
     num: '26',
     category: 'OCCULT_VASTU',
-    titleHi: 'वैदिक महादशा एवं अंतर्दशा समय चक्र',
+    titleHi: 'वैदिक महादशा और अंतर्दशा',
     titleEn: 'Vedic Mahadasha & Antardasha Time Periods',
-    desc: 'सक्रिय ग्रह दशा, उसके प्रारंभ व समापन वर्ष तथा दशा अनुसार आवश्यक सावधानी।'
+    desc: 'ग्रह दशा की अवधि और उससे जुड़े पारंपरिक विचार।'
   },
   {
     num: '27',
     category: 'OCCULT_VASTU',
-    titleHi: 'ग्रहीय गोचर एवं अनुकूल समय चयन',
+    titleHi: 'ग्रह गोचर और काम का समय चुनना',
     titleEn: 'Planetary Transits & Auspicious Timing',
-    desc: 'महत्वपूर्ण कार्यों, यात्रा, निवेश एवं नए उपक्रमों हेतु शुभ कालखंड निर्धारण।'
+    desc: 'ग्रह गोचर के आधार पर समय चुनने की पारंपरिक व्याख्या।'
   },
   {
     num: '28',
     category: 'OCCULT_VASTU',
-    titleHi: 'पारंपरिक आयुर्वेदिक स्वास्थ्य एवं त्रिदोष',
+    titleHi: 'आयुर्वेद और सेहत से जुड़ी सामान्य जानकारी',
     titleEn: 'Traditional Ayurvedic & Astro-Wellness',
-    desc: 'वात, पित्त, कफ प्रकृति, ग्रहानुकूल आहार, सावधानियां एवं दैनिक दिनचर्या सुझाव।'
+    desc: 'आयुर्वेदिक मान्यताओं पर आधारित सामान्य जानकारी; यह चिकित्सा सलाह नहीं है।'
   },
   {
     num: '29',
     category: 'ACTION_REMEDIES',
-    titleHi: 'हस्ताक्षर ऊर्जा एवं स्ट्रोक ऑडिट प्रो',
+    titleHi: 'हस्ताक्षर की रेखाओं का पारंपरिक विश्लेषण',
     titleEn: 'Signature Energy Audit Pro',
-    desc: 'हस्ताक्षर का कोण, रेखाएं, अधोरेखा एवं वित्तीय प्रगति हेतु सही हस्ताक्षर प्रारूप।'
+    desc: 'हस्ताक्षर की रेखाओं और आकार की पारंपरिक व्याख्या।'
   },
   {
     num: '30',
     category: 'ACTION_REMEDIES',
-    titleHi: 'वाहन, संपत्ति, बाल नामाक्षर व विवाह विस्तार',
+    titleHi: 'वाहन, संपत्ति, बच्चों के नाम और विवाह',
     titleEn: 'Multi-Vehicle, Property & Synastry Extensions',
-    desc: 'कार/बाइक नंबर, फ्लैट नंबर, शिशु के शुभ नामाक्षर एवं जीवनसाथी मिलान।'
+    desc: 'वाहन नंबर, संपत्ति, बच्चों के नाम और रिश्तों से जुड़े पारंपरिक विचार।'
   },
   {
     num: '31',
     category: 'ACTION_REMEDIES',
-    titleHi: 'प्रामाणिक वैदिक, मंत्र, यंत्र व लाल किताब उपाय',
+    titleHi: 'वैदिक और लाल किताब के पारंपरिक उपाय',
     titleEn: 'Consolidated Vedic & Lal Kitab Remedies',
-    desc: 'हानिरहित, सरल वैदिक मंत्र, दान, यंत्र, रंग चिकित्सा एवं धातु/रत्न परामर्श।'
+    desc: 'मंत्र, दान और लाल किताब के पारंपरिक उपायों की जानकारी।'
   },
   {
     num: '32',
     category: 'ACTION_REMEDIES',
-    titleHi: '90-दिवसीय व्यक्तिगत कार्य योजना एवं निष्कर्ष',
+    titleHi: '90 दिनों की कार्ययोजना और रिपोर्ट का निष्कर्ष',
     titleEn: '90-Day Action Plan & Final Executive Guidance',
-    desc: 'जीवन में स्पष्ट दिशा एवं गति प्राप्त करने हेतु 3 चरणों वाली चरणबद्ध कार्ययोजना।'
+    desc: 'रिपोर्ट के सुझावों को छोटे कदमों में बाँटने की 90 दिनों की योजना।'
   }
 ];
 
@@ -794,13 +794,13 @@ export const MasterDashboardHub: React.FC<MasterDashboardHubProps> = ({
       <div className="bg-white border border-[#E7E5E4] rounded-[36px] p-6 sm:p-8 md:p-10 shadow-sm space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-1.5 bg-amber-50 text-[#D97706] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-amber-200">
-            <Eye className="w-3.5 h-3.5" /> Authentic Visual Blueprint
+            <Eye className="w-3.5 h-3.5" /> रिपोर्ट की एक झलक
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-playfair text-stone-900">
-            Master Report का दृश्य पूर्वावलोकन
+            Master Report में क्या मिलेगा?
           </h2>
           <p className="text-stone-500 text-xs sm:text-sm">
-            आपकी अनलॉक रिपोर्ट में प्रस्तुत होने वाले प्रमुख अनुभागों का एक संक्षिप्त नमूना
+            नीचे रिपोर्ट के कुछ हिस्सों के नमूने हैं। ये आपके व्यक्तिगत परिणाम नहीं हैं।
           </p>
         </div>
 
@@ -808,57 +808,57 @@ export const MasterDashboardHub: React.FC<MasterDashboardHubProps> = ({
           {[
             {
               title: 'Executive Cover Page',
-              tag: 'Sample Preview',
+              tag: 'नमूना',
               desc: 'आधिकारिक लियोफैमिली मुहर, 32-अध्याय सूचकांक व व्यक्तिगत जन्म विवरण।',
               bg: 'bg-stone-900 text-amber-300',
               icon: <Award className="w-5 h-5 text-amber-400" />
             },
             {
               title: '3x3 Lo Shu & 8 Planes',
-              tag: 'Sample Preview',
-              desc: 'मानसिक, भावनात्मक, व्यावहारिक तल एवं राजयोग तीरों का विस्तृत प्रतिशत ग्राफ।',
+              tag: 'नमूना',
+              desc: 'लो शू ग्रिड, सोच, भावनाओं और व्यवहार से जुड़े पारंपरिक पैटर्न।',
               bg: 'bg-amber-50 text-amber-900',
               icon: <Compass className="w-5 h-5 text-[#D97706]" />
             },
             {
               title: 'Career & Finance Matrix',
-              tag: 'Sample Preview',
-              desc: 'अनुकूल आजीविका क्षेत्र, व्यवसाय तालमेल व आर्थिक स्थिरता के शुभ वर्ष।',
+              tag: 'नमूना',
+              desc: 'नौकरी, व्यवसाय और आर्थिक फैसलों पर विचार करने के लिए सुझाव।',
               bg: 'bg-blue-50 text-blue-900',
               icon: <Briefcase className="w-5 h-5 text-blue-700" />
             },
             {
               title: 'Mobile 81-Pair Deep Matrix',
-              tag: 'Sample Preview',
-              desc: '10 अंकों के सभी 9 संयोजनों का शुभ-अशुभ स्कोर एवं वित्तीय कंपन वर्गीकरण।',
+              tag: 'नमूना',
+              desc: 'मोबाइल नंबर की नौ जोड़ियों की गणना और पारंपरिक व्याख्या।',
               bg: 'bg-purple-50 text-purple-900',
               icon: <Phone className="w-5 h-5 text-purple-700" />
             },
             {
               title: 'Marriage & Synastry Match',
-              tag: 'Sample Preview',
-              desc: 'द्विपक्षीय अंक मिलान, भावनात्मक तालमेल एवं संबंध संतुलन मार्गदर्शन।',
+              tag: 'नमूना',
+              desc: 'दो लोगों के अंकों का मिलान और रिश्तों से जुड़े पारंपरिक विचार।',
               bg: 'bg-rose-50 text-rose-900',
               icon: <Heart className="w-5 h-5 text-rose-700" />
             },
             {
               title: 'Numero Vastu & Kua',
-              tag: 'Sample Preview',
-              desc: 'अष्ट दिशा ऊर्जा संतुलन, मुख्य द्वार एवं कार्यस्थल की अनुकूल दिशाएं।',
+              tag: 'नमूना',
+              desc: 'कुआ अंक और घर या कार्यस्थल की आठ दिशाओं की पारंपरिक व्याख्या।',
               bg: 'bg-emerald-50 text-emerald-900',
               icon: <Home className="w-5 h-5 text-emerald-700" />
             },
             {
               title: 'Vedic & Lal Kitab Remedies',
-              tag: 'Sample Preview',
-              desc: 'सुरक्षित मंत्र, रत्न परामर्श, दान एवं व्यावहारिक जीवनशैली सुधार।',
+              tag: 'नमूना',
+              desc: 'मंत्र, दान और जीवनशैली से जुड़े पारंपरिक सुझाव।',
               bg: 'bg-amber-50 text-amber-900',
               icon: <ShieldCheck className="w-5 h-5 text-[#D97706]" />
             },
             {
               title: '90-Day Action Plan',
-              tag: 'Sample Preview',
-              desc: '3 चरणों (माह 1, माह 2, माह 3) में विभाजित स्पष्ट कार्य योजना।',
+              tag: 'नमूना',
+              desc: 'रिपोर्ट के सुझावों को तीन महीनों में छोटे कदमों में बाँटें।',
               bg: 'bg-stone-900 text-white',
               icon: <TargetIcon className="w-5 h-5 text-amber-400" />
             }
@@ -878,7 +878,7 @@ export const MasterDashboardHub: React.FC<MasterDashboardHubProps> = ({
               </div>
 
               <div className="pt-2 text-[11px] font-semibold text-[#D97706] flex items-center gap-1">
-                <span>Unlock In Master Report</span>
+                <span>पूरी रिपोर्ट देखें</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </div>
             </div>

@@ -1,3 +1,4 @@
+import './reportPresentation.css';
 import React, { useMemo, useRef, useState } from 'react';
 import { CompleteNumerologyProfile } from '../core/types';
 import { PersonalDetails, DOBAnalysis, NameAnalysis, MobileAnalysis, remediesAdvice } from '../types';
@@ -195,7 +196,7 @@ export const FreeNumerologyReport: React.FC<FreeNumerologyReportProps> = ({
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 text-left font-sans max-w-5xl mx-auto">
+    <div className="leo-report-shell space-y-8 animate-in fade-in duration-500 text-left font-sans max-w-5xl mx-auto">
       {/* Action Header Bar (Screen only) */}
       <div className="bg-white border border-[#E5E7EB] rounded-3xl p-6 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 no-print">
         <div>
