@@ -33,9 +33,9 @@ export const AddendumConsultationSections: React.FC<AddendumConsultationSections
 
   // Sections 7-16 expandable state for on-screen view
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
-    nameMobile: true,
-    remediesVastu: true,
-    spiritualForecast: true
+    nameMobile: false,
+    remediesVastu: false,
+    spiritualForecast: false
   });
 
   const toggleGroup = (key: string) => {
@@ -197,6 +197,10 @@ export const AddendumConsultationSections: React.FC<AddendumConsultationSections
 
   return (
     <div className="addendum-consultation-dossier w-full">
+      <header className="rounded-xl border border-amber-200 bg-amber-50 p-4 mb-5">
+        <h3 className="font-bold text-slate-900">{isHi ? 'इस हिस्से को कैसे पढ़ें' : 'How to read this section'}</h3>
+        <p className="text-sm text-slate-700 mt-1">{isHi ? 'पहले अपनी मुख्य रिपोर्ट पढ़ें। यहाँ नाम, मोबाइल, व्यक्तिगत उपाय और वर्षफल की अतिरिक्त जानकारी है। जिस विषय की जरूरत हो, उसे खोलकर पढ़ें।' : 'Read your main report first. Open the topics you need for additional detail.'}</p>
+      </header>
       {/* Sections 1 to 6: Core Consultation Summary (Always Open) */}
       <div className="core-sections-block mb-6">
         {sections1to6.map(renderSectionCard)}
