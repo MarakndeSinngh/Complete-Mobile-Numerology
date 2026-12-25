@@ -1,4 +1,5 @@
 import './reportPresentation.css';
+import { NavamshaEvidence } from './NavamshaEvidence';
 import React, { useState, useRef } from 'react';
 import { useLanguage } from '../i18n';
 import { CompleteNumerologyProfile } from '../core/types';
@@ -1124,6 +1125,8 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
           </dl>
           <p className="text-xs leading-relaxed text-slate-600">{language === 'en' ? 'Astrology data is shown only when validated birth details and chart results are available. These indicators are traditional interpretive tools, not guarantees.' : 'ज्योतिषीय परिणाम केवल मान्य जन्म विवरण और सत्यापित कुंडली उपलब्ध होने पर दिखाए जाते हैं। ये पारंपरिक व्याख्यात्मक संकेत हैं, निश्चित भविष्यवाणियाँ नहीं।'}</p>
         </section>
+
+        <NavamshaEvidence key={personalDetails?.dob} dob={personalDetails?.dob || profile?.identity?.dob || ''} mulank={hasValidDob ? coreNumbers.mulank : 0} bhagyank={hasValidDob ? coreNumbers.bhagyank : 0} />
 
         {!hasValidDob ? (
           <section
