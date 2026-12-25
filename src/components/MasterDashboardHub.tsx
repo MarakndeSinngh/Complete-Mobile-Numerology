@@ -794,13 +794,13 @@ export const MasterDashboardHub: React.FC<MasterDashboardHubProps> = ({
       <div className="bg-white border border-[#E7E5E4] rounded-[36px] p-6 sm:p-8 md:p-10 shadow-sm space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-1.5 bg-amber-50 text-[#D97706] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-amber-200">
-            <Eye className="w-3.5 h-3.5" /> Authentic Visual Blueprint
+            <Eye className="w-3.5 h-3.5" /> रिपोर्ट की एक झलक
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-playfair text-stone-900">
-            Master Report का दृश्य पूर्वावलोकन
+            Master Report में क्या मिलेगा?
           </h2>
           <p className="text-stone-500 text-xs sm:text-sm">
-            आपकी अनलॉक रिपोर्ट में प्रस्तुत होने वाले प्रमुख अनुभागों का एक संक्षिप्त नमूना
+            नीचे रिपोर्ट के कुछ हिस्सों के नमूने हैं। ये आपके व्यक्तिगत परिणाम नहीं हैं।
           </p>
         </div>
 
@@ -808,57 +808,57 @@ export const MasterDashboardHub: React.FC<MasterDashboardHubProps> = ({
           {[
             {
               title: 'Executive Cover Page',
-              tag: 'Sample Preview',
+              tag: 'नमूना',
               desc: 'आधिकारिक लियोफैमिली मुहर, 32-अध्याय सूचकांक व व्यक्तिगत जन्म विवरण।',
               bg: 'bg-stone-900 text-amber-300',
               icon: <Award className="w-5 h-5 text-amber-400" />
             },
             {
               title: '3x3 Lo Shu & 8 Planes',
-              tag: 'Sample Preview',
-              desc: 'मानसिक, भावनात्मक, व्यावहारिक तल एवं राजयोग तीरों का विस्तृत प्रतिशत ग्राफ।',
+              tag: 'नमूना',
+              desc: 'लो शू ग्रिड, सोच, भावनाओं और व्यवहार से जुड़े पारंपरिक पैटर्न।',
               bg: 'bg-amber-50 text-amber-900',
               icon: <Compass className="w-5 h-5 text-[#D97706]" />
             },
             {
               title: 'Career & Finance Matrix',
-              tag: 'Sample Preview',
-              desc: 'अनुकूल आजीविका क्षेत्र, व्यवसाय तालमेल व आर्थिक स्थिरता के शुभ वर्ष।',
+              tag: 'नमूना',
+              desc: 'नौकरी, व्यवसाय और आर्थिक फैसलों पर विचार करने के लिए सुझाव।',
               bg: 'bg-blue-50 text-blue-900',
               icon: <Briefcase className="w-5 h-5 text-blue-700" />
             },
             {
               title: 'Mobile 81-Pair Deep Matrix',
-              tag: 'Sample Preview',
-              desc: '10 अंकों के सभी 9 संयोजनों का शुभ-अशुभ स्कोर एवं वित्तीय कंपन वर्गीकरण।',
+              tag: 'नमूना',
+              desc: 'मोबाइल नंबर की नौ जोड़ियों की गणना और पारंपरिक व्याख्या।',
               bg: 'bg-purple-50 text-purple-900',
               icon: <Phone className="w-5 h-5 text-purple-700" />
             },
             {
               title: 'Marriage & Synastry Match',
-              tag: 'Sample Preview',
-              desc: 'द्विपक्षीय अंक मिलान, भावनात्मक तालमेल एवं संबंध संतुलन मार्गदर्शन।',
+              tag: 'नमूना',
+              desc: 'दो लोगों के अंकों का मिलान और रिश्तों से जुड़े पारंपरिक विचार।',
               bg: 'bg-rose-50 text-rose-900',
               icon: <Heart className="w-5 h-5 text-rose-700" />
             },
             {
               title: 'Numero Vastu & Kua',
-              tag: 'Sample Preview',
-              desc: 'अष्ट दिशा ऊर्जा संतुलन, मुख्य द्वार एवं कार्यस्थल की अनुकूल दिशाएं।',
+              tag: 'नमूना',
+              desc: 'कुआ अंक और घर या कार्यस्थल की आठ दिशाओं की पारंपरिक व्याख्या।',
               bg: 'bg-emerald-50 text-emerald-900',
               icon: <Home className="w-5 h-5 text-emerald-700" />
             },
             {
               title: 'Vedic & Lal Kitab Remedies',
-              tag: 'Sample Preview',
-              desc: 'सुरक्षित मंत्र, रत्न परामर्श, दान एवं व्यावहारिक जीवनशैली सुधार।',
+              tag: 'नमूना',
+              desc: 'मंत्र, दान और जीवनशैली से जुड़े पारंपरिक सुझाव।',
               bg: 'bg-amber-50 text-amber-900',
               icon: <ShieldCheck className="w-5 h-5 text-[#D97706]" />
             },
             {
               title: '90-Day Action Plan',
-              tag: 'Sample Preview',
-              desc: '3 चरणों (माह 1, माह 2, माह 3) में विभाजित स्पष्ट कार्य योजना।',
+              tag: 'नमूना',
+              desc: 'रिपोर्ट के सुझावों को तीन महीनों में छोटे कदमों में बाँटें।',
               bg: 'bg-stone-900 text-white',
               icon: <TargetIcon className="w-5 h-5 text-amber-400" />
             }
@@ -878,7 +878,7 @@ export const MasterDashboardHub: React.FC<MasterDashboardHubProps> = ({
               </div>
 
               <div className="pt-2 text-[11px] font-semibold text-[#D97706] flex items-center gap-1">
-                <span>Unlock In Master Report</span>
+                <span>पूरी रिपोर्ट देखें</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </div>
             </div>
