@@ -751,6 +751,22 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
       title={language === 'hi' ? 'आपकी पूरी 32-अध्याय मास्टर रिपोर्ट' : '32-Chapter Master Consultation Report'}
     >
       <div className="leo-report-shell space-y-8 animate-in fade-in duration-500 text-left">
+        <style>{`
+          .leo-report-shell.pdf-exporting { gap: 12px !important; }
+          .leo-report-shell.pdf-exporting > section:not(#sec-cover) { margin-top: 12px !important; }
+          .leo-report-shell.pdf-exporting > section:not(#sec-cover) { padding: 18px !important; }
+          .leo-report-shell.pdf-exporting .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 14px !important; }
+          .leo-report-shell.pdf-exporting .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 12px !important; }
+          .leo-report-shell.pdf-exporting .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 10px !important; }
+          .leo-report-shell.pdf-exporting .consultation-appendix { margin-bottom: 12px !important; }
+          .leo-report-shell.pdf-exporting #sec-cover { min-height: 0 !important; padding: 24px !important; }
+          @media print {
+            .leo-report-shell > section:not(#sec-cover) { padding: 18px !important; margin-top: 12px !important; }
+            .leo-report-shell .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 14px !important; }
+            .leo-report-shell .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 12px !important; }
+            .leo-report-shell #sec-cover { min-height: 0 !important; padding: 24px !important; }
+          }
+        `}</style>
       {/* Top Banner with Action Controls */}
       <div className="bg-white border border-[#E5E7EB] rounded-3xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 no-print">
         <div>
@@ -3944,9 +3960,6 @@ export const MasterReportUnified: React.FC<MasterReportUnifiedProps> = ({
         )}
 
         {hasValidDob && (
-        {/* ========================================================================= */}
-        {/* 16-SECTION AUTHENTIC CONSULTATION DOSSIER (ADDENDUM / STUDENT SAMPLE ARCHITECTURE) */}
-        {/* ========================================================================= */}
         <section
           id="sec-addendum-consultation"
           className="consultation-appendix space-y-4 mb-8"
