@@ -1,6 +1,7 @@
 {
   "version": 2,
   "rewrites": [
+    { "source": "/api/navamsha", "destination": "/api/navamsha" },
     {
       "source": "/api/(.*)",
       "destination": "/api"
