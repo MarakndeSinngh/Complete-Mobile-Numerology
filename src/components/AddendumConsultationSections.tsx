@@ -85,6 +85,13 @@ export const AddendumConsultationSections: React.FC<AddendumConsultationSections
   };
 
   const renderSectionCard = (sec: ConsultationSection) => {
+    // Keep distinct advice and evidence; remove only identical repeated bullet text.
+    const uniqueBullets = sec.bullets?.filter((bullet, index, bullets) => {
+      const normalized = bullet.text.replace(/\s+/g, ' ').trim();
+      return normalized && bullets.findIndex(other =>
+        other.text.replace(/\s+/g, ' ').trim() === normalized
+      ) === index;
+    }) ?? [];
     return (
       <div
         key={sec.id}
@@ -126,9 +133,9 @@ export const AddendumConsultationSections: React.FC<AddendumConsultationSections
             )}
 
             {/* Bullets List */}
-            {sec.bullets && sec.bullets.length > 0 && (
+            {uniqueBullets.length > 0 && (
               <ul className="space-y-2 mb-4">
-                {sec.bullets.map((b, bIdx) => (
+                {uniqueBullets.map((b, bIdx) => (
                   <li
                     key={bIdx}
                     className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
