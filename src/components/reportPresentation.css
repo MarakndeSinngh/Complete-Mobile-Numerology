@@ -73,3 +73,14 @@
     display: none !important;
   }
 }
+
+@media print {
+  #master-report-container #sec-executive-overview {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  #master-report-container #sec-cover {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+}
